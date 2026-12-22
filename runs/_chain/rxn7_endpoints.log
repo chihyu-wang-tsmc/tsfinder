@@ -1,0 +1,11 @@
+[endpoints] rxn7_dehydro_54: building from mapped SMILES at the reference level
+/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+  react fragment 0: 39 atoms, fmax->0.0039, E=-1047.325530
+  react fragment 1: 15 atoms, fmax->0.0043, E=-485.175173
+  react: placed with 1.90 A clearance, contacts 11-14=3.60, 39-45=3.60
+  react: binding -0.259 eV (accepted)
+  prod fragment 0: 52 atoms, fmax->0.0047, E=-1531.242095
+  prod fragment 1: 2 atoms, fmax->0.0049, E=-1.171917
+  prod: placed with 1.93 A clearance, contacts 11-39=3.60, 14-45=3.60
+  prod: binding -0.052 eV (accepted)

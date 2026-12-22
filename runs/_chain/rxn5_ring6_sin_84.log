@@ -1,0 +1,13 @@
+
+$ /home/mcc/tsml-tsmc/.venv/bin/python3 -m tsfind.cli endpoints rxn5_ring6_sin_84 --out runs
+
+[endpoints] rxn5_ring6_sin_84: building from mapped SMILES at the reference level
+/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+  react fragment 0: 69 atoms, fmax->0.0042, E=-1746.111142
+  react fragment 1: 15 atoms, fmax->0.0043, E=-485.175173
+  react: placed with 1.91 A clearance, contacts 9-11=3.60, 27-75=3.60
+  react: binding -0.330 eV (accepted)
+  prod fragment 0: 68 atoms, fmax->0.0042, E=-2017.503104
+  prod fragment 1: 16 atoms, fmax->0.0044, E=-213.816902
+  prod: placed with 1.96 A clearance, contacts 9-27=3.60, 11-75=3.60

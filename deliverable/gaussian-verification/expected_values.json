@@ -1,0 +1,72 @@
+{
+ "rxn4_acyclic_26": {
+  "label": "reaction 4 - acyclic condensation (26 atoms)",
+  "n_atoms": 26,
+  "our_energy_hartree": -3865.3554829112336,
+  "barrier_vs_complex_eV": 1.716,
+  "barrier_vs_separated_eV": 1.405,
+  "expected_n_imaginary": 1,
+  "expected_imaginary_cm": -1062.0,
+  "expected_lowest_real_cm": [
+   24.5,
+   36.1,
+   45.2,
+   50.3,
+   67.4
+  ],
+  "our_n_negative": 1
+ },
+ "rxn5_ring4_open_27": {
+  "label": "reaction 5 - four-ring opening (27 atoms)",
+  "n_atoms": 27,
+  "our_energy_hartree": -2984.138253212323,
+  "barrier_vs_complex_eV": 1.084,
+  "barrier_vs_separated_eV": 0.789,
+  "expected_n_imaginary": 1,
+  "expected_imaginary_cm": -433.9,
+  "expected_lowest_real_cm": [
+   33.5,
+   44.7,
+   56.6,
+   68.2,
+   98.9
+  ],
+  "our_n_negative": 1
+ },
+ "rxn_ring6_elim_33": {
+  "label": "reaction 6 - six-ring + HCl elimination (33 atoms)",
+  "n_atoms": 33,
+  "our_energy_hartree": -4233.639211539846,
+  "barrier_vs_complex_eV": 1.117,
+  "barrier_vs_separated_eV": 0.735,
+  "expected_n_imaginary": 1,
+  "expected_imaginary_cm": -128.8,
+  "expected_lowest_real_cm": [
+   15.4,
+   21.7,
+   43.0,
+   52.9,
+   57.7
+  ],
+  "our_n_negative": 1
+ },
+ "rxn_ring_open_33": {
+  "label": "reaction 7 - six-ring opening (33 atoms)",
+  "n_atoms": 33,
+  "our_energy_hartree": -4233.621072666291,
+  "barrier_vs_complex_eV": 1.503,
+  "barrier_vs_separated_eV": 1.229,
+  "expected_n_imaginary": 1,
+  "expected_imaginary_cm": -680.4,
+  "expected_lowest_real_cm": [
+   23.5,
+   33.2,
+   52.1,
+   57.8,
+   64.3
+  ],
+  "our_n_negative": 1
+ },
+ "_level": "b3lyp + D3(BJ) / def2-TZVP  (PySCF: xc=b3lyp, disp=d3bj) -- SUPERSEDED 2026-08-25",
+ "_superseded_by": "deliverable/vendor-level-wb97x/expected_values.json -- the acceptance standard became the vendor's own wb97x + D3(BJ) / 6-311+g(d,p) on 2026-08-25 and every object was re-certified. Barriers here run 0.29-0.47 eV higher than the current ones. This file is the record of what was delivered in August, not a current result."
+}

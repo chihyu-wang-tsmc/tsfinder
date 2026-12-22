@@ -1,0 +1,60 @@
+
+$ /home/mcc/tsml-tsmc/.venv/bin/python3 -m tsfind.cli endpoints rxn6_cage_sin_75 --out runs
+
+[endpoints] rxn6_cage_sin_75: building from mapped SMILES at the reference level
+/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+  react fragment 0: 60 atoms, fmax->0.0048, E=-1790.605489
+  react fragment 1: 15 atoms, fmax->0.0043, E=-485.175173
+  react: placed with 1.98 A clearance, contacts 2-66=3.60, 7-8=3.60
+  react: binding -0.379 eV (accepted)
+  prod: single molecule, fmax->0.005 (converged), E=-2275.831811
+
+$ uv run --extra dev --extra gpu --with fairchem-core python -m tsfind.cli search rxn6_cage_sin_75 --out runs --surface esen --device cuda --policy auto
+
+[search] rxn6_cage_sin_75 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 2 bond(s), 13 points, K=8.0: 2-66 3.63->1.01, 7-8 3.58->1.66
+WARNING:root:Model is being compiled this might take a while for the first time
+W0907 10:16:09.976000 4130994 torch/_logging/_internal.py:1345] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+/home/mcc/.cache/uv/archive-v0/aquq91eZI7cLSO8xSh3Qm/lib/python3.12/site-packages/torch/_inductor/compile_fx.py:321: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+/home/mcc/.cache/uv/archive-v0/aquq91eZI7cLSO8xSh3Qm/lib/python3.12/site-packages/torch/_inductor/lowering.py:2352: FutureWarning: `torch._prims_common.check` is deprecated and will be removed in the future. Please use `torch._check*` functions instead.
+  check(
+/home/mcc/.cache/uv/archive-v0/aquq91eZI7cLSO8xSh3Qm/lib/python3.12/site-packages/torch/autograd/function.py:625: UserWarning: Specified kernel cache directory is not writable! This disables kernel caching. Specified directory is /home/mcc/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1522.)
+  return super().apply(*args, **kwargs)  # type: ignore[misc]
+  [ 0] dE= -0.008 eV  [1.721, 0.96, 3.627, 3.579]  (12 it)
+  [ 1] dE= +0.042 eV  [1.718, 0.961, 3.409, 3.42]  (58 it)
+  [ 2] dE= +0.142 eV  [1.716, 0.961, 3.191, 3.262]  (58 it)
+  [ 3] dE= +0.202 eV  [1.718, 0.956, 2.974, 3.102]  (60 it)
+  [ 4] dE= +0.370 eV  [1.717, 0.96, 2.756, 2.944]  (58 it)
+  [ 5] dE= +0.496 eV  [1.726, 0.957, 2.537, 2.785]  (58 it)
+  [ 6] dE= +0.730 eV  [1.724, 0.962, 2.321, 2.628]  (53 it)
+  [ 7] dE= +0.842 eV  [1.745, 0.961, 2.102, 2.468]  (63 it)
+  [ 8] dE= +1.109 eV  [1.759, 0.967, 1.884, 2.31]  (58 it)
+  [ 9] dE= +1.433 eV  [1.786, 0.986, 1.665, 2.151]  (57 it)
+  [10] dE= +1.791 eV  [1.828, 1.056, 1.448, 1.991]  (57 it)
+  [11] dE= +1.591 eV  [1.972, 1.411, 1.217, 1.826]  (71 it)
+  [12] dE= +0.859 eV  [2.159, 1.927, 1.013, 1.668]  (64 it)
+  top at point 10/12, dE=+1.791 eV
+  four-centre diagnostic: FAIL — 2-7 still at equilibrium (1.83 A, 1.00x r_cov)
+  refine: converged in 8 steps, fmax=0.0041
+  5 bundled candidate(s) for rxn6_cage_sin_75
+  reaction energy on this surface -1.05 eV -> plausibility window [-2.55, 3.45] eV
+  s0: refine did NOT converge
+  s1: refine converged in 16 steps, barrier +15.689 eV
+  s2: refine converged in 21 steps, barrier +16.381 eV
+  s3: refine converged in 17 steps, barrier +6.633 eV
+  s4: refine converged in 13 steps, barrier +0.292 eV
+  connectivity screen:
+  s1: barrier +15.69 eV exceeds the 3.45 eV ceiling — not screened
+  s2: barrier +16.38 eV exceeds the 3.45 eV ceiling — not screened
+  s3: barrier +6.63 eV exceeds the 3.45 eV ceiling — not screened
+  s4:
+    fwd: [3.81, 5.303, 1.01, 1.632] made=True intact=False
+    rev: [3.833, 3.989, 1.013, 1.632] made=True intact=False
+    -> REJECTED (connects nothing)  (mode -0.0643)
+[search] no candidate survived the connectivity screen — nothing to certify
+
+stage failed (exit 1): uv run --extra dev --extra gpu --with fairchem-core python -m tsfind.cli search rxn6_cage_sin_75 --out runs --surface esen --device cuda --policy auto
+checkpoints are on disk — fix the cause and re-run this stage alone to resume

@@ -1,0 +1,12 @@
+engine: cpu            # 'cpu' for baseline/tests, 'gpu' for real runs
+ladders:
+  alkane: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  water:  [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20]
+  acene:  [1, 2, 3, 4, 5]
+functionals: [pbe, b3lyp]
+bases: [def2-svp, def2-tzvp]
+df_options: [false, true]      # applied to hybrids only
+basis_spot_check:
+  def2-tzvp: [1, 2, 3, 4, 5]   # TZVP only on the smaller half
+thresholds:
+  b_exponent: 2.7

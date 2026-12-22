@@ -1,0 +1,70 @@
+{
+ "rxn4_acyclic_26": {
+  "n_negative": 1,
+  "fmax": 0.0038079410875383117,
+  "hessian": "analytic",
+  "energy_hartree": -3865.3554829112345,
+  "imaginary_cm": -1061.9517929843014,
+  "lowest_real_cm": [
+   24.5,
+   36.1,
+   45.2,
+   50.3,
+   67.4
+  ],
+  "barrier_vs_complex": 1.716,
+  "barrier_vs_separated": 1.405,
+  "n_atoms": 26
+ },
+ "rxn5_ring4_open_27": {
+  "n_negative": 1,
+  "fmax": 0.002134226758782803,
+  "hessian": "analytic",
+  "energy_hartree": -2984.138253212323,
+  "imaginary_cm": -433.8716018193874,
+  "lowest_real_cm": [
+   33.5,
+   44.7,
+   56.6,
+   68.2,
+   98.9
+  ],
+  "barrier_vs_complex": 1.084,
+  "barrier_vs_separated": 0.789,
+  "n_atoms": 27
+ },
+ "rxn_ring6_elim_33": {
+  "n_negative": 1,
+  "fmax": 0.002331734299313123,
+  "hessian": "analytic",
+  "energy_hartree": -4233.639211539846,
+  "imaginary_cm": -128.837214648615,
+  "lowest_real_cm": [
+   15.4,
+   21.7,
+   43.0,
+   52.9,
+   57.7
+  ],
+  "barrier_vs_complex": 1.117,
+  "barrier_vs_separated": 0.735,
+  "n_atoms": 33
+ },
+ "rxn_ring_open_33": {
+  "n_negative": 1,
+  "fmax": 0.0010258597444681142,
+  "hessian": "analytic",
+  "energy_hartree": -4233.621072666289,
+  "imaginary_cm": -680.3686295561347,
+  "lowest_real_cm": [
+   23.5,
+   33.2,
+   52.1,
+   57.8,
+   64.3
+  ],
+  "barrier_vs_complex": 1.503,
+  "barrier_vs_separated": 1.229,
+  "n_atoms": 33
+ }
+}

@@ -1,0 +1,9 @@
+[certify] rxn7_dehydro_54: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 0.08 eV beyond it (cap 3)
+/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+  [2] refine: converged in 5 steps, fmax=0.0046
+  s2: index-4 saddle: n_negative=4, fmax=0.0046, mode -0.0078 (analytic), barrier +2.003 eV vs the reactant complex
+  [4] refine: converged in 6 steps, fmax=0.0049
+  s4: index-2 saddle: n_negative=2, fmax=0.0049, mode -0.5200 (analytic), barrier +6.277 eV vs the reactant complex
+
+=== NOT CERTIFIED — see result.json ===

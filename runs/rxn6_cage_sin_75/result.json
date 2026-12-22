@@ -1,0 +1,86 @@
+{
+ "reaction": "rxn6_cage_sin_75",
+ "started": "2026-09-07T07:44:38",
+ "stages": [
+  {
+   "name": "endpoints",
+   "status": "ok",
+   "seconds": 9039.3,
+   "detail": {
+    "binding_eV": {
+     "react": -0.379,
+     "prod": 0.0
+    },
+    "separated_energy": {
+     "react": -2275.7806624122145,
+     "prod": -2275.8318114681842
+    }
+   }
+  },
+  {
+   "name": "drive",
+   "status": "failed",
+   "seconds": 105.2,
+   "detail": {
+    "barrier_estimate_eV": 1.791,
+    "top_index": 10,
+    "diagnostic": "2-7 still at equilibrium (1.83 A, 1.00x r_cov)",
+    "refine_converged": true
+   }
+  },
+  {
+   "name": "ensemble",
+   "status": "failed",
+   "seconds": 316.9,
+   "detail": {
+    "n_candidates": 5,
+    "n_survivors": 0,
+    "single_conformer": false,
+    "ranking": [
+     {
+      "index": 4,
+      "barrier": 0.292,
+      "connects": false,
+      "unresolved": false,
+      "mode": -0.0643,
+      "note": ""
+     },
+     {
+      "index": 3,
+      "barrier": 6.633,
+      "connects": null,
+      "unresolved": false,
+      "mode": null,
+      "note": "barrier +6.63 eV exceeds the 3.45 eV ceiling"
+     },
+     {
+      "index": 1,
+      "barrier": 15.689,
+      "connects": null,
+      "unresolved": false,
+      "mode": null,
+      "note": "barrier +15.69 eV exceeds the 3.45 eV ceiling"
+     },
+     {
+      "index": 2,
+      "barrier": 16.381,
+      "connects": null,
+      "unresolved": false,
+      "mode": null,
+      "note": "barrier +16.38 eV exceeds the 3.45 eV ceiling"
+     },
+     {
+      "index": 0,
+      "barrier": Infinity,
+      "connects": null,
+      "unresolved": false,
+      "mode": null,
+      "note": "refinement did not converge"
+     }
+    ]
+   }
+  }
+ ],
+ "result": {},
+ "surface": "esen"
+}

@@ -1,0 +1,56 @@
+# Full re-certification at the vendor's level — and the "wrong place" identified
+
+**Date:** 2026-08-31 · **Level:** wb97x + D3(BJ) / 6-311+G(d,p) (the vendor's stated PySCF recipe,
+now the acceptance standard by the project owner's decision) · **Scripts:**
+`research/study/p16_recertify_wb97x.py` (4.2 h), `p16b_irc_and_basin.py` (3.1 h) ·
+**Method:** unchanged — the pipeline's stages 1–4 are level-free; only stage 0 (references) and
+stage 5 (certification) carry the ruler and were redone. Every ensemble survivor was re-certified,
+not just the old champions, because level shifts (~0.05 eV) are the size of the conformer gaps.
+
+## Certified results at the new level
+
+| reaction | champion | `n_neg` | imag (cm⁻¹) | barrier vs separated | vs complex | IRC |
+|---|---|---|---|---|---|---|
+| rxn 4 — acyclic condensation | s0 | 1 | −1256.9 | **+1.085 eV** | +1.664 | connects ✓ |
+| rxn 5 — 4-ring opening | s2 | 1 | −549.0 | **+0.486 eV** | +0.973 | connects ✓ |
+| rxn 6 — 6-ring + HCl elim. | **s4** | 1 | −141.9 | **+0.339 eV** | +1.001 | connects ✓ |
+| rxn 7 — 6-ring opening | s0 | 1 | −921.6 | **+0.944 eV** | +1.380 | connects ✓ |
+
+All references re-certified `n_negative = 0` at this level (the rxn 5 complex first relaxed to a
+saddle — the same failure mode the 2026-07-31 audit caught at B3LYP — and was descended and
+re-certified, −0.024 eV below the saddle point).
+
+Systematics vs the B3LYP-D3(BJ)/def2-TZVP numbers: all four barriers drop by 0.29–0.47 eV, in one
+direction — a level difference (functional plus the smaller basis's larger BSSE on bimolecular
+transition states), not a per-reaction disagreement.
+
+## rxn 6: the vendor's "wrong place" now has a name and a verdict
+
+At this level the conformer saddle **s0 sits 0.071 eV *below* the true TS s4** — and its DFT IRC
+lands on the **reactant side in both directions**:
+
+```
+s0 fwd: [0.967, 2.224, 1.977, 2.293]  breaking bonds intact, forming bonds unmade
+s0 rev: [0.993, 2.547, 1.815, 1.953]  same
+s4 fwd: [1.837, 3.740, 1.645, 1.301]  product   s4 rev: reactant side  -> CONNECTS
+```
+
+So at the vendor's level, **s0 is a genuine index-1 saddle, lower in energy than the reaction TS,
+that connects nothing** — precisely the trap the connectivity screen exists for, and almost
+certainly what their TS optimisation walked into. Their report of "converged to the wrong place"
+was *correct observation*: the wrong place is real, certifiable, and energetically attractive.
+**The reaction TS at their level is s4, at +0.339 eV vs separated reactants.**
+
+## The B3LYP pending revision is superseded
+
+At B3LYP the 2026-08-13/14 adjudication found s0's relaxed IRC landing on the product side and its
+eigenvector carrying the four-centre signature; at wb97x its IRC lands reactant-side. **s0's
+connectivity is functional-dependent — it sits on the edge, which is what a −81 cm⁻¹ mode on a
+near-degenerate conformer manifold looks like.** Since the acceptance standard is now the vendor's
+level, the champion question is settled *at that level*: **s4, by connectivity**, despite ranking
+second. The B3LYP revision recommendation (+0.892 → +0.857) is withdrawn as moot for the
+deliverable; the record of both adjudications stands.
+
+Two standing rules earn their keep again: ranking is advisory and connectivity decides; and
+certificates do not transfer across levels — everything was re-certified, and two objects (rxn 4's
+rotor conformer, rxn 5's complex) genuinely failed at the new level and were caught.

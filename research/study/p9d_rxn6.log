@@ -1,0 +1,55 @@
+/home/mcc/.cache/uv/archive-v0/jRAjwlymMcrCCX7yOCj8J/lib/python3.12/site-packages/aimnet2calc/__init__.py:17: UserWarning: PySisiphus is not installed. AIMNet2Pysis will not be available.
+  warnings.warn('PySisiphus is not installed. AIMNet2Pysis will not be available.')
+/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/mcc/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/ast.py:407: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/mcc/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/ast.py:407: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/mcc/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/ast.py:407: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/mcc/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/ast.py:407: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/mcc/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/ast.py:407: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/mcc/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/ast.py:407: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/mcc/tsml-tsmc/.scratch/study/p9d_hessian_noise.py:37: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  model.load_state_dict(torch.load(CFG["model"], map_location=DEV))
+Found model file: /home/mcc/.cache/uv/archive-v0/jRAjwlymMcrCCX7yOCj8J/lib/python3.12/site-packages/aimnet2calc/assets/aimnet2/aimnet2_wb97m_0.jpt
+
+===== surface: corrected (scale=-0.00897) — reactant relax fmax 0.0019, 177 it =====
+  [relaxed reactant] fmax=0.0017
+      h=0.005: [-0.5404 -0.0561 -0.0148] n<-1e-3=5
+      h=0.01: [-0.1837 -0.0762 -0.0198] n<-1e-3=6
+      h=0.02: [-0.0421 -0.0107 -0.001 ] n<-1e-3=3
+      h=0.05: [-0.0051 -0.0041 -0.0022] n<-1e-3=3
+  [NN s4 landing] fmax=0.0076
+      h=0.005: [-0.1275 -0.1142 -0.0396] n<-1e-3=7
+      h=0.01: [-0.1237 -0.0341 -0.0319] n<-1e-3=7
+      h=0.02: [-0.1281 -0.0253 -0.0102] n<-1e-3=6
+      h=0.05: [-0.1209 -0.0128 -0.0053] n<-1e-3=5
+  [DFT champion s4] fmax=0.0270
+      h=0.005: [-0.1295 -0.0921 -0.0634] n<-1e-3=10
+      h=0.01: [-0.162  -0.058  -0.0441] n<-1e-3=10
+      h=0.02: [-0.144  -0.0251 -0.0187] n<-1e-3=8
+      h=0.05: [-0.1179 -0.024  -0.0155] n<-1e-3=8
+
+===== surface: raw AIMNet2 (scale=+0.00000) — reactant relax fmax 0.0020, 69 it =====
+  [relaxed reactant] fmax=0.0017
+      h=0.005: [-0.0026 -0.0014 -0.0007] n<-1e-3=2
+      h=0.01: [-0.0026 -0.0014 -0.0007] n<-1e-3=2
+      h=0.02: [-0.0027 -0.0014 -0.0008] n<-1e-3=2
+      h=0.05: [-0.004  -0.0016 -0.0014] n<-1e-3=3
+  [NN s4 landing] fmax=0.0172
+      h=0.005: [-0.1255 -0.0045 -0.0032] n<-1e-3=3
+      h=0.01: [-0.1254 -0.0045 -0.0032] n<-1e-3=3
+      h=0.02: [-0.1251 -0.0045 -0.0032] n<-1e-3=3
+      h=0.05: [-0.1233 -0.0045 -0.0032] n<-1e-3=3
+  [DFT champion s4] fmax=0.0207
+      h=0.005: [-0.1034 -0.0074 -0.0013] n<-1e-3=3
+      h=0.01: [-0.1035 -0.0073 -0.0013] n<-1e-3=3
+      h=0.02: [-0.1035 -0.0073 -0.0013] n<-1e-3=3
+      h=0.05: [-0.1032 -0.0071 -0.0013] n<-1e-3=3
+
+DONE 100s

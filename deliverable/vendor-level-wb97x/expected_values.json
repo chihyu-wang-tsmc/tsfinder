@@ -1,0 +1,40 @@
+{
+ "rxn4": {
+  "champion": "s0",
+  "energy_hartree": -3865.0912581085636,
+  "imag_cm": -1256.9,
+  "barrier_vs_separated_eV": 1.085,
+  "barrier_vs_complex_eV": 1.664,
+  "n_imaginary": 1,
+  "irc_connects": true
+ },
+ "rxn5": {
+  "champion": "s2",
+  "energy_hartree": -2983.8997713754206,
+  "imag_cm": -549.0,
+  "barrier_vs_separated_eV": 0.486,
+  "barrier_vs_complex_eV": 0.973,
+  "n_imaginary": 1,
+  "irc_connects": true
+ },
+ "rxn6": {
+  "champion": "s4",
+  "energy_hartree": -4233.340784153573,
+  "imag_cm": -141.9,
+  "barrier_vs_separated_eV": 0.339,
+  "barrier_vs_complex_eV": 1.001,
+  "n_imaginary": 1,
+  "irc_connects": true
+ },
+ "rxn7": {
+  "champion": "s0",
+  "energy_hartree": -4233.318546930844,
+  "imag_cm": -921.6,
+  "barrier_vs_separated_eV": 0.944,
+  "barrier_vs_complex_eV": 1.38,
+  "n_imaginary": 1,
+  "irc_connects": true
+ },
+ "_level": "wb97x + D3(BJ) / 6-311+g(d,p)  (PySCF: xc=wb97x, disp=d3bj)",
+ "_note_rxn6": "s0 at this level: index-1, -80.8 cm-1, 0.071 eV BELOW s4, IRC lands reactant-side both directions -> a conformer saddle, not the reaction TS. This is the 'wrong place' a TS optimisation walks into."
+}

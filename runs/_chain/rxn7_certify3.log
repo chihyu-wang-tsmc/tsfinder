@@ -1,0 +1,3 @@
+[certify] rxn7_dehydro_54: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 0.08 eV beyond it (cap 3)
+/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')

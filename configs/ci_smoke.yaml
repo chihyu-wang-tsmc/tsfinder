@@ -1,0 +1,10 @@
+# configs/ci_smoke.yaml — minimal matrix for CI (seconds, CPU)
+engine: cpu
+ladders:
+  alkane: [1, 2, 3]
+functionals: [pbe]
+bases: [sto-3g]
+df_options: [false]
+basis_spot_check: null
+thresholds:
+  b_exponent: 2.7

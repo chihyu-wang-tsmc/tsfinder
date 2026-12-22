@@ -1,0 +1,85 @@
+[certify] rxn6_cage_sin_75: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 0.08 eV beyond it (cap 3)
+/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/mcc/tsml-tsmc/tsfind/cli.py", line 338, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/mcc/tsml-tsmc/tsfind/cli.py", line 328, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/tsfind/cli.py", line 222, in cmd_certify
+    return stage_certify(args.reaction, out=args.out, max_certify=args.max_certify,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/tsfind/run.py", line 344, in stage_certify
+    cert = C.accept(dft, x, rx, tag=str(i), checkpoint=ck, log=log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/tsfind/certify.py", line 94, in accept
+    res = refine_saddle(pes, np.asarray(x0, float).reshape(-1), fmax_tol=fmax,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/atomistic_foundation/saddle/refine.py", line 150, in refine_saddle
+    H, src = _exact_hessian(pes, x, h, use_analytic=use_analytic,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/atomistic_foundation/saddle/refine.py", line 89, in _exact_hessian
+    return _fd_hessian(pes, x, h, gradient_map=gradient_map), "finite-difference"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/atomistic_foundation/saddle/verify.py", line 102, in _fd_hessian
+    grads = [np.asarray(pes.gradient(y)) for y in displaced]
+                        ^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/atomistic_foundation/saddle/dft_pes.py", line 87, in gradient
+    return self._get(x)[1].copy()
+           ^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/atomistic_foundation/saddle/dft_pes.py", line 72, in _get
+    e, g = energy_and_gradient(self._species(x), self.cfg, self.backend)   # Ha, Ha/Bohr (n,3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/ts_finder/method/gradient.py", line 56, in energy_and_gradient
+    g = mf.nuc_grad_method().kernel()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/grad/rhf.py", line 445, in kernel
+    de = self.grad_elec(mo_energy, mo_coeff, mo_occ)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/grad/rhf.py", line 273, in grad_elec
+    e2_grad = mf_grad.energy_ee(mol, dm0)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/df/grad/rks.py", line 62, in energy_ee
+    exc1 += ks_grad.jk_energy_per_atom(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/df/grad/rhf.py", line 381, in jk_energy_per_atom
+    return _jk_energy_per_atom(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/df/grad/rhf.py", line 177, in _jk_energy_per_atom
+    contract('iqr,pi->pqr', tmp, dm_factor_r, -.5*k_factor, beta, out=dm_tensor)
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py", line 157, in contract
+    return _contract_einsum(pattern, a, b, alpha, beta, out, einsum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py", line 64, in _contract_einsum
+    tmp = einsum(pattern, a, b)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/cupy/linalg/_einsum.py", line 672, in einsum
+    arr_out, sub_out = reduced_binary_einsum(
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/cupy/linalg/_einsum.py", line 417, in reduced_binary_einsum
+    arr_out = cupy.matmul(tmp0, tmp1).reshape(shapes_out)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/cupy/_core/_gufuncs.py", line 685, in __call__
+    result = self._try_fastcall_func(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/cupy/linalg/_product.py", line 47, in _try_fastcall_matmul
+    return _core.matmul(a, b, out=out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "cupy/_core/_routines_linalg.pyx", line 821, in cupy._core._routines_linalg.matmul
+  File "cupy/_core/_routines_linalg.pyx", line 972, in cupy._core._routines_linalg.matmul
+  File "cupy/_core/core.pyx", line 176, in cupy._core.core.ndarray.__new__
+  File "cupy/_core/core.pyx", line 282, in cupy._core.core._ndarray_base._init
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "/home/mcc/tsml-tsmc/.venv/lib/python3.12/site-packages/gpu4pyscf/lib/cupy_helper.py", line 1192, in malloc
+    return cuda_malloc(size)
+           ^^^^^^^^^^^^^^^^^
+  File "cupy/cuda/memory.pyx", line 769, in cupy.cuda.memory._malloc
+  File "cupy/cuda/memory.pyx", line 770, in cupy.cuda.memory._malloc
+  File "cupy/cuda/memory.pyx", line 119, in cupy.cuda.memory.Memory.__init__
+  File "cupy_backends/cuda/api/runtime.pyx", line 520, in cupy_backends.cuda.api.runtime.malloc
+  File "cupy_backends/cuda/api/runtime.pyx", line 146, in cupy_backends.cuda.api.runtime.check_status
+cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorMemoryAllocation: out of memory

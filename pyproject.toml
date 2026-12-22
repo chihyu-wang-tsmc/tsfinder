@@ -1,0 +1,34 @@
+[project]
+name = "tsfinder"
+version = "0.1.0"
+description = "Certified transition-state search: a learned surface explores, a DFT Hessian decides"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "pyscf>=2.5",
+    "mace-torch>=0.3.16",
+]
+
+[project.optional-dependencies]
+gpu = ["gpu4pyscf-cuda12x", "cupy-cuda12x[ctk]"]
+plots = ["matplotlib>=3.8"]
+embed = ["rdkit>=2024.3"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+gpu-dft-diagnose = "gpu_dft_diagnose.cli:main"
+tsfind = "tsfind.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gpu_dft_diagnose", "ts_finder", "atomistic_foundation", "tsfind"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: long real-QM integration runs (CASSCF/NEVPT2, multi-SCF); excluded by -m 'not slow'"]

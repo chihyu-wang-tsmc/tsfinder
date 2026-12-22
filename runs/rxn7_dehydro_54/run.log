@@ -1,0 +1,127 @@
+[endpoints] rxn7_dehydro_54: building from mapped SMILES at the reference level
+  react fragment 0: 39 atoms, fmax->0.0039, E=-1047.325530
+  react fragment 1: 15 atoms, fmax->0.0043, E=-485.175173
+  react: placed with 1.90 A clearance, contacts 11-14=3.60, 39-45=3.60
+  react: binding -0.259 eV (accepted)
+  prod fragment 0: 52 atoms, fmax->0.0047, E=-1531.242095
+  prod fragment 1: 2 atoms, fmax->0.0049, E=-1.171917
+  prod: placed with 1.93 A clearance, contacts 11-39=3.60, 14-45=3.60
+  prod: binding -0.052 eV (accepted)
+[search] rxn7_dehydro_54 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 4 bond(s), 13 points, K=8.0: 11-39 1.01->3.66, 14-45 0.96->3.68, 11-14 3.54->1.44, 39-45 3.41->0.74
+  [ 0] dE= -0.002 eV  [1.011, 0.958, 3.545, 3.408]  (9 it)
+  [ 1] dE= +1.249 eV  [1.21, 1.158, 3.37, 3.186]  (57 it)
+  [ 2] dE= +3.758 eV  [1.427, 1.382, 3.195, 2.964]  (60 it)
+  [ 3] dE= +6.012 eV  [1.657, 1.617, 3.018, 2.739]  (57 it)
+  [ 4] dE= +5.335 eV  [1.895, 1.863, 2.839, 2.522]  (136 it)
+  [ 5] dE= +5.494 eV  [2.112, 2.091, 2.669, 2.298]  (73 it)
+  [ 6] dE= +5.631 eV  [2.331, 2.319, 2.497, 2.075]  (65 it)
+  [ 7] dE= +5.654 eV  [2.551, 2.547, 2.325, 1.851]  (80 it)
+  [ 8] dE= +6.266 eV  [2.772, 2.754, 2.154, 1.648]  (103 it)
+  [ 9] dE= +6.860 eV  [2.994, 2.997, 1.955, 1.395]  (98 it)
+  [10] dE= +5.425 eV  [3.215, 3.225, 1.777, 1.166]  (67 it)
+  [11] dE= +3.935 eV  [3.437, 3.452, 1.602, 0.947]  (64 it)
+  [12] dE= +3.047 eV  [3.657, 3.679, 1.437, 0.744]  (107 it)
+  top at point 9/12, dE=+6.860 eV
+  four-centre diagnostic: FAIL — 11-39 already fully broken (2.99 A, 2.94x r_cov); 14-45 already fully broken (3.00 A, 3.09x r_cov)
+  refine: converged in 13 steps, fmax=0.0052
+  no TS candidate set supplied — the ensemble stage will fall back to the drive seed, and any barrier reported is then a SINGLE-CONFORMER UPPER BOUND
+  s0: refine converged in 0 steps, barrier +5.889 eV
+  connectivity screen:
+  s0: barrier +5.89 eV exceeds the 3.0 eV plausibility bound — not screened
+[search] no candidate survived the connectivity screen — nothing to certify
+[search] rxn7_dehydro_54 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 2 bond(s), 13 points, K=8.0: 11-14 3.54->1.44, 39-45 3.41->0.74
+  [ 0] dE= -0.003 eV  [1.011, 0.959, 3.545, 3.409]  (11 it)
+  [ 1] dE= -0.012 eV  [1.004, 0.966, 3.37, 3.185]  (57 it)
+  [ 2] dE= +0.010 eV  [1.002, 0.966, 3.197, 2.963]  (52 it)
+  [ 3] dE= +0.066 eV  [1.001, 0.967, 3.023, 2.741]  (52 it)
+  [ 4] dE= +0.166 eV  [1.0, 0.967, 2.849, 2.52]  (52 it)
+  [ 5] dE= +0.341 eV  [0.998, 0.967, 2.677, 2.298]  (52 it)
+  [ 6] dE= +0.645 eV  [0.995, 0.965, 2.506, 2.076]  (52 it)
+  [ 7] dE= +1.002 eV  [0.996, 0.961, 2.334, 1.856]  (62 it)
+  [ 8] dE= +1.166 eV  [1.006, 0.973, 2.16, 1.633]  (91 it)
+  [ 9] dE= +2.196 eV  [0.997, 1.003, 2.001, 1.416]  (59 it)
+  [10] dE= +4.160 eV  [1.0, 1.118, 1.851, 1.204]  (59 it)
+  [11] dE= +6.509 eV  [1.563, 1.682, 1.681, 0.987]  (124 it)
+  [12] dE= +4.377 eV  [1.081, 2.869, 1.437, 0.782]  (120 it)
+  top at point 11/12, dE=+6.509 eV
+  four-centre diagnostic: PASS — all changing bonds intermediate
+  refine: converged in 11 steps, fmax=0.0076
+  no TS candidate set supplied — the ensemble stage will fall back to the drive seed, and any barrier reported is then a SINGLE-CONFORMER UPPER BOUND
+  s0: refine converged in 0 steps, barrier +0.195 eV
+  connectivity screen:
+  s0:
+    dominant mode -0.0272 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+[search] 1 candidate(s) ready for certification
+[certify] rxn7_dehydro_54: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 0.08 eV beyond it (cap 3)
+[search] rxn7_dehydro_54 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 2 bond(s), 13 points, K=8.0: 11-14 3.54->1.44, 39-45 3.41->0.74
+  top at point 11/12, dE=+6.509 eV
+  four-centre diagnostic: PASS — all changing bonds intermediate
+  5 bundled candidate(s) for rxn7_dehydro_54
+  s0: refine converged in 7 steps, barrier +6.783 eV
+  s1: refine converged in 6 steps, barrier +6.453 eV
+  s2: refine converged in 24 steps, barrier +2.395 eV
+  s3: refine converged in 9 steps, barrier +0.338 eV
+  s4: refine converged in 8 steps, barrier +6.342 eV
+  connectivity screen:
+  s0: barrier +6.78 eV exceeds the 3.0 eV plausibility bound — not screened
+  s1: barrier +6.45 eV exceeds the 3.0 eV plausibility bound — not screened
+  s2:
+    dominant mode -0.0087 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+  s3:
+    dominant mode -0.0068 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+  s4: barrier +6.34 eV exceeds the 3.0 eV plausibility bound — not screened
+[search] 2 candidate(s) ready for certification
+[certify] rxn7_dehydro_54: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 0.08 eV beyond it (cap 3)
+[search] rxn7_dehydro_54 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 2 bond(s), 13 points, K=8.0: 11-14 3.54->1.44, 39-45 3.41->0.74
+  top at point 11/12, dE=+6.509 eV
+  four-centre diagnostic: PASS — all changing bonds intermediate
+  5 bundled candidate(s) for rxn7_dehydro_54
+  reaction energy on this surface +2.74 eV -> plausibility window [1.24, 4.24] eV
+  connectivity screen:
+  s0: barrier +6.78 eV exceeds the 4.24 eV ceiling — not screened
+  s1: barrier +6.45 eV exceeds the 4.24 eV ceiling — not screened
+  s2:
+    dominant mode -0.0087 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+  s3: barrier +0.34 eV sits below the product asymptote (+2.74 eV) — cannot connect this reaction — rejected, not deferred
+  s4: barrier +6.34 eV exceeds the 4.24 eV ceiling — not screened
+[search] 1 candidate(s) ready for certification
+[certify] rxn7_dehydro_54: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 0.08 eV beyond it (cap 3)
+[search] rxn7_dehydro_54 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 2 bond(s), 13 points, K=8.0: 11-14 3.54->1.44, 39-45 3.41->0.74
+  top at point 11/12, dE=+6.509 eV
+  four-centre diagnostic: PASS — all changing bonds intermediate
+  5 bundled candidate(s) for rxn7_dehydro_54
+  reaction energy on this surface +2.74 eV -> plausibility window [1.24, 7.24] eV
+  connectivity screen:
+  s0:
+    fwd: [1.012, 2.829, 2.164, 2.382] made=False intact=False
+    rev: [3.395, 3.376, 1.434, 0.744] made=True intact=False
+    -> REJECTED (connects nothing)  (mode -1.3074)
+  s1:
+    fwd: [1.012, 2.89, 2.125, 2.378] made=False intact=False
+    rev: [1.013, 0.978, 2.858, 2.204] made=False intact=True
+    -> REJECTED (connects nothing)  (mode -0.3689)
+  s2:
+    dominant mode -0.0087 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+  s3: barrier +0.34 eV sits below the product asymptote (+2.74 eV) — cannot connect this reaction — rejected, not deferred
+  s4:
+    fwd: [3.793, 2.481, 1.437, 0.745] made=True intact=False
+    rev: [1.009, 0.959, 3.06, 2.368] made=False intact=True
+    -> CONNECTS  (mode -0.0976)
+[search] 2 candidate(s) ready for certification
+[certify] rxn7_dehydro_54: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 0.08 eV beyond it (cap 3)
+  [2] refine: converged in 5 steps, fmax=0.0046
+  s2: index-4 saddle: n_negative=4, fmax=0.0046, mode -0.0078 (analytic), barrier +2.003 eV vs the reactant complex
+  [4] refine: converged in 6 steps, fmax=0.0049
+  s4: index-2 saddle: n_negative=2, fmax=0.0049, mode -0.5200 (analytic), barrier +6.277 eV vs the reactant complex
+
+=== NOT CERTIFIED — see result.json ===

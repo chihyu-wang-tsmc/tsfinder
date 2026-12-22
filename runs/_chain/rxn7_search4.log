@@ -1,0 +1,19 @@
+[search] rxn7_dehydro_54 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 2 bond(s), 13 points, K=8.0: 11-14 3.54->1.44, 39-45 3.41->0.74
+WARNING:root:Model is being compiled this might take a while for the first time
+W0906 03:02:43.015000 483885 torch/_logging/_internal.py:1345] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+/home/mcc/.cache/uv/archive-v0/aquq91eZI7cLSO8xSh3Qm/lib/python3.12/site-packages/torch/autograd/function.py:625: UserWarning: Specified kernel cache directory is not writable! This disables kernel caching. Specified directory is /home/mcc/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1522.)
+  return super().apply(*args, **kwargs)  # type: ignore[misc]
+  top at point 11/12, dE=+6.509 eV
+  four-centre diagnostic: PASS — all changing bonds intermediate
+  5 bundled candidate(s) for rxn7_dehydro_54
+  reaction energy on this surface +2.74 eV -> plausibility window [1.24, 4.24] eV
+  connectivity screen:
+  s0: barrier +6.78 eV exceeds the 4.24 eV ceiling — not screened
+  s1: barrier +6.45 eV exceeds the 4.24 eV ceiling — not screened
+  s2:
+    dominant mode -0.0087 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+  s3: barrier +0.34 eV sits below the product asymptote (+2.74 eV) — cannot connect this reaction — rejected, not deferred
+  s4: barrier +6.34 eV exceeds the 4.24 eV ceiling — not screened
+[search] 1 candidate(s) ready for certification

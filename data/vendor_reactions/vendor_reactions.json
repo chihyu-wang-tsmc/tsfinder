@@ -1,0 +1,60 @@
+{
+ "_comment": "Vendor-supplied mapped reaction SMILES (atom-mapped, usable directly as input). Recovered 2026-07-21 from the session transcript into the repo — they had only existed in chat + result docs, a real loss risk (see the 2026-07-20 rxn-4 work). Vendor internal numbering 1-4. All are TMS-silanol (CH3)3Si-OH attacking chlorinated carbosilanes forming Si-O-Si siloxane bonds; closed-shell; elements H/C/O/Cl/Si. See memory vendor-si-scope.",
+ "level_of_theory": "wb97x + d3bj / 6-311+g(d,p) (vendor-confirmed 2026-08-25; formerly b3lyp-d3(bj)/def2-tzvp)",
+ "reactions": {
+  "rxn1_acyclic_26": {
+   "atoms": 26,
+   "mechanism": "four-center sigma-bond metathesis (acyclic): O5-H24 + Si6-C10 break, O5-Si6 + H24-C10 form",
+   "topology": "bimolecular -> bimolecular (A+B -> C+D)",
+   "status": "CERTIFIED 2026-08-31 at the reference level: champion s0, n_neg=1, imag -1256.9 cm-1, +1.085 eV vs separated (+1.664 vs complex), IRC connects. docs/results/2026-08-31-recertification-at-vendor-level.md",
+   "smiles": "[C:1]([Si:2]([C:3]([H:18])([H:19])[H:20])([C:4]([H:21])([H:22])[H:23])[O:5][H:24])([H:15])([H:16])[H:17].[Si:6]([Cl:7])([Cl:8])([Cl:9])[C:10]([Si:11]([Cl:12])([Cl:13])[Cl:14])([H:25])[H:26]>>[C:1]([Si:2]([C:3]([H:18])([H:19])[H:20])([C:4]([H:21])([H:22])[H:23])[O:5][Si:6]([Cl:7])([Cl:8])[Cl:9])([H:15])([H:16])[H:17].[C:10]([Si:11]([Cl:12])([Cl:13])[Cl:14])([H:24])([H:25])[H:26]",
+   "formerly": "rxn4_acyclic_26"
+  },
+  "rxn2_ring4_open_27": {
+   "atoms": 27,
+   "mechanism": "four-center ring-opening: silanol O9-H14 + ring C1-Si6 break, O9-Si6 + C1-H14 form (1,3-disilacyclobutane opens)",
+   "topology": "bimolecular -> unimolecular (A+B -> C, addition/insertion)",
+   "status": "CERTIFIED 2026-08-31: champion s2, n_neg=1, imag -549.0 cm-1, +0.486 eV vs separated (+0.973 vs complex), IRC connects. Same document.",
+   "smiles": "[O:9]([Si:10]([C:11]([H:15])([H:16])[H:17])([C:12]([H:18])([H:19])[H:20])[C:13]([H:21])([H:22])[H:23])[H:14].[C:1]1([H:24])([H:25])[Si:2]([Cl:3])([Cl:4])[C:5]([H:26])([H:27])[Si:6]1([Cl:7])[Cl:8]>>[C:1]([Si:2]([Cl:3])([Cl:4])[C:5]([Si:6]([Cl:7])([Cl:8])[O:9][Si:10]([C:11]([H:15])([H:16])[H:17])([C:12]([H:18])([H:19])[H:20])[C:13]([H:21])([H:22])[H:23])([H:26])[H:27])([H:14])([H:24])[H:25]",
+   "formerly": "rxn5_ring4_open_27"
+  },
+  "rxn3_ring6_elim_33": {
+   "atoms": 33,
+   "mechanism": "four-center sigma-bond metathesis on a 6-ring (ring intact): silanol O5-H27 + ring Si6-Cl17 break, O5-Si6 + Cl17-H27 (HCl) form",
+   "topology": "bimolecular -> bimolecular (A+B -> C + HCl)",
+   "status": "CERTIFIED 2026-08-31: champion s4, n_neg=1, imag -141.9 cm-1, +0.339 eV vs separated (+1.001 vs complex), IRC connects. Chosen by CONNECTIVITY: s0 is index-1 and 0.071 eV lower but its IRC lands reactant-side both directions -- the 'wrong place' the vendor's optimisation walked into. Same document.",
+   "smiles": "[C:1]([Si:2]([C:3]([H:21])([H:22])[H:23])([C:4]([H:24])([H:25])[H:26])[O:5][H:27])([H:18])([H:19])[H:20].[Si:6]1([Cl:7])([Cl:17])[C:8]([H:28])([H:29])[Si:9]([Cl:10])([Cl:11])[C:12]([H:30])([H:31])[Si:13]([Cl:14])([Cl:15])[C:16]1([H:32])[H:33]>>[C:1]([Si:2]([C:3]([H:21])([H:22])[H:23])([C:4]([H:24])([H:25])[H:26])[O:5][Si:6]1([Cl:7])[C:8]([H:28])([H:29])[Si:9]([Cl:10])([Cl:11])[C:12]([H:30])([H:31])[Si:13]([Cl:14])([Cl:15])[C:16]1([H:32])[H:33])([H:18])([H:19])[H:20].[Cl:17][H:27]",
+   "formerly": "rxn_ring6_elim_33"
+  },
+  "rxn4_ring6_open_33": {
+   "atoms": 33,
+   "mechanism": "four-center ring-opening (larger ring): silanol O13-H18 + ring C1-Si10 break, O13-Si10 + C1-H18 form",
+   "topology": "bimolecular -> unimolecular (A+B -> C)",
+   "status": "CERTIFIED 2026-08-31: champion s0, n_neg=1, imag -921.6 cm-1, +0.944 eV vs separated (+1.380 vs complex), IRC connects. Same document.",
+   "smiles": "[O:13]([Si:14]([C:15]([H:19])([H:20])[H:21])([C:16]([H:22])([H:23])[H:24])[C:17]([H:25])([H:26])[H:27])[H:18].[C:1]1([H:28])([H:29])[Si:2]([Cl:3])([Cl:4])[C:5]([H:30])([H:31])[Si:6]([Cl:7])([Cl:8])[C:9]([H:32])([H:33])[Si:10]1([Cl:11])[Cl:12]>>[C:1]([Si:2]([Cl:3])([Cl:4])[C:5]([Si:6]([Cl:7])([Cl:8])[C:9]([Si:10]([Cl:11])([Cl:12])[O:13][Si:14]([C:15]([H:19])([H:20])[H:21])([C:16]([H:22])([H:23])[H:24])[C:17]([H:25])([H:26])[H:27])([H:32])[H:33])([H:30])[H:31])([H:18])([H:28])[H:29]",
+   "formerly": "rxn_ring_open_33"
+  },
+  "rxn5_ring6_sin_84": {
+   "atoms": 84,
+   "smiles": "[C:1]([C:2]([N:3]([C:4]([C:5]([H:37])([H:38])[H:39])([H:35])[H:36])[Si:6]1([C:7]([H:40])([H:41])[H:42])[C:8]([H:43])([H:44])[Si:9]([C:10]([H:45])([H:46])[H:47])([N:27]([C:26]([C:25]([H:50])([H:51])[H:52])([H:48])[H:49])[C:28]([C:29]([H:55])([H:56])[H:57])([H:53])[H:54])[C:16]([H:58])([H:59])[Si:17]([C:18]([H:60])([H:61])[H:62])([N:19]([C:20]([C:21]([H:65])([H:66])[H:67])([H:63])[H:64])[C:22]([C:23]([H:70])([H:71])[H:72])([H:68])[H:69])[C:24]1([H:73])[H:74])([H:33])[H:34])([H:30])([H:31])[H:32].[O:11]([Si:12]([C:13]([H:76])([H:77])[H:78])([C:14]([H:79])([H:80])[H:81])[C:15]([H:82])([H:83])[H:84])[H:75]>>[C:1]([C:2]([N:3]([C:4]([C:5]([H:37])([H:38])[H:39])([H:35])[H:36])[Si:6]1([C:7]([H:40])([H:41])[H:42])[C:8]([H:43])([H:44])[Si:9]([C:10]([H:45])([H:46])[H:47])([O:11][Si:12]([C:13]([H:76])([H:77])[H:78])([C:14]([H:79])([H:80])[H:81])[C:15]([H:82])([H:83])[H:84])[C:16]([H:58])([H:59])[Si:17]([C:18]([H:60])([H:61])[H:62])([N:19]([C:20]([C:21]([H:65])([H:66])[H:67])([H:63])[H:64])[C:22]([C:23]([H:70])([H:71])[H:72])([H:68])[H:69])[C:24]1([H:73])[H:74])([H:33])[H:34])([H:30])([H:31])[H:32].[C:25]([C:26]([N:27]([C:28]([C:29]([H:55])([H:56])[H:57])([H:53])[H:54])[H:75])([H:48])[H:49])([H:50])([H:51])[H:52]",
+   "status": "IN PROGRESS 2026-09-07: endpoints accepted (react -0.330 eV, prod -0.534 eV); RitS candidates all junk, drive seed (+1.63 eV, asynchronous) is the sole survivor, mode unresolved -> DFT certification running.",
+   "mechanism": "Si-N/O-H four-centre metathesis on a Si3C3 six-ring: ring-Si9-N27(Et2) + silanol O11-H75 break; Si9-O11 + N27-H75 form (diethylamine leaves)",
+   "topology": "bimolecular -> bimolecular (A+B -> C+D)"
+  },
+  "rxn6_cage_sin_75": {
+   "atoms": 75,
+   "smiles": "[C:1]([N:2]1[C:3]([H:33])([H:34])[C:4]([H:35])([H:36])[N:5]([C:6]([H:37])([H:38])[H:39])[Si:7]12[C:13]([H:40])([H:41])[Si:14]1([C:15]([H:42])([H:43])[Si:16]3([C:17]2([H:44])[H:45])[N:18]([C:19]([H:46])([H:47])[H:48])[C:20]([H:49])([H:50])[C:21]([H:51])([H:52])[N:22]3[C:23]([H:53])([H:54])[H:55])[N:24]([C:25]([H:56])([H:57])[H:58])[C:26]([H:59])([H:60])[C:27]([H:61])([H:62])[N:28]1[C:29]([H:63])([H:64])[H:65])([H:30])([H:31])[H:32].[O:8]([Si:9]([C:10]([H:67])([H:68])[H:69])([C:11]([H:70])([H:71])[H:72])[C:12]([H:73])([H:74])[H:75])[H:66]>>[C:1]([N:2]([C:3]([C:4]([N:5]([C:6]([H:37])([H:38])[H:39])[Si:7]1([O:8][Si:9]([C:10]([H:67])([H:68])[H:69])([C:11]([H:70])([H:71])[H:72])[C:12]([H:73])([H:74])[H:75])[C:13]([H:40])([H:41])[Si:14]2([C:15]([H:42])([H:43])[Si:16]3([C:17]1([H:44])[H:45])[N:18]([C:19]([H:46])([H:47])[H:48])[C:20]([H:49])([H:50])[C:21]([H:51])([H:52])[N:22]3[C:23]([H:53])([H:54])[H:55])[N:24]([C:25]([H:56])([H:57])[H:58])[C:26]([H:59])([H:60])[C:27]([H:61])([H:62])[N:28]2[C:29]([H:63])([H:64])[H:65])([H:35])[H:36])([H:33])[H:34])[H:66])([H:30])([H:31])[H:32]",
+   "status": "IN PROGRESS 2026-09-07: RitS candidates all junk, drive seed (+1.79 eV, asynchronous four-centre) is the sole survivor, mode unresolved -> DFT certification queued (first attempt died of GPU OOM alongside rxn5).",
+   "mechanism": "Si-N chelate opening on a tricyclic Si3 cage: Si7-N2 + silanol O8-H66 break; Si7-O8 + N2-H66 form (diamine arm opens, stays tethered)",
+   "topology": "bimolecular -> unimolecular (A+B -> C)"
+  },
+  "rxn7_dehydro_54": {
+   "atoms": 54,
+   "smiles": "[C:1]([C:2]([N:3]([Si:4]([C:5]([H:25])([H:26])[H:27])([C:6]([H:28])([H:29])[H:30])[C:7]([Si:8]([C:9]([H:33])([H:34])[H:35])([C:10]([H:36])([H:37])[H:38])[N:11]([C:12]([C:13]([H:42])([H:43])[H:44])([H:40])[H:41])[H:39])([H:31])[H:32])[H:24])([H:22])[H:23])([H:19])([H:20])[H:21].[O:14]([Si:15]([C:16]([H:46])([H:47])[H:48])([C:17]([H:49])([H:50])[H:51])[C:18]([H:52])([H:53])[H:54])[H:45]>>[C:1]([C:2]([N:3]([Si:4]([C:5]([H:25])([H:26])[H:27])([C:6]([H:28])([H:29])[H:30])[C:7]([Si:8]([C:9]([H:33])([H:34])[H:35])([C:10]([H:36])([H:37])[H:38])[N:11]([C:12]([C:13]([H:42])([H:43])[H:44])([H:40])[H:41])[O:14][Si:15]([C:16]([H:46])([H:47])[H:48])([C:17]([H:49])([H:50])[H:51])[C:18]([H:52])([H:53])[H:54])([H:31])[H:32])[H:24])([H:22])[H:23])([H:19])([H:20])[H:21].[H:39][H:45]",
+   "status": "CERTIFIED 2026-09-07: n_neg=1, imag -1452 cm-1, +5.99 eV vs separated (+6.24 vs complex), IRC connects. Thermal path infeasible; catalysis question. docs/results/2026-09-07-rxn7-dehydro-first-batch2-certification.md",
+   "mechanism": "dehydrocoupling: aminosilane N11-H39 + silanol O14-H45 break; N11-O14 + H2 form",
+   "topology": "bimolecular -> bimolecular (A+B -> C+H2)"
+  }
+ },
+ "_naming": "renumbered 2026-09-04: original vendor problems are rxn1-4 (see 'formerly'); rxn5-7 are the second batch (Si-N chemistry)"
+}

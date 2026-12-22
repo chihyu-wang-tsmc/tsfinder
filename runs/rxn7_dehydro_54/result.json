@@ -1,0 +1,113 @@
+{
+ "reaction": "rxn7_dehydro_54",
+ "started": "2026-09-05T01:40:45",
+ "stages": [
+  {
+   "name": "endpoints",
+   "status": "ok",
+   "seconds": 4080.2,
+   "detail": {
+    "binding_eV": {
+     "react": -0.259,
+     "prod": -0.052
+    },
+    "separated_energy": {
+     "react": -1532.5007036512798,
+     "prod": -1532.414012453983
+    }
+   }
+  },
+  {
+   "name": "drive",
+   "status": "ok",
+   "seconds": 21.2,
+   "detail": {
+    "barrier_estimate_eV": 6.509,
+    "top_index": 11,
+    "diagnostic": "all changing bonds intermediate",
+    "refine_converged": true
+   }
+  },
+  {
+   "name": "ensemble",
+   "status": "ok",
+   "seconds": 31.6,
+   "detail": {
+    "n_candidates": 5,
+    "n_survivors": 2,
+    "single_conformer": false,
+    "ranking": [
+     {
+      "index": 3,
+      "barrier": 0.338,
+      "connects": null,
+      "unresolved": false,
+      "mode": null,
+      "note": "barrier +0.34 eV sits below the product asymptote (+2.74 eV) \u2014 cannot connect this reaction"
+     },
+     {
+      "index": 2,
+      "barrier": 2.395,
+      "connects": null,
+      "unresolved": true,
+      "mode": -0.0087,
+      "note": "dominant mode below the resolvability floor; connectivity deferred to DFT"
+     },
+     {
+      "index": 4,
+      "barrier": 6.342,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.0976,
+      "note": ""
+     },
+     {
+      "index": 1,
+      "barrier": 6.453,
+      "connects": false,
+      "unresolved": false,
+      "mode": -0.3689,
+      "note": ""
+     },
+     {
+      "index": 0,
+      "barrier": 6.783,
+      "connects": false,
+      "unresolved": false,
+      "mode": -1.3074,
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "certify",
+   "status": "failed",
+   "seconds": 6061.6,
+   "detail": {
+    "scf_solves": 15,
+    "certified": [
+     {
+      "index": "2",
+      "n_negative": 4,
+      "barrier_eV": 2.003,
+      "connects": null,
+      "steps": 5
+     },
+     {
+      "index": "4",
+      "n_negative": 2,
+      "barrier_eV": 6.277,
+      "connects": null,
+      "steps": 6
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "certified": false,
+  "reason": "no candidate certified as a connecting index-1 saddle"
+ },
+ "surface": "esen"
+}
