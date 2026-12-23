@@ -137,6 +137,23 @@ def test_the_threshold_is_the_one_the_survey_supports():
     assert np.mean(along[published & ~strongest]) < 0.01     # some other motion taken for it
 
 
+@pytest.mark.parametrize("name, alignment", [("rxn1_acyclic_26", 0.79), ("rxn3_ring6_elim_33", 0.51)])
+def test_two_delivered_transition_states_move_along_their_reaction_on_dft(name, alignment):
+    """Real reference-level modes, from the products research/study/p18b_reference_mode.py archived.
+
+    rxn3 is the one that matters: no other certified geometry here scores lower on GFN2-xTB.
+    """
+    rx, x = _champion(name)
+    z = np.load(R.REPO_ROOT / f"docs/results/data/mode_direction_reference_{name}.npz")
+    np.testing.assert_allclose(z["x"], x, atol=1e-6)
+    A = z["S"] @ z["HS"].T                                   # the Hessian, inside the searched space
+    lam, C = np.linalg.eigh((A + A.T) / 2)
+    d = describe_mode(rx, x, z["S"].T @ C[:, 0], lam[0])
+    assert d.along_reaction and d.alignment == pytest.approx(alignment, abs=0.01)
+    assert all(change > 0 for change in d.breaking.values())
+    assert all(change < 0 for change in d.forming.values())
+
+
 def test_a_rotor_saddle_keeps_its_verdict_and_gets_a_warning():
     """Reported, not gated on: stage 5 does not change except by consensus."""
     rx, x = _champion("rxn7_dehydro_54")

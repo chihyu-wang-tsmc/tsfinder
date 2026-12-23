@@ -1,9 +1,11 @@
 # `n_negative == 1` says saddle, not saddle of *what* — the mode-direction check
 
-**Date:** 2026-12-23 · **Code:** `tsfind/modes.py` · **Script:** `research/study/p18_mode_direction.py`
-(CPU, ~5 min on 4 cores; prints every table below from `data/mode_direction_survey.npz` in a second)
-· **Level:** GFN2-xTB Hessians at stored geometries, **not DFT**. What is borrowed from GFN2-xTB is
-the direction of a mode, never a count.
+**Date:** 2026-12-23 · **Code:** `tsfind/modes.py` · **Scripts:** `research/study/p18_mode_direction.py`
+(CPU, ~5 min on 4 cores; prints the GFN2-xTB tables from `data/mode_direction_survey.npz` in a
+second) and `p18b_reference_mode.py` (the reference level, on CPU) · **Level:** the statistics rest on
+GFN2-xTB Hessians at stored geometries, **not DFT**; two of the delivered transition states were then
+checked at the reference level. What is borrowed from GFN2-xTB is the direction of a mode, never a
+count.
 
 > **The claim.** One number tells the reaction mode of a transition state from its other soft modes:
 > the overlap of the mode with "breaking bonds lengthen, forming bonds shorten". On published
@@ -95,19 +97,39 @@ root of the share, so it is at most 0.055.
 - **On a learned surface it inherits the resolvability floor**: below |λ₁| = 0.05 the direction is as
   doubtful as the rest of the screen, which is why such a candidate is still `unresolved`.
 
-## Not run at vendor scale
+## At the reference level
 
-This was written on a machine without a GPU, so there is no DFT Hessian of a vendor-scale molecule
-behind it. On DFT the check has seen two small transition states, both on CPU and at low levels:
+A whole DFT Hessian at this size wants a large GPU, and this was written without one. The direction of
+the strongest mode does not need the whole Hessian: `p18b_reference_mode.py` gets it from six
+Hessian-vector products, started from the GFN2-xTB mode, at wB97X-D3(BJ)/6-311+G(d,p) on PySCF's CPU
+path (4 cores: 40 min at 26 atoms, 80 min at 33).
+
+| transition state | mode | alignment | share | Å per Å along the mode | overlap with the GFN2-xTB mode | cm⁻¹ here | cm⁻¹ published |
+|---|---|---|---|---|---|---|---|
+| rxn1_acyclic_26 `rxn4_ts_s0` | −0.4055 | 0.79 | 85 % | O–H +0.72, Si–C +0.44, O–Si −0.16, C–H −0.88 | 0.98 | −1261 | −1257 |
+| rxn3_ring6_elim_33 `rxn6_ts_s4` | −0.0538 | 0.51 | 67 % | O–H +0.13, Si–Cl +0.77, O–Si −0.16, Cl–H −0.39 | 0.99 | −147 | −142 |
+
+Both move along their reaction, all four bonds the right way, and rxn3 is the transition state that
+scores lowest in the table above. GFN2-xTB has these two curvatures wrong by factors of 2.7 and 5.5
+and the directions right, which is the assumption every other table here rests on.
+
+The imaginary frequency is the check on the exercise itself. It comes out of the same products,
+mass-weighted, and has to land on the published one, from a full analytic Hessian on a GPU. It does,
+to 0.3 % for rxn1 and to 3 % (5 cm⁻¹) for the soft mode of rxn3.
+
+**This certifies nothing.** The iteration finds a negative mode and is blind to any others. That it is
+*the* reaction mode here rests on the published count of one.
+
+With a whole DFT Hessian the check has run on two small transition states (start geometries and
+settings: the slow tests `test_dft_classifies_ml_ts_and_minima_controls` and
+`test_dft_refines_sihcl3_with_hessian_updates`), and not yet at vendor scale:
 
 | reaction | level | strongest mode | alignment |
 |---|---|---|---|
 | HCN → HNC | PBE/STO-3G | −0.488 | 0.99 |
 | SiHCl₃ → SiCl₂ + HCl | PBE/def2-SVP | −0.288 | 0.79 (Si–H +0.48, Si–Cl +0.63, H–Cl −0.87) |
 
-(start geometries and settings: the slow tests `test_dft_classifies_ml_ts_and_minima_controls` and
-`test_dft_refines_sihcl3_with_hessian_updates`). The command that closes the gap, one analytic
-Hessian per champion:
+What that would add is the modes beyond the first, in one analytic Hessian per champion:
 
 ```bash
 python -m tsfind.cli verify deliverable/vendor-level-wb97x/rxn6_ts_s4.xyz --reaction rxn3_ring6_elim_33
