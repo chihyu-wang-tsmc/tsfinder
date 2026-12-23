@@ -98,6 +98,25 @@ def test_higher_order_saddle_classified():
     assert sp.n_negative == 2
 
 
+def test_negative_modes_say_which_way_the_saddle_opens():
+    # the count is the verdict; the direction is only reported, so it must be the SAME modes
+    sp = classify_stationary_point(_Diatomic(-1), _X_EQ)
+    v = sp.negative_modes[0].reshape(2, 3)
+    assert sp.negative_modes.shape == (1, 6)
+    assert np.allclose(abs(v[1] - v[0]), [np.sqrt(2.0), 0.0, 0.0])      # the bond stretches,
+    assert np.allclose(v.sum(axis=0), 0.0)                              # nothing translates
+
+    pes = _BentTriatomic(-1)
+    sp = classify_stationary_point(pes, _X_BENT)
+    assert sp.negative_modes.shape == (2, 9)
+    assert np.allclose(sp.negative_modes @ sp.negative_modes.T, np.eye(2))
+    for v, lam in zip(sp.negative_modes, sp.vib_eigenvalues):           # same order as the spectrum
+        curvature = v @ (pes.gradient(_X_BENT + 1e-3 * v) - pes.gradient(_X_BENT - 1e-3 * v)) / 2e-3
+        assert curvature == pytest.approx(lam, rel=1e-3)
+
+    assert classify_stationary_point(_Diatomic(+1), _X_EQ).negative_modes.shape == (0, 6)
+
+
 def test_rejects_bad_shape():
     with pytest.raises(ValueError):
         classify_stationary_point(_Diatomic(+1), np.zeros((2, 3)))   # not 1-D

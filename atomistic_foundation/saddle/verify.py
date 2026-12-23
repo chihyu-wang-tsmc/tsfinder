@@ -26,6 +26,8 @@ class StationaryPoint:
     is_stationary: bool            # fmax < fmax_tol — NEVER hardcoded; mode count is only
                                    # chemically meaningful when this is True
     hessian_source: str            # "analytic" (from pes.hessian) or "finite-difference"
+    negative_modes: np.ndarray | None = None  # (n_negative, 3n) unit Cartesian directions, in the
+                                   # order of vib_eigenvalues. Reported, never part of the verdict
 
 
 _REFUSED_ATTR = "_analytic_hessian_refused"
@@ -164,10 +166,17 @@ def classify_stationary_point(pes: PES, x, *, fmax_tol: float = 0.05, h: float =
     # mode this module exists to detect (invisible on minima, wrong only at saddles).
     U = np.linalg.svd(B, full_matrices=True)[0]
     Q = U[:, B.shape[1]:]                            # orthonormal basis of the complement
-    vib = np.linalg.eigvalsh(Q.T @ H @ Q)
+    H_vib = Q.T @ H @ Q
+    vib = np.linalg.eigvalsh(H_vib)
+    n_negative = int((vib < -neg_tol).sum())
+    # The count says "saddle"; only the eigenvector says a saddle of WHAT (see tsfind/modes.py). A
+    # second decomposition on purpose: every number the verdict rests on still comes from the line
+    # above, bit for bit what it was before directions were recorded.
+    negative_modes = (Q @ np.linalg.eigh(H_vib)[1][:, :n_negative]).T
 
     return StationaryPoint(fmax=fmax, vib_eigenvalues=vib,
-                           n_negative=int((vib < -neg_tol).sum()),
+                           n_negative=n_negative,
                            n_trans_rot=int(B.shape[1]),
                            is_stationary=bool(fmax < fmax_tol),
-                           hessian_source=source)
+                           hessian_source=source,
+                           negative_modes=negative_modes)

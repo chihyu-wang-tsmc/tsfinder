@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from tsfind.geometry import EV, fingerprint
+from tsfind.modes import ModeDirection, describe_mode
 
 #: Refinement tolerance for acceptance. The drive stage's looser 0.02 leaves barriers 0.01-0.09 eV
 #: high; continuing the same refinement to 0.005 costs 1-2 steps and closes it to <= 0.011 eV.
@@ -47,6 +48,9 @@ class Certificate:
     irc: list[dict] = field(default_factory=list)
     barrier_eV: float | None = None
     reference: str = ""
+    #: What each negative mode moves, strongest first. Reported, never part of the verdict; empty
+    #: when the reaction is unknown (nothing says which bonds should move) or there is no such mode.
+    directions: list[ModeDirection] = field(default_factory=list)
 
     def summary(self) -> str:
         kind = ("transition state" if self.is_transition_state else
@@ -54,12 +58,19 @@ class Certificate:
         bar = f", barrier {self.barrier_eV:+.3f} eV vs {self.reference}" if self.barrier_eV is not None else ""
         conn = "" if self.connects is None else (
             ", IRC connects the reaction" if self.connects else ", IRC does NOT connect")
+        way = "" if not self.directions else (
+            " along the reaction" if self.directions[0].along_reaction else
+            " NOT along the reaction")
         return (f"{kind}: n_negative={self.n_negative}, fmax={self.fmax:.4f}, "
-                f"mode {self.vib[0]:+.4f} ({self.hessian_source}){bar}{conn}")
+                f"mode {self.vib[0]:+.4f}{way} ({self.hessian_source}){bar}{conn}")
 
 
 def classify(pes, x, rx=None, *, fmax_tol: float = 0.05, log=print) -> Certificate:
-    """Classify a geometry. No refinement, no assumptions — just the Hessian verdict."""
+    """Classify a geometry. No refinement, no assumptions — just the Hessian verdict.
+
+    With `rx`, also say which way each negative mode moves the reaction's bonds. That is a report
+    and a warning: it does not touch the verdict.
+    """
     from atomistic_foundation.saddle.verify import classify_stationary_point
     from tsfind.surfaces import scf_solves
 
@@ -71,10 +82,23 @@ def classify(pes, x, rx=None, *, fmax_tol: float = 0.05, log=print) -> Certifica
         refine_steps=0, scf_solves=scf_solves(pes),
         fingerprint=fingerprint(x, rx.fingerprint_pairs) if rx else [],
         is_transition_state=(sp.n_negative == 1), is_minimum=(sp.n_negative == 0),
+        directions=[describe_mode(rx, x, v, lam)
+                    for v, lam in zip(sp.negative_modes, sp.vib_eigenvalues)] if rx else [],
     )
     if not sp.is_stationary:
         log(f"  WARNING: fmax {sp.fmax:.4f} exceeds {fmax_tol} — this is not a stationary point, "
             f"so the index below describes a point on a slope")
+    for d in cert.directions:
+        log(f"  {d.text()}")
+    stray = sum(not d.along_reaction for d in cert.directions)
+    if cert.is_transition_state and stray:
+        log("  WARNING: index 1, but this is not the reaction's motion — it looks like the saddle "
+            "of something else (a group on its rotational barrier, a conformer flip). The verdict is "
+            "unchanged; confirm connectivity on DFT (tsfind certify --irc always) before using its "
+            "barrier")
+    elif stray:
+        log(f"  negative modes that are not the reaction: {stray} of {cert.n_negative}. If one is "
+            f"a rotating group, settle it and re-certify (research/study/p17b_rotor.py)")
     return cert
 
 

@@ -163,11 +163,16 @@ def cmd_verify(args) -> int:
     import numpy as np
 
     from tsfind import certify as C
+    from tsfind import reactions as R
     from tsfind.geometry import read_xyz
     from tsfind.surfaces import INFO, make_surface
 
     syms, x = read_xyz(args.geometry)
     print(f"{args.geometry}: {len(syms)} atoms, elements {sorted(set(syms))}")
+    rx = R.load(args.reaction) if args.reaction else None
+    if rx and syms != rx.symbols:
+        raise ValueError(f"the atoms of {args.geometry} are not in the map order of {rx.name}, so "
+                         f"there is no telling which of its bonds should break and form")
     if args.surface != "dft":
         print(f"WARNING: --surface {args.surface} is NOT a certification. Learned surfaces cannot\n"
               f"         count Hessian eigenvalues: measured 4-12 negative modes at geometries a\n"
@@ -177,9 +182,9 @@ def cmd_verify(args) -> int:
 
     if args.refine:
         print(f"refining to fmax {args.fmax} first…")
-        cert = C.accept(pes, x, fmax=args.fmax, tag="verify")
+        cert = C.accept(pes, x, rx, fmax=args.fmax, tag="verify")
     else:
-        cert = C.classify(pes, x)
+        cert = C.classify(pes, x, rx)
 
     print()
     print(f"  n_negative      : {cert.n_negative}")
@@ -188,6 +193,10 @@ def cmd_verify(args) -> int:
     print(f"  Hessian source  : {cert.hessian_source}")
     verdict = ("TRANSITION STATE" if cert.is_transition_state else
                "MINIMUM" if cert.is_minimum else f"index-{cert.n_negative} saddle — NOT a species")
+    way = ", ".join(f"{d.eigenvalue:+.4f} {'along' if d.along_reaction else 'NOT along'} the "
+                    f"reaction ({d.alignment:.2f})" for d in cert.directions)
+    if cert.n_negative:
+        print(f"  mode direction  : {way or 'not checked — pass --reaction to say which bonds move'}")
     print(f"  verdict         : {verdict}")
     if not cert.is_transition_state and not cert.is_minimum:
         print("\n  An index > 1 point is neither a species nor a transition state. If it came from\n"
@@ -197,7 +206,9 @@ def cmd_verify(args) -> int:
         Path(args.out).write_text(
             "\n".join([f"geometry {args.geometry}", f"n_negative {cert.n_negative}",
                        f"fmax {cert.fmax:.6f}", f"modes {list(np.round(cert.vib[:6], 6))}",
-                       f"hessian {cert.hessian_source}", f"verdict {verdict}"]) + "\n")
+                       f"hessian {cert.hessian_source}"]
+                      + ([f"mode direction {way}"] if way else [])
+                      + [f"verdict {verdict}"]) + "\n")
         print(f"\nwrote {args.out}")
     return 0 if (cert.is_transition_state or cert.is_minimum) else 2
 
@@ -263,6 +274,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     v = sub.add_parser("verify", help="certify one geometry (works standalone)")
     v.add_argument("geometry", help="single-frame .xyz")
+    v.add_argument("--reaction", help="bundled name or mapped SMILES: also report whether each "
+                                      "negative mode moves the bonds this reaction breaks and forms")
     v.add_argument("--surface", default="dft", help="default dft; anything else is a pre-screen")
     v.add_argument("--refine", action="store_true", help="refine to a stationary point first")
     v.add_argument("--fmax", type=float, default=0.005)

@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from tsfind.geometry import EV, distances, fingerprint
+from tsfind.modes import ModeDirection, describe_mode
 
 #: A bond counts as made below this multiple of the summed covalent radii.
 FORMED_FACTOR = 1.30
@@ -58,6 +59,7 @@ class Candidate:
     unresolved: bool = False             # mode too soft for the screen to be trusted
     sides: list[dict] = field(default_factory=list)
     note: str = ""
+    direction: ModeDirection | None = None   # what the dominant mode moves; reported, not screened on
 
 
 def _side_class(rx, x, formed_factor=FORMED_FACTOR, intact_factor=INTACT_FACTOR) -> tuple[bool, bool]:
@@ -81,6 +83,9 @@ def screen_connectivity(pes, rx, x, *, step: float = 0.30, fmax: float = 0.002,
     sitting on a slope once rejected a genuine transition state by 0.01 A. Relaxation is free on a
     learned surface, so it is done properly here (fmax 0.002, not the 0.01 the DFT stage could
     afford).
+
+    Returns (mode, connects, sides, unresolved, direction). The last says which way the dominant
+    mode moves the mapped bonds; it is recorded and does not enter the screen's verdict.
     """
     from atomistic_foundation.saddle.minimize import fire_minimize
     from atomistic_foundation.saddle.refine import _projected_modes
@@ -90,10 +95,12 @@ def screen_connectivity(pes, rx, x, *, step: float = 0.30, fmax: float = 0.002,
     v = Q @ V[:, 0]
     v /= np.linalg.norm(v)
     mode = float(lam[0])
+    direction = describe_mode(rx, x, v, mode)
+    log(f"    {direction.text()}")
     if abs(mode) < min_mode:
         log(f"    dominant mode {mode:+.4f} is below the resolvability floor {min_mode} — "
             f"UNRESOLVED, deferring connectivity to DFT")
-        return mode, None, [], True
+        return mode, None, [], True, direction
 
     scale = step / float(np.max(np.linalg.norm(v.reshape(-1, 3), axis=1)))
     sides = []
@@ -106,7 +113,7 @@ def screen_connectivity(pes, rx, x, *, step: float = 0.30, fmax: float = 0.002,
         log(f"    {tag}: {sides[-1]['fingerprint']} made={made} intact={intact}"
             f"{'' if res.converged else '  (relaxation NOT converged)'}")
     connects = any(s["made"] for s in sides) and any(s["intact"] for s in sides)
-    return mode, connects, sides, False
+    return mode, connects, sides, False, direction
 
 
 def run_ensemble(pes, rx, samples, x_react, x_prod=None, *, refine_fmax: float = 0.01,
@@ -166,8 +173,9 @@ def run_ensemble(pes, rx, samples, x_react, x_prod=None, *, refine_fmax: float =
             log(f"  s{c.index}: {c.note} — rejected, not deferred")
             continue
         log(f"  s{c.index}:")
-        c.mode, c.connects, c.sides, c.unresolved = screen_connectivity(
-            pes, rx, c.x, min_mode=min_mode, log=log)
+        screened = screen_connectivity(pes, rx, c.x, min_mode=min_mode, log=log)
+        c.mode, c.connects, c.sides, c.unresolved = screened[:4]
+        c.direction = screened[4] if len(screened) > 4 else None    # a swapped-in screen may omit it
         if c.unresolved:
             c.note = "dominant mode below the resolvability floor; connectivity deferred to DFT"
         else:
