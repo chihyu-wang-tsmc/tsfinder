@@ -117,6 +117,13 @@ The imaginary frequency is the check on the exercise itself. It comes out of the
 mass-weighted, and has to land on the published one, from a full analytic Hessian on a GPU. It does,
 to 0.3 % for rxn1 and to 3 % (5 cm⁻¹) for the soft mode of rxn3.
 
+Three of those 5 cm⁻¹ are the integration grid. PySCF's CPU gradient leaves out, by default, that the
+grid moves with the atoms; the energies include it, and along the same mode they give −144. Halving the
+step changes neither number (`curvature_check` in the archive), and on SiHCl₃ setting
+`grid_response = True` closes the gap. The other 2 cm⁻¹ were not traced. None of this touches the
+direction. But the gap is 0.0015 Ha/Å², more than the 0.001 that decides a count: a reason not to count
+soft modes from finite differences of this gradient. The analytic Hessian has the response switched on.
+
 **This certifies nothing.** The iteration finds a negative mode and is blind to any others. That it is
 *the* reaction mode here rests on the published count of one.
 
