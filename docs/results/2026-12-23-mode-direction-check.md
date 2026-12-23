@@ -95,11 +95,19 @@ root of the share, so it is at most 0.055.
 - **On a learned surface it inherits the resolvability floor**: below |λ₁| = 0.05 the direction is as
   doubtful as the rest of the screen, which is why such a candidate is still `unresolved`.
 
-## Not run
+## Not run at vendor scale
 
-No DFT Hessian at vendor scale: this was written on a machine without a GPU. The DFT path was
-exercised only on HCN → HNC (PBE/STO-3G on CPU, alignment 0.99). The command that closes this, one
-analytic Hessian per champion:
+This was written on a machine without a GPU, so there is no DFT Hessian of a vendor-scale molecule
+behind it. On DFT the check has seen two small transition states, both on CPU and at low levels:
+
+| reaction | level | strongest mode | alignment |
+|---|---|---|---|
+| HCN → HNC | PBE/STO-3G | −0.488 | 0.99 |
+| SiHCl₃ → SiCl₂ + HCl | PBE/def2-SVP | −0.288 | 0.79 (Si–H +0.48, Si–Cl +0.63, H–Cl −0.87) |
+
+(start geometries and settings: the slow tests `test_dft_classifies_ml_ts_and_minima_controls` and
+`test_dft_refines_sihcl3_with_hessian_updates`). The command that closes the gap, one analytic
+Hessian per champion:
 
 ```bash
 python -m tsfind.cli verify deliverable/vendor-level-wb97x/rxn6_ts_s4.xyz --reaction rxn3_ring6_elim_33
