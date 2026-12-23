@@ -63,6 +63,14 @@ Yes — with three honest caveats from running this pipeline on four vendor reac
 - **Stage 5 is fixed.** Comparing generator A to generator B means: same endpoints, same stages 2–4,
   and the score is what stage 5 certifies (n_negative, connectivity, barrier, and DFT cost in SCF
   solves). `runs/<reaction>/result.json` records all of it.
+- **The mode's direction is reported, not judged.** An index-1 saddle can be the saddle of something
+  else: a methyl group on its rotational barrier has `n_negative == 1` too. Stages 3 and 5 therefore
+  record which way each negative mode moves the mapped bonds (`direction` / `directions` in
+  `result.json`) and warn when its `alignment` with "breaking bonds lengthen, forming bonds shorten"
+  is below 0.25. It enters neither the screen, nor the walk down the ranking, nor the certificate;
+  making it a gate would be a stage-5 change, so by consensus only. A replacement
+  `screen_connectivity` may return it as a fifth value or leave it out. The numbers behind 0.25, and
+  what the check cannot see: `results/2026-12-23-mode-direction-check.md`.
 
 ## How to run a swap experiment
 

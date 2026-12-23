@@ -58,7 +58,9 @@ The lesson is mechanical, not philosophical: **force convergence is not stationa
 atom system with soft torsions, `fmax < 0.006` is satisfied 0.8–1.1 eV above the floor of a shallow
 valley. A tighter force threshold does not fix this; only a Hessian does.
 
-`tsfind verify` is that check, packaged.
+`tsfind verify` is that check, packaged. Add `--reaction <name>` and it also says whether the negative
+mode moves the bonds that reaction breaks and forms, or only something like a rotating methyl group,
+which is index 1 as well.
 
 ---
 
@@ -209,6 +211,7 @@ defined at the 0.05 eV level. **Prefer separated reactants** for anything shippe
 | limit | what happens | mitigation in the tool |
 |---|---|---|
 | **Near-flat reaction mode** | the connectivity screen's displacement direction is noise, and the verdict becomes arbitrary. This is the one failure the Hessian does **not** catch: the wrongly-kept saddle is a real saddle | candidates with \|λ₁\| < 0.05 Ha/Å² are marked `unresolved` and their connectivity is deferred to a DFT IRC rather than screened |
+| **A saddle of some other motion** | a group standing on its rotational barrier is a genuine index-1 saddle, so the count alone calls it a transition state | the direction of every negative mode is recorded, with a warning when it is not the reaction's; the verdict still belongs to the Hessian and the IRC |
 | **Ranking accuracy** | the learned surface's ranking error (0.03–0.05 eV) is the same size as the conformer gaps that decide a champion (0.04–0.2 eV) | `certify` accepts **every** candidate within `--error-band` (default 0.06 eV) of the leader, not just the leader |
 | **Out-of-span chemistry** | the drive fails loudly — one holdout's drive topped at a phantom +6.8 eV and refined to `n_negative = 3` | caught by certification at a cost of ~16 solves; the ensemble route is independent of the surface's span and worked on that same reaction |
 | **Single conformer** | barriers run 0.20–0.47 eV high across this family | results are labelled `single_conformer_upper_bound` when no candidate set was supplied |

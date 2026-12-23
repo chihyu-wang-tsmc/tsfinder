@@ -10,6 +10,12 @@ import json
 from pathlib import Path
 
 
+def _along(directions) -> str:
+    """Table cell: does each mode run along the reaction? Records from before the check have none."""
+    return ", ".join(f"{'yes' if d['along_reaction'] else 'NO'} ({d['alignment']:.2f})"
+                     for d in directions or [] if d) or "—"
+
+
 def render(rundir) -> str:
     path = Path(rundir)
     if path.is_dir():
@@ -34,6 +40,11 @@ def render(rundir) -> str:
                 f"({result.get('hessian', 'hessian')})",
                 f"- reaction mode {result['reaction_mode']:+.4f} Ha/A^2, "
                 f"fmax {result['fmax']:.5f}"]
+        way = result.get("direction")
+        if way:
+            out.append(f"- the mode runs {'along' if way['along_reaction'] else '**NOT along**'} "
+                       f"the reaction (alignment {way['alignment']:.2f}, "
+                       f"{way['reacting_share']:.0%} of its motion on the reacting atoms)")
         if result.get("barrier_eV") is not None:
             out.append(f"- **barrier {result['barrier_eV']:+.3f} eV** vs {result['reference']}")
         if result.get("connects") is not None:
@@ -55,23 +66,25 @@ def render(rundir) -> str:
         ranking = s.get("detail", {}).get("ranking")
         if ranking:
             out += ["## Candidate ranking (search surface — advisory)", "",
-                    "| candidate | surface barrier (eV) | connects | dominant mode |",
-                    "|---|---|---|---|"]
+                    "| candidate | surface barrier (eV) | connects | dominant mode | "
+                    "along the reaction |",
+                    "|---|---|---|---|---|"]
             for r in ranking:
                 conn = ("unresolved" if r.get("unresolved") else
                         "yes" if r.get("connects") else "no")
                 out.append(f"| s{r['index']} | {r['barrier']:+.3f} | {conn} | "
-                           f"{r.get('mode', '—')} |")
+                           f"{r.get('mode', '—')} | {_along([r.get('direction')])} |")
             out += ["", "Ranking is advisory: the surface's own ranking error is comparable to the "
                         "conformer gaps that decide a champion, which is why the reference stage "
                         "certifies every candidate inside that error band.", ""]
         certified = s.get("detail", {}).get("certified")
         if certified:
             out += ["## Reference certification", "",
-                    "| candidate | n_negative | barrier (eV) | connects | refine steps |",
-                    "|---|---|---|---|---|"]
+                    "| candidate | n_negative | along the reaction | barrier (eV) | connects | "
+                    "refine steps |",
+                    "|---|---|---|---|---|---|"]
             for c in certified:
-                out.append(f"| s{c['index']} | {c['n_negative']} | "
+                out.append(f"| s{c['index']} | {c['n_negative']} | {_along(c.get('directions'))} | "
                            f"{'—' if c['barrier_eV'] is None else format(c['barrier_eV'], '+.3f')} | "
                            f"{c['connects']} | {c['steps']} |")
             out.append("")
@@ -79,6 +92,10 @@ def render(rundir) -> str:
     out += ["## How to read this", "",
             "- `n_negative == 1` from a Hessian is what makes a geometry a transition state. "
             "Force convergence alone is not stationarity.",
+            "- *Along the reaction* asks whether a negative mode lengthens the breaking bonds while "
+            "shortening the forming ones (alignment 0-1, one entry per negative mode). It is a "
+            "warning light, not part of the verdict: a **NO** on an index-1 saddle means some other "
+            "motion, such as a rotating group, until a DFT IRC says otherwise.",
             "- A barrier from a single conformer is an **upper bound**; this family's "
             "single-conformer barriers ran 0.20-0.47 eV high.",
             "- Barriers against a reactant complex are not unique at the 0.05 eV level (the "

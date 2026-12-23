@@ -264,6 +264,7 @@ def stage_search(reaction: str, *, out: str = "runs", surface: str = "esen",
              ranking=[dict(index=c.index, barrier=round(c.barrier, 3), connects=c.connects,
                            unresolved=c.unresolved,
                            mode=round(c.mode, 4) if np.isfinite(c.mode) else None,
+                           direction=c.direction.record() if c.direction else None,
                            note=c.note) for c in cands])
     if not surv:
         log("[search] no candidate survived the connectivity screen — nothing to certify")
@@ -373,13 +374,16 @@ def stage_certify(reaction: str, *, out: str = "runs", max_certify: int = 3,
              scf_solves=scf_solves(dft),
              certified=[dict(index=str(i), n_negative=c.n_negative,
                              barrier_eV=None if c.barrier_eV is None else round(c.barrier_eV, 3),
-                             connects=c.connects, steps=c.refine_steps) for i, c in certified])
+                             connects=c.connects, steps=c.refine_steps,
+                             directions=[d.record() for d in c.directions])
+                        for i, c in certified])
 
     if champion:
         i, c = champion
         rd.record["result"] = dict(
             certified=True, candidate=f"s{i}", n_negative=c.n_negative,
-            reaction_mode=round(float(c.vib[0]), 4), fmax=round(c.fmax, 5),
+            reaction_mode=round(float(c.vib[0]), 4), direction=c.directions[0].record(),
+            fmax=round(c.fmax, 5),
             barrier_eV=None if c.barrier_eV is None else round(c.barrier_eV, 3),
             reference=c.reference, connects=c.connects, hessian=c.hessian_source,
             geometry=f"certified_s{i}.xyz",

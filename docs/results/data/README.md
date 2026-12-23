@@ -11,6 +11,10 @@ d = np.load("docs/results/data/rxn7_dehydro_54_ts_certified.npz", allow_pickle=T
 print(d["note"].item(), d["n_neg"].item(), d["e"].item())
 ```
 
+Two files are not certified geometries: `rxn7_dehydro_54_methyl_rotor_gfn2.npz` is a deliberate
+non-transition-state (a negative control), and `mode_direction_survey.npz` is a table of
+measurements with no geometry in it.
+
 ## Two traps
 
 **1. Filenames use the pre-2026-09-04 numbering.** The four vendor reactions were reactions 4–7 in
