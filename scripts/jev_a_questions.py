@@ -33,7 +33,7 @@ TOUCHING = 1.30     # times the summed covalent radii; the connectivity screen's
 #: B3LYP-D3(BJ)/def2-TZVP and rxn5-7 at the present standard. README.md says where each one comes from.
 REACTION_ENERGY_EV = {
     "rxn1_acyclic_26": -1.4, "rxn2_ring4_open_27": -2.5, "rxn3_ring6_elim_33": -0.4,
-    "rxn4_ring6_open_33": None, "rxn5_ring6_sin_84": -0.9, "rxn6_cage_sin_75": -1.4,
+    "rxn4_ring6_open_33": -1.5, "rxn5_ring6_sin_84": -0.9, "rxn6_cage_sin_75": -1.4,
     "rxn7_dehydro_54": 2.4,
 }
 

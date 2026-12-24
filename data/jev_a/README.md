@@ -62,8 +62,8 @@ RitS 猜完過渡態之後（階段 1）、模型開始精修之前（階段 2�
   rxn4 的 s1 到 s4，2026-08-31 的報告說重驗過，但沒附每個的數字。
 - **rxn5 的 5 個**，專案只寫全部是壞的，沒有逐個記錄。
 - **能量差的來源也混了兩種設定**，所以只留一位小數。現在的設定：rxn5、rxn6、rxn7（`runs/` 的存檔）。
-  舊設定：rxn1、rxn3（`data/endpoints/`）、rxn2（2026-07-22 的報告，−2.54 eV）。
-  rxn4 還沒有，題目裡先寫 `null`。
+  舊設定：rxn1、rxn3（`data/endpoints/`）、rxn2（2026-07-22 的報告，−2.54 eV）、
+  rxn4（專案裡原本沒有，用 `x_prod` 以舊設定補算，−1.52 eV；同一個算法算 rxn2 也得到 −2.54 eV）。
 
 補上答案時只要改 `answers.csv`，再跑一次 `scripts/jev_a_questions.py` 和
 `tests/tsfind/test_jev_a_questions.py`。
