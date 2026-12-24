@@ -64,6 +64,7 @@ ts_finder/         DFT method layer (SCF, gradients, analytic Hessians, GPU back
 atomistic_foundation/  saddle toolbox (FIRE, Bofill refiner, classifier) + ML training utilities
 gpu_dft_diagnose/  the profiling harness
 data/              mapped reaction SMILES, certified endpoints, TS candidate sets
+models/            Meta's eSEN-sm-conserving (OMol25) checkpoint, under the FAIR Chemistry License
 docs/results/data/ certified geometries (*.npz) — everything a shipped number rests on
 tests/             pytest suite (269 tests; tsfind's subset needs no GPU)
 runs/              per-reaction working directories (checkpoints, geometries, logs); _chain/ holds
