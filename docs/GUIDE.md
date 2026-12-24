@@ -274,6 +274,7 @@ data/
   vendor_reactions/   the four mapped reaction SMILES
   endpoints/          certified endpoints, so a first run is free
   ts_samples/         TS candidate sets for the ensemble stage
+  jev_a/              those sets as questions, with answers, for the planned decision model between stages 1 and 2
 research/
   frozen copies of every analysis script the result documents cite (see its README)
 deliverable/

@@ -1,0 +1,36 @@
+﻿id,answer,why,screen,screen_source,screen_quote,dft,dft_level,dft_source,dft_quote
+rxn1_acyclic_26/s0,1,DFT 剛好 1 個虛頻，兩側接對,kept,docs/results/2026-08-13-packaged-pipeline-validation-and-rxn6-discrepancy.md,| rxn 4 (acyclic) | s0 | 1 |,passed,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 4 — acyclic condensation | s0 | 1 | −1256.9 | **+1.085 eV** | +1.664 | connects ✓ |
+rxn1_acyclic_26/s1,,DFT 數過是 1 個虛頻，兩端沒有紀錄,,,,incomplete,former,docs/results/2026-07-29-warmstart-and-screen-negative.md,*known certified* TS conformer (rxn4 s1)
+rxn1_acyclic_26/s2,,DFT 精修過，但沒寫各自的結果，只說這批裡有 2 個和 4 個虛頻的,,,,incomplete,former,docs/results/2026-07-26-rxn4-barrier-correction-and-rits-eval.md,RitS samples included index-2 and index-4 saddles
+rxn1_acyclic_26/s3,,DFT 精修過，但沒寫各自的結果，只說這批裡有 2 個和 4 個虛頻的,,,,incomplete,former,docs/results/2026-07-26-rxn4-barrier-correction-and-rits-eval.md,RitS samples included index-2 and index-4 saddles
+rxn1_acyclic_26/s4,,DFT 精修過，但沒寫各自的結果，只說這批裡有 2 個和 4 個虛頻的,,,,incomplete,former,docs/results/2026-07-26-rxn4-barrier-correction-and-rits-eval.md,RitS samples included index-2 and index-4 saddles
+rxn2_ring4_open_27/s0,,DFT 數過是 1 個虛頻，兩端沒有紀錄,,,,incomplete,former,research/rits/audit_567.log,s0: +1.079 eV n_neg=1
+rxn2_ring4_open_27/s1,,DFT 數過是 1 個虛頻，兩端沒有紀錄,,,,incomplete,former,research/rits/audit_567.log,s1: +1.146 eV n_neg=1
+rxn2_ring4_open_27/s2,1,DFT 剛好 1 個虛頻，兩側接對,kept,docs/results/2026-08-13-packaged-pipeline-validation-and-rxn6-discrepancy.md,| rxn 5 (4-ring opening) | s2 | 1 |,passed,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 5 — 4-ring opening | s2 | 1 | −549.0 | **+0.486 eV** | +0.973 | connects ✓ |
+rxn2_ring4_open_27/s3,,DFT 數過是 1 個虛頻，兩端沒有紀錄,,,,incomplete,former,research/rits/audit_567.log,s3: +1.068 eV n_neg=1
+rxn2_ring4_open_27/s4,,DFT 數過是 1 個虛頻，兩端沒有紀錄,,,,incomplete,former,research/rits/audit_567.log,s4: +1.114 eV n_neg=1
+rxn3_ring6_elim_33/s0,0,DFT 剛好 1 個虛頻，但兩側都滑回反應物,kept,docs/results/2026-08-07-omol25-surface-swap.md,| s0 | +0.772 | +0.873 | 0.074 Å | **−0.0045** |,failed,present,docs/results/2026-08-31-recertification-at-vendor-level.md,lands on the **reactant side in both directions**
+rxn3_ring6_elim_33/s1,0,DFT 數到 2 個虛頻,kept,docs/results/2026-08-07-omol25-surface-swap.md,| s1 | +1.141 | +1.107 | 0.048 Å | −0.0367 |,failed,former,research/rits/audit_567.log,s1: +1.107 eV n_neg=2
+rxn3_ring6_elim_33/s2,0,DFT 精修不收斂,kept,docs/results/2026-08-07-omol25-surface-swap.md,| s2 | +3.134 | never converged | — | −0.0059 |,failed,former,research/rits/audit_567.log,s2: NOT CONVERGED
+rxn3_ring6_elim_33/s3,0,模型淘汰：能障 9.56 eV，高過上限,rejected,docs/results/2026-08-07-omol25-surface-swap.md,"| s3 | +9.563 | never converged | — | −2.5165 | connects | implausible, filtered |",,,,
+rxn3_ring6_elim_33/s4,1,DFT 剛好 1 個虛頻，兩側接對,kept,docs/results/2026-08-07-omol25-surface-swap.md,| s4 | +0.916 | +0.892 | 0.046 Å | −0.0624 | connects | **retain** |,passed,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 6 — 6-ring + HCl elim. | **s4** | 1 | −141.9 | **+0.339 eV** | +1.001 | connects ✓ |
+rxn4_ring6_open_33/s0,1,DFT 剛好 1 個虛頻，兩側接對,kept,docs/GUIDE.md,"5/5 candidates connect, ranked",passed,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 7 — 6-ring opening | s0 | 1 | −921.6 | **+0.944 eV** | +1.380 | connects ✓ |
+rxn4_ring6_open_33/s1,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,kept,docs/GUIDE.md,"5/5 candidates connect, ranked",passed,former,research/rits/audit_567.log,s1: +1.772 eV n_neg=1
+rxn4_ring6_open_33/s2,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,kept,docs/GUIDE.md,"5/5 candidates connect, ranked",passed,former,research/rits/audit_567.log,s2: +1.487 eV n_neg=1
+rxn4_ring6_open_33/s3,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,kept,docs/GUIDE.md,"5/5 candidates connect, ranked",passed,former,research/rits/audit_567.log,s3: +1.330 eV n_neg=1
+rxn4_ring6_open_33/s4,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,kept,docs/GUIDE.md,"5/5 candidates connect, ranked",passed,former,research/rits/audit_567.log,s4: +1.480 eV n_neg=1
+rxn5_ring6_sin_84/s0,0,模型淘汰：能障太高，或精修不收斂（專案只寫 5 個全壞，沒有逐個記錄）,rejected,docs/STAGES.md,"Si-N reactions RitS returned only junk (candidates 6-25 eV over the plausibility ceiling, or",,,,
+rxn5_ring6_sin_84/s1,0,模型淘汰：能障太高，或精修不收斂（專案只寫 5 個全壞，沒有逐個記錄）,rejected,docs/STAGES.md,"Si-N reactions RitS returned only junk (candidates 6-25 eV over the plausibility ceiling, or",,,,
+rxn5_ring6_sin_84/s2,0,模型淘汰：能障太高，或精修不收斂（專案只寫 5 個全壞，沒有逐個記錄）,rejected,docs/STAGES.md,"Si-N reactions RitS returned only junk (candidates 6-25 eV over the plausibility ceiling, or",,,,
+rxn5_ring6_sin_84/s3,0,模型淘汰：能障太高，或精修不收斂（專案只寫 5 個全壞，沒有逐個記錄）,rejected,docs/STAGES.md,"Si-N reactions RitS returned only junk (candidates 6-25 eV over the plausibility ceiling, or",,,,
+rxn5_ring6_sin_84/s4,0,模型淘汰：能障太高，或精修不收斂（專案只寫 5 個全壞，沒有逐個記錄）,rejected,docs/STAGES.md,"Si-N reactions RitS returned only junk (candidates 6-25 eV over the plausibility ceiling, or",,,,
+rxn6_cage_sin_75/s0,0,模型淘汰：精修不收斂,rejected,runs/rxn6_cage_sin_75/run.log,s0: refine did NOT converge,,,,
+rxn6_cage_sin_75/s1,0,模型淘汰：能障 15.69 eV，高過上限,rejected,runs/rxn6_cage_sin_75/run.log,s1: barrier +15.69 eV exceeds the 3.45 eV ceiling,,,,
+rxn6_cage_sin_75/s2,0,模型淘汰：能障 16.38 eV，高過上限,rejected,runs/rxn6_cage_sin_75/run.log,s2: barrier +16.38 eV exceeds the 3.45 eV ceiling,,,,
+rxn6_cage_sin_75/s3,0,模型淘汰：能障 6.63 eV，高過上限,rejected,runs/rxn6_cage_sin_75/run.log,s3: barrier +6.63 eV exceeds the 3.45 eV ceiling,,,,
+rxn6_cage_sin_75/s4,0,模型淘汰：兩側都滑到產物,rejected,runs/rxn6_cage_sin_75/run.log,-> REJECTED (connects nothing)  (mode -0.0643),,,,
+rxn7_dehydro_54/s0,0,模型淘汰：沒有一側是反應物,rejected,runs/rxn7_dehydro_54/run.log,-> REJECTED (connects nothing)  (mode -1.3074),,,,
+rxn7_dehydro_54/s1,0,模型淘汰：沒有一側是產物,rejected,runs/rxn7_dehydro_54/run.log,-> REJECTED (connects nothing)  (mode -0.3689),,,,
+rxn7_dehydro_54/s2,0,DFT 數到 4 個虛頻,kept,runs/rxn7_dehydro_54/run.log,dominant mode -0.0087 is below the resolvability floor 0.05,failed,present,runs/rxn7_dehydro_54/run.log,s2: index-4 saddle: n_negative=4
+rxn7_dehydro_54/s3,0,模型淘汰：能障比產物還低，不可能接得起來,rejected,runs/rxn7_dehydro_54/run.log,s3: barrier +0.34 eV sits below the product asymptote (+2.74 eV),,,,
+rxn7_dehydro_54/s4,1,第一次數到 2 個虛頻，把旁邊的乙胺基轉開後剩 1 個，兩側接對,kept,runs/rxn7_dehydro_54/run.log,-> CONNECTS  (mode -0.0976),passed,present,docs/results/2026-09-07-rxn7-dehydro-first-batch2-certification.md,**connects** — fwd → reactant side; rev → product side
