@@ -22,20 +22,16 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from tsfind import reactions as R
-from tsfind.geometry import distances, read_xyz_frames
+from tsfind.geometry import EV, distances, read_xyz_frames
 
 OUT = REPO / "data" / "jev_a"
 
 BROKEN = 1.45       # times the normal length; the connectivity screen's INTACT_FACTOR
 TOUCHING = 1.30     # times the summed covalent radii; the connectivity screen's FORMED_FACTOR
 
-#: Products minus reactants, all molecules apart, on DFT (eV). One decimal, because rxn1-4 are at the former
-#: B3LYP-D3(BJ)/def2-TZVP and rxn5-7 at the present standard. README.md says where each one comes from.
-REACTION_ENERGY_EV = {
-    "rxn1_acyclic_26": -1.4, "rxn2_ring4_open_27": -2.5, "rxn3_ring6_elim_33": -0.4,
-    "rxn4_ring6_open_33": -1.5, "rxn5_ring6_sin_84": -0.9, "rxn6_cage_sin_75": -1.4,
-    "rxn7_dehydro_54": 2.4,
-}
+#: Products minus reactants (eV) for the two reactions whose endpoint files lack it: rxn2 from the 2026-07-22
+#: report, rxn4 from `jev_a_checks.py --energy`. Both at the former B3LYP-D3(BJ)/def2-TZVP.
+ENERGY_NOT_ON_FILE_EV = {"rxn2_ring4_open_27": -2.54, "rxn4_ring6_open_33": -1.52}
 
 QUESTION = {
     "worth_refining": {
@@ -77,14 +73,36 @@ def kept_bonds(rx) -> list[tuple[int, int]]:
     return sorted(tuple(sorted(b)) for b in left.keys() & right.keys())
 
 
+def endpoint_file(rx):
+    """The two relaxed endpoints: bundled for rxn1-4, written by `tsfind endpoints` for every later reaction."""
+    bundle = REPO / f"data/endpoints/{rx.name}.npz"
+    return np.load(bundle if bundle.exists() else REPO / f"runs/{rx.name}/checkpoint.npz", allow_pickle=True)
+
+
+def reaction_energy(rx) -> float:
+    """Products minus reactants on DFT, every molecule on its own (eV).
+
+    One decimal, because rxn1-4 are at the former setting and the later ones at the present standard. The two
+    sides of one subtraction are always at the same setting: energies of two settings must never be mixed.
+    """
+    z = endpoint_file(rx)
+    if "esep_prod" in z.files:
+        side = {s: float(z[f"esep_{s}"]) for s in ("react", "prod")}
+    elif "frag_react_0_e" in z.files:           # a side that is one molecule has no separate fragments
+        side = {s: sum(float(z[k]) for k in z.files if k.startswith(f"frag_{s}_") and k.endswith("_e"))
+                or float(z[f"endpoint_{s}_e"]) for s in ("react", "prod")}
+    else:
+        return round(ENERGY_NOT_ON_FILE_EV[rx.name], 1)
+    return round((side["prod"] - side["react"]) * EV, 1)
+
+
 def endpoint_molecules(rx) -> dict[str, list[dict[int, np.ndarray]]]:
     """Relaxed coordinates by atom number, one dict per molecule (or per whole side where that is on file)."""
-    bundle = REPO / f"data/endpoints/{rx.name}.npz"
-    z = np.load(bundle if bundle.exists() else REPO / f"runs/{rx.name}/checkpoint.npz", allow_pickle=True)
+    z = endpoint_file(rx)
     out = {}
     for side, smiles in zip(("react", "prod"), rx.smiles.split(">>")):
         fragments = [sorted(R._bond_map(f)[1]) for f in smiles.split(".")]
-        whole = f"x_{side}" if bundle.exists() else f"endpoint_{side}"
+        whole = f"x_{side}" if f"x_{side}" in z.files else f"endpoint_{side}"
         parts = ([(range(1, rx.n_atoms + 1), z[whole])] if whole in z.files else
                  [(maps, z[f"frag_{side}_{i}_x"]) for i, maps in enumerate(fragments)])
         out[side] = [dict(zip(maps, np.reshape(x, (-1, 3)))) for maps, x in parts]
@@ -165,7 +183,7 @@ def build() -> list[dict]:
         normal, close = endpoint_facts(rx)
         for i, x in enumerate(read_xyz_frames(REPO / f"data/ts_samples/{name}.xyz")):
             state = {"reaction": equation(rx),
-                     "products_minus_reactants_eV": REACTION_ENERGY_EV[name], **clues(rx, x, normal, close)}
+                     "products_minus_reactants_eV": reaction_energy(rx), **clues(rx, x, normal, close)}
             out.append({"id": f"{name}/s{i}", "state": state, "questions": QUESTION})
     return out
 

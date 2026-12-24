@@ -5,16 +5,16 @@ import json
 import sys
 from pathlib import Path
 
-import numpy as np
 import pytest
 
 pytest.importorskip("rdkit", reason="the questions quote the reaction equation")
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
+import jev_a_checks as C
 import jev_a_questions as J
 
-EV = 27.211386245988
+from tsfind import reactions as R
 
 
 @pytest.fixture(scope="module")
@@ -40,6 +40,18 @@ def test_the_file_is_what_the_script_builds(questions):
         assert stored == {**built, "state": {k: v for k, v in built["state"].items() if k != "reaction"}}
 
 
+def test_the_short_equation_is_the_same_reaction():
+    from rdkit import Chem
+    from rdkit.Chem.rdMolDescriptors import CalcMolFormula
+
+    def formulas(text):
+        return [sorted(CalcMolFormula(Chem.MolFromSmiles(m)) for m in side.split(".")) for side in text.split(">>")]
+
+    for name in R.available():
+        rx = R.load(name)
+        assert formulas(J.equation(rx)) == formulas(rx.smiles), name
+
+
 def test_a_question_holds_only_what_is_known_before_stage_2(questions):
     for q in questions:
         assert set(q["state"]) == {"reaction", "products_minus_reactants_eV", "bonds_that_must_change",
@@ -63,19 +75,45 @@ def test_answers_follow_the_rule_and_quote_their_source(questions):
                 assert row[f"{stage}_quote"] and row[f"{stage}_quote"] in source, (name, stage)
 
 
-def test_reaction_energies_match_the_files():
-    def molecules(z, side):
-        parts = [float(z[k]) for k in z.files if k.startswith(f"frag_{side}_") and k.endswith("_e")]
-        return sum(parts) if parts else float(z[f"endpoint_{side}_e"])
+def test_reaction_energies_match_the_reports():
+    def reported(file, number):
+        assert number in (REPO / "docs/results" / file).read_text(encoding="utf-8")
+        return round(float(number.replace("−", "-")), 1)
 
-    for name in ("rxn1_acyclic_26", "rxn3_ring6_elim_33"):
-        z = np.load(REPO / f"data/endpoints/{name}.npz", allow_pickle=True)
-        assert round((float(z["esep_prod"]) - float(z["esep_react"])) * EV, 1) == J.REACTION_ENERGY_EV[name]
-    for name in ("rxn5_ring6_sin_84", "rxn6_cage_sin_75", "rxn7_dehydro_54"):
-        z = np.load(REPO / f"runs/{name}/checkpoint.npz", allow_pickle=True)
-        assert round((molecules(z, "prod") - molecules(z, "react")) * EV, 1) == J.REACTION_ENERGY_EV[name]
+    energy = {name: J.reaction_energy(R.load(name)) for name in R.available()}
+    batch_1 = "2026-07-23-rxn6-and-stepwise-mechanism-synthesis.md"
+    assert energy["rxn1_acyclic_26"] == reported(batch_1, "−1.36")
+    assert energy["rxn2_ring4_open_27"] == reported(batch_1, "−2.54")
+    assert energy["rxn3_ring6_elim_33"] == reported(batch_1, "−0.39")
+    assert energy["rxn7_dehydro_54"] == reported("2026-09-07-rxn7-dehydro-first-batch2-certification.md", "+2.36")
+    assert energy["rxn4_ring6_open_33"] == -1.5         # in no report: jev_a_checks.py --energy
+    assert (energy["rxn5_ring6_sin_84"], energy["rxn6_cage_sin_75"]) == (-0.9, -1.4)
 
 
 def test_what_jev_has_to_beat(questions):
     assert J.pass_marks(questions, J.answers()) == {
         "answered": 27, "always no": 18, "plain rule": 23, "knows the reaction only": 25}
+
+
+def test_answers_belong_to_the_right_guess():
+    matched = C.numbering()
+    assert len(matched) == 14 and all(number == nearest for _, number, nearest in matched)
+
+
+def test_other_code_measures_the_same(questions):
+    count, apart = C.largest_disagreement(questions, C.measured_again())
+    assert count == 6 * len(questions) and apart < 0.0051
+
+
+def test_what_the_limits_rest_on(questions):
+    key, again = J.answers(), C.measured_again()
+    every, ring, final = C.squeezed()
+    assert (len(every), len(ring), len(final)) == (8, 7, 4)
+    assert "rxn4_ring6_open_33/s1" in every and key["rxn4_ring6_open_33/s1"]["answer"] == "1"
+    assert all(key[guess]["answer"] == "0" for guess in final)
+    table = C.limits(questions, key)
+    assert [table[2.4, s] for s in C.STRETCHED] == [(14, 2), (14, 1), (14, 0), (14, 0), (14, 0), (13, 0), (11, 0),
+                                                    (10, 0)]
+    assert C.project_limits(again, key) == (10, 0)
+    assert len(C.suspicious(again)) == 13
+    assert C.ordinary_change(again)[0] < 1.04
