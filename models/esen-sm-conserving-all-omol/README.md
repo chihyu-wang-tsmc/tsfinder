@@ -31,8 +31,10 @@ calc = FAIRChemCalculator(unit, task_name="omol")   # set atoms.info["charge"] a
 
 Checked with fairchem-core 2.27.0 on CPU, on the first frame of
 `data/ts_samples/rxn1_acyclic_26.xyz`: energy identical to loading `esen-sm-conserving-all-omol`
-by name from Hugging Face, forces equal to within 4e-7 eV/Å. `tsfind` itself still loads the model
-by name from Hugging Face; it does not read this directory.
+by name from Hugging Face, forces equal to within 4e-7 eV/Å.
+
+`tsfind`'s `esen` surface loads these files (`load_omol25_unit` in `tsfind/surfaces.py`) and falls
+back to Hugging Face if they are missing.
 
 ## Licence
 

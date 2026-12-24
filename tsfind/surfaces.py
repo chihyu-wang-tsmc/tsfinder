@@ -24,6 +24,7 @@ from a DFT Hessian, always. See `tsfind.certify`.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 import numpy as np
@@ -70,7 +71,7 @@ INFO = {
         "esen", "eSEN-sm-conserving (OMol25)", "wB97M-V/def2-TZVPD",
         notes="best forces at our certified saddles (0.0067-0.0129 Ha/A); energy-conserving "
               "(forces are -grad E, required for saddle search)",
-        extras=("fairchem-core", "HuggingFace access to facebook/OMol25")),
+        extras=("fairchem-core",)),
     "uma": SurfaceInfo(
         "uma", "UMA-s-1p1 (OMol25)", "wB97M-V/def2-TZVPD",
         notes="best conformer ranking measured (0.031 eV max pairwise error)",
@@ -110,6 +111,46 @@ class _CachedSurface:
         return self._key == np.asarray(x, float).tobytes()
 
 
+#: Checkpoints shipped in this repository: model name -> (weights, atomic reference energies).
+#: Anything not listed, or not present on disk, is downloaded from HuggingFace by fairchem.
+BUNDLED_MODELS = {
+    "esen-sm-conserving-all-omol": ("esen_sm_conserving_all.pt", "iso_atom_elem_refs.yaml"),
+}
+MODELS_DIR = Path(__file__).resolve().parents[1] / "models"
+
+
+def bundled_checkpoint(model: str) -> tuple[Path, Path] | None:
+    """(weights, atom refs) for a model shipped under `models/`, or None if it is not there."""
+    if model not in BUNDLED_MODELS:
+        return None
+    weights, refs = (MODELS_DIR / model / name for name in BUNDLED_MODELS[model])
+    return (weights, refs) if weights.is_file() and refs.is_file() else None
+
+
+def load_omol25_unit(model: str, device: str = "cuda"):
+    """A fairchem predict unit: from the bundled checkpoint if there is one, else HuggingFace."""
+    from fairchem.core.units.mlip_unit.api.inference import InferenceSettings
+
+    # Spelled out because no name works everywhere: fairchem-core 2.27 made this argument
+    # mandatory and removed "default" in favour of "single_point"; earlier versions know only
+    # "default". Both names mean exactly these values, so results do not depend on the version.
+    settings = InferenceSettings(tf32=False, activation_checkpointing=True, merge_mole=False,
+                                 compile=False, external_graph_gen=False,
+                                 internal_graph_gen_version=2)
+    bundled = bundled_checkpoint(model)
+    if bundled is None:
+        from fairchem.core import pretrained_mlip
+
+        return pretrained_mlip.get_predict_unit(model, inference_settings=settings, device=device)
+
+    from fairchem.core.units.mlip_unit import load_predict_unit
+    from omegaconf import OmegaConf
+
+    weights, refs = bundled
+    return load_predict_unit(str(weights), inference_settings=settings, device=device,
+                             atom_refs=OmegaConf.load(refs))
+
+
 class OMol25Surface(_CachedSurface):
     """eSEN or UMA from the OMol25 family, via fairchem.
 
@@ -121,9 +162,9 @@ class OMol25Surface(_CachedSurface):
                  device: str = "cuda", charge: int = 0, spin: int = 1):
         super().__init__()
         from ase import Atoms
-        from fairchem.core import FAIRChemCalculator, pretrained_mlip
+        from fairchem.core import FAIRChemCalculator
 
-        unit = pretrained_mlip.get_predict_unit(model, device=device)
+        unit = load_omol25_unit(model, device)
         try:
             self.calc = FAIRChemCalculator(unit, task_name="omol")
         except TypeError:                       # single-task checkpoints take no task name

@@ -112,18 +112,23 @@ def cmd_doctor(args) -> int:
     except Exception:
         print("  GPU     unknown (torch not importable)")
 
-    print("\n  OMol25 model access (gated on HuggingFace):")
+    print("\n  OMol25 models (esen ships in models/; uma is gated on HuggingFace):")
     try:
-        from fairchem.core import pretrained_mlip
+        import fairchem.core  # noqa: F401
+
+        from tsfind.surfaces import load_omol25_unit
         for model in ("esen-sm-conserving-all-omol", "uma-s-1p1"):
             try:
-                pretrained_mlip.get_predict_unit(model, device="cpu")
+                load_omol25_unit(model, device="cpu")
                 print(f"    ok      {model}")
             except Exception as exc:
-                kind = type(exc).__name__
-                hint = ("accept the licence at huggingface.co/facebook/OMol25 (and /UMA) "
-                        "then run: hf auth login")
-                print(f"    BLOCKED {model}  ({kind}) → {hint}")
+                # Blame the licence only when HuggingFace refused; anything else is a real error.
+                if type(exc).__module__.startswith("huggingface_hub"):
+                    hint = ("accept the licence at huggingface.co/facebook/OMol25 (and /UMA) "
+                            "then run: hf auth login")
+                else:
+                    hint = (str(exc).splitlines() or [""])[0][:90]
+                print(f"    BLOCKED {model}  ({type(exc).__name__}) → {hint}")
     except Exception:
         print("    skipped (fairchem-core not installed)")
 
