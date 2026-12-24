@@ -92,12 +92,13 @@ RitS 猜完過渡態之後（階段 1）、模型開始精修之前（階段 2�
 1. 反應式加進 `data/vendor_reactions/vendor_reactions.json`，用 `tsfind inspect <反應>` 看要斷、要接的鍵對不對。
    這套線索只適用斷兩條、接兩條、四個原子圍成一圈的反應；不是的話，出題的程式會停下來。
 2. `tsfind endpoints <反應>`。兩端和能量差都會存進 `runs/<反應>/checkpoint.npz`，出題的程式自己會讀。
-3. RitS 猜 5 個，存成 `data/ts_samples/<反應>.xyz`，註解行留空。記下 RitS 的版本、權重、亂數種子和取樣步數。
+3. RitS 猜 5 個，存成 `data/ts_samples/<反應>.xyz`，註解行留空。RitS 的版本、權重、亂數種子和取樣步數，都要記在這裡。
 4. `python scripts/jev_a_questions.py` 產生題目。
 5. `tsfind search <反應>`，再 `tsfind certify <反應> --max-certify 6 --error-band 99`。照平常的設定，DFT 看滿 3 個就停，
    剩下的會沒有答案。
 6. 照上面的規則填 `answers.csv`，每題附出處和原文。
 7. `python scripts/jev_a_checks.py`，再跑 `tests/tsfind/test_jev_a_questions.py`。題數和及格線會變，測試裡的數字
    要跟著改；先弄清楚為什麼變，再改。
+8. 決定哪些反應拿來訓練、哪些拿來考試，寫在這裡。同一個反應不能兩邊都有。
 
 要改規則、門檻、欄位、問句或小數位數，就把整批題目重做一次，新舊不要混在一起考。
