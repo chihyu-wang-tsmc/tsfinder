@@ -227,7 +227,7 @@ uv run --extra dev --extra gpu --extra embed python -m tsfind.cli doctor
 |---|---|
 | reference DFT | `--extra gpu` (gpu4pyscf, cupy) |
 | endpoint construction | `--extra embed` (RDKit) |
-| OMol25 surfaces (`esen`, `uma`) | `--with fairchem-core`, plus HuggingFace access to `facebook/OMol25` **and** `facebook/UMA` — two separate gated repositories |
+| OMol25 surfaces (`esen`, `uma`) | `--with fairchem-core`. `esen` loads from `models/`, offline; `uma` also needs HuggingFace access to the gated `facebook/UMA` |
 | AIMNet2 | `--with aimnet2calc` and a matching `torch-cluster` wheel |
 | GFN2-xTB | `--with tblite` |
 

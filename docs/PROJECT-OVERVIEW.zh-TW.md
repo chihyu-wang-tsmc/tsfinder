@@ -199,7 +199,7 @@ rxn 7 上 eSEN 的間距是 0.060 eV、最大觀察誤差 0.055 eV —— 剛好
 - **判準要量在主張所在的地方。** 「有沒有留在原地」要量在反應座標指紋上,不要量笛卡兒範數 ——
   外圍甲基自由轉子會把範數撐大,但和物種存不存在無關。
 - **執行方式:** 一律 `uv run --extra dev --extra gpu`(需要時加 `--extra embed`),且在專案根目錄執行。
-  OMol25 模型需 HuggingFace 授權(`facebook/OMol25`、`facebook/UMA` 是**兩個**獨立的 gated repo)。
+  `esen` 模型已放在 `models/`,離線即可載入;`uma` 仍需 HuggingFace 授權(`facebook/UMA`,gated repo)。
 
 ---
 

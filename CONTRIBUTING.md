@@ -13,8 +13,8 @@ uv run --extra dev --extra gpu --extra embed python -m tsfind.cli doctor
 ```
 
 `doctor` tells you what works and what each missing piece blocks. Notable externals: the OMol25
-surfaces (`esen`, `uma`) need `--with fairchem-core` plus HuggingFace access to `facebook/OMol25`
-and `facebook/UMA` (two separate gated repos); GFN2-xTB needs `--with tblite`.
+surfaces (`esen`, `uma`) need `--with fairchem-core`, and `uma` also needs HuggingFace access to the
+gated `facebook/UMA` (`esen` loads from `models/`); GFN2-xTB needs `--with tblite`.
 
 **Scratch space:** this machine's /tmp is a small tmpfs that other workloads fill; a full /tmp
 kills PySCF mid-run (it writes integral scratch there by default). Export
