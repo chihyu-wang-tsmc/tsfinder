@@ -1,0 +1,59 @@
+[endpoints] using the endpoints bundled for rxn3_ring6_elim_33 (pass --build to construct them from SMILES instead)
+[endpoints] imported from /mnt/e/claude/tsfinder/data/endpoints/rxn3_ring6_elim_33.npz
+[search] rxn3_ring6_elim_33 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 2 bond(s), 13 points, K=8.0: 5-6 3.09->1.61, 17-27 2.46->1.28
+  [ 0] dE= -0.005 eV  [0.965, 2.071, 3.093, 2.463]  (13 it)
+  [ 1] dE= +0.048 eV  [0.964, 2.067, 2.972, 2.364]  (45 it)
+  [ 2] dE= +0.083 eV  [0.966, 2.084, 2.847, 2.265]  (55 it)
+  [ 3] dE= +0.195 eV  [0.968, 2.076, 2.727, 2.168]  (45 it)
+  [ 4] dE= +0.313 eV  [0.975, 2.093, 2.603, 2.07]  (51 it)
+  [ 5] dE= +0.457 eV  [0.981, 2.096, 2.481, 1.973]  (51 it)
+  [ 6] dE= +0.640 eV  [0.989, 2.108, 2.357, 1.876]  (51 it)
+  [ 7] dE= +0.861 eV  [1.002, 2.121, 2.234, 1.779]  (51 it)
+  [ 8] dE= +1.124 eV  [1.024, 2.142, 2.111, 1.682]  (51 it)
+  [ 9] dE= +1.447 eV  [1.065, 2.17, 1.989, 1.586]  (50 it)
+  [10] dE= +1.750 eV  [1.144, 2.242, 1.865, 1.487]  (54 it)
+  [11] dE= +0.251 eV  [2.2, 4.494, 1.726, 1.369]  (117 it)
+  [12] dE= +0.065 eV  [2.281, 4.412, 1.615, 1.28]  (31 it)
+  top at point 10/12, dE=+1.750 eV
+  four-centre diagnostic: PASS — all changing bonds intermediate
+  refine: converged in 6 steps, fmax=0.0085
+  5 bundled candidate(s) for rxn3_ring6_elim_33
+  + drive seed appended as the last candidate
+  reaction energy on this surface -0.07 eV -> plausibility window [-1.57, 4.43] eV
+  s0: refine converged in 5 steps, barrier +0.974 eV
+  s1: refine converged in 3 steps, barrier +1.342 eV
+  s2: refine converged in 17 steps, barrier +3.335 eV
+  s3: refine converged in 22 steps, barrier +9.764 eV
+  s4: refine converged in 4 steps, barrier +1.117 eV
+  s5: refine converged in 0 steps, barrier +1.661 eV
+  connectivity screen:
+  s0:
+    dominant mode -0.0045 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+  s1:
+    dominant mode -0.0367 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+  s2:
+    dominant mode -0.0059 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+  s3: barrier +9.76 eV exceeds the 4.43 eV ceiling — not screened
+  s4:
+    fwd: [0.962, 2.065, 3.293, 2.466] made=False intact=True
+    rev: [2.137, 4.054, 1.632, 1.288] made=True intact=False
+    -> CONNECTS  (mode -0.0624)
+  s5:
+    fwd: [2.65, 4.632, 1.62, 1.285] made=True intact=False
+    rev: [0.963, 2.074, 3.341, 2.73] made=False intact=True
+    -> CONNECTS  (mode -0.1953)
+[search] 5 candidate(s) ready for certification
+[certify] rxn3_ring6_elim_33: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 1000000000.0 eV beyond it (cap 2)
+  [1] refine: converged in 2 steps, fmax=0.0032
+  s1: index-2 saddle: n_negative=2, fmax=0.0032, mode -0.0423 (analytic), barrier +1.268 eV vs the reactant complex
+  [2] refine: converged in 2 steps, fmax=0.0047
+  the learned surface could not resolve this candidate's connectivity (dominant mode below the floor), so it is being decided here
+  IRC on relaxed landings — this is the expensive part; two free relaxations at the reference level
+[certify] rxn3_ring6_elim_33: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 1000000000.0 eV beyond it (cap 2)
+  [1] resumed from checkpoint (2 refine steps)
+  s1: index-2 saddle: n_negative=2, fmax=0.0032, mode -0.0423 (analytic), barrier +1.268 eV vs the reactant complex
+  [2] resumed from checkpoint (2 refine steps)
+  the learned surface could not resolve this candidate's connectivity (dominant mode below the floor), so it is being decided here
+  IRC on relaxed landings — this is the expensive part; two free relaxations at the reference level
