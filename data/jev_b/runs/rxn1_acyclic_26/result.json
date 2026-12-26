@@ -1,0 +1,87 @@
+{
+ "reaction": "rxn1_acyclic_26",
+ "started": "2026-12-26T16:11:43",
+ "stages": [
+  {
+   "name": "endpoints",
+   "status": "ok",
+   "seconds": 0.0,
+   "detail": {
+    "source": "/home/claude/jx/wt/data/endpoints/rxn1_acyclic_26.npz"
+   }
+  },
+  {
+   "name": "drive",
+   "status": "failed",
+   "seconds": 366.9,
+   "detail": {
+    "barrier_estimate_eV": 6.711,
+    "top_index": 7,
+    "diagnostic": "5-24 already fully broken (2.66 A, 2.74x r_cov)",
+    "refine_converged": true
+   }
+  },
+  {
+   "name": "ensemble",
+   "status": "ok",
+   "seconds": 612.9,
+   "detail": {
+    "n_candidates": 6,
+    "n_survivors": 5,
+    "single_conformer": false,
+    "ranking": [
+     {
+      "index": 0,
+      "barrier": 1.697,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.4589,
+      "note": ""
+     },
+     {
+      "index": 3,
+      "barrier": 1.786,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.3736,
+      "note": ""
+     },
+     {
+      "index": 4,
+      "barrier": 1.921,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.3871,
+      "note": ""
+     },
+     {
+      "index": 1,
+      "barrier": 2.034,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.4766,
+      "note": ""
+     },
+     {
+      "index": 2,
+      "barrier": 2.078,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.4277,
+      "note": ""
+     },
+     {
+      "index": 5,
+      "barrier": 9.745,
+      "connects": null,
+      "unresolved": false,
+      "mode": null,
+      "note": "barrier +9.74 eV exceeds the 3.46 eV ceiling"
+     }
+    ]
+   }
+  }
+ ],
+ "result": {},
+ "surface": "esen"
+}

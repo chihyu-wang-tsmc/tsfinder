@@ -1,0 +1,20 @@
+﻿id,answer,why,sides_by,dft_level,source,quote
+rxn2_ring4_open_27/s5,0,DFT 剛好 1 個虛頻，但兩側都滑回反應物,dft,present,data/jev_b/runs/rxn2_ring4_open_27/run.log,"s5: transition state: n_negative=1, fmax=0.0050, mode -0.0031 (analytic), barrier -0.215 eV vs the reactant complex, IRC does NOT connect"
+rxn2_ring4_open_27/s2,1,DFT 剛好 1 個虛頻，兩側由 DFT 確認接對,dft,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 5 — 4-ring opening | s2 | 1 | −549.0 | **+0.486 eV** | +0.973 | connects ✓ |
+rxn2_ring4_open_27/s3,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,present,data/jev_b/runs/rxn2_ring4_open_27/run.log,"s3: transition state: n_negative=1, fmax=0.0017, mode -0.1640 (analytic), barrier +0.837 eV vs the reactant complex, IRC connects the reaction"
+rxn2_ring4_open_27/s0,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s0: +1.079 eV n_neg=1
+rxn2_ring4_open_27/s4,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s4: +1.114 eV n_neg=1
+rxn2_ring4_open_27/s1,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s1: +1.146 eV n_neg=1
+rxn3_ring6_elim_33/s0,0,DFT 剛好 1 個虛頻，但兩側都滑回反應物,dft,present,docs/results/2026-08-31-recertification-at-vendor-level.md,lands on the **reactant side in both directions**
+rxn3_ring6_elim_33/s4,1,DFT 剛好 1 個虛頻，兩側由 DFT 確認接對,dft,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 6 — 6-ring + HCl elim. | **s4** | 1 | −141.9 | **+0.339 eV** | +1.001 | connects ✓ |
+rxn3_ring6_elim_33/s1,0,DFT 數到 2 個虛頻,,present,data/jev_b/runs/rxn3_ring6_elim_33/run.log,"s1: index-2 saddle: n_negative=2, fmax=0.0032, mode -0.0423 (analytic), barrier +1.268 eV vs the reactant complex"
+rxn3_ring6_elim_33/s5,,沒有送過 DFT,,,,
+rxn3_ring6_elim_33/s2,0,DFT 精修不收斂,,former,research/rits/audit_567.log,s2: NOT CONVERGED
+rxn4_ring6_open_33/s5,0,DFT 剛好 1 個虛頻，但兩側都滑回反應物,dft,present,data/jev_b/runs/rxn4_ring6_open_33/run.log,"s5: transition state: n_negative=1, fmax=0.0040, mode -0.0020 (analytic), barrier +0.527 eV vs the reactant complex, IRC does NOT connect"
+rxn4_ring6_open_33/s0,1,DFT 剛好 1 個虛頻，兩側由 DFT 確認接對,dft,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 7 — 6-ring opening | s0 | 1 | −921.6 | **+0.944 eV** | +1.380 | connects ✓ |
+rxn4_ring6_open_33/s3,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,present,data/jev_b/runs/rxn4_ring6_open_33/run.log,"s3: transition state: n_negative=1, fmax=0.0023, mode -0.2313 (analytic), barrier +1.416 eV vs the reactant complex, IRC connects the reaction"
+rxn4_ring6_open_33/s2,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s2: +1.487 eV n_neg=1
+rxn4_ring6_open_33/s4,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s4: +1.480 eV n_neg=1
+rxn4_ring6_open_33/s1,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s1: +1.772 eV n_neg=1
+rxn7_dehydro_54/s2,0,DFT 數到 4 個虛頻,,present,runs/rxn7_dehydro_54/run.log,s2: index-4 saddle: n_negative=4
+rxn7_dehydro_54/s4,1,第一次數到 2 個虛頻，把旁邊的乙胺基轉開後剩 1 個，兩側由 DFT 確認接對,dft,present,docs/results/2026-09-07-rxn7-dehydro-first-batch2-certification.md,**connects** — fwd → reactant side; rev → product side

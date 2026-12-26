@@ -1,0 +1,137 @@
+{
+ "reaction": "rxn2_ring4_open_27",
+ "started": "2026-12-25T08:02:52",
+ "stages": [
+  {
+   "name": "endpoints",
+   "status": "ok",
+   "seconds": 3340.7,
+   "detail": {
+    "binding_eV": {
+     "react": -0.253,
+     "prod": 0.0
+    },
+    "separated_energy": {
+     "react": -2983.9173823839633,
+     "prod": -2984.011750491479
+    }
+   }
+  },
+  {
+   "name": "drive",
+   "status": "failed",
+   "seconds": 104.8,
+   "detail": {
+    "barrier_estimate_eV": 1.36,
+    "top_index": 10,
+    "diagnostic": "1-6 still at equilibrium (1.93 A, 1.03x r_cov)",
+    "refine_converged": true
+   }
+  },
+  {
+   "name": "ensemble",
+   "status": "ok",
+   "seconds": 181.1,
+   "detail": {
+    "n_candidates": 6,
+    "n_survivors": 6,
+    "single_conformer": false,
+    "ranking": [
+     {
+      "index": 5,
+      "barrier": 0.186,
+      "connects": null,
+      "unresolved": true,
+      "mode": -0.0076,
+      "note": "dominant mode below the resolvability floor; connectivity deferred to DFT"
+     },
+     {
+      "index": 2,
+      "barrier": 0.94,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.1596,
+      "note": ""
+     },
+     {
+      "index": 3,
+      "barrier": 0.983,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.1509,
+      "note": ""
+     },
+     {
+      "index": 0,
+      "barrier": 1.011,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.1985,
+      "note": ""
+     },
+     {
+      "index": 4,
+      "barrier": 1.024,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.1829,
+      "note": ""
+     },
+     {
+      "index": 1,
+      "barrier": 1.11,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.1239,
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "certify",
+   "status": "ok",
+   "seconds": 8762.2,
+   "detail": {
+    "scf_solves": 48,
+    "certified": [
+     {
+      "index": "5",
+      "n_negative": 1,
+      "barrier_eV": -0.215,
+      "connects": false,
+      "steps": 4
+     },
+     {
+      "index": "2",
+      "n_negative": 1,
+      "barrier_eV": 0.737,
+      "connects": true,
+      "steps": 1
+     },
+     {
+      "index": "3",
+      "n_negative": 1,
+      "barrier_eV": 0.837,
+      "connects": true,
+      "steps": 1
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "certified": true,
+  "candidate": "s2",
+  "n_negative": 1,
+  "reaction_mode": -0.1605,
+  "fmax": 0.00159,
+  "barrier_eV": 0.737,
+  "reference": "the reactant complex",
+  "connects": true,
+  "hessian": "analytic",
+  "geometry": "certified_s2.xyz",
+  "single_conformer_upper_bound": false
+ },
+ "surface": "esen"
+}
