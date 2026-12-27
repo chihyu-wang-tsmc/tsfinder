@@ -9,7 +9,7 @@ rxn2_ring4_open_27/s1,,DFT 數過是 1 個虛頻，兩端沒有紀錄,,,,incompl
 rxn2_ring4_open_27/s2,1,DFT 剛好 1 個虛頻，兩側接對,kept,docs/results/2026-08-13-packaged-pipeline-validation-and-rxn6-discrepancy.md,| rxn 5 (4-ring opening) | s2 | 1 |,passed,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 5 — 4-ring opening | s2 | 1 | −549.0 | **+0.486 eV** | +0.973 | connects ✓ |
 rxn2_ring4_open_27/s3,,DFT 數過是 1 個虛頻，兩端沒有紀錄,,,,incomplete,former,research/rits/audit_567.log,s3: +1.068 eV n_neg=1
 rxn2_ring4_open_27/s4,,DFT 數過是 1 個虛頻，兩端沒有紀錄,,,,incomplete,former,research/rits/audit_567.log,s4: +1.114 eV n_neg=1
-rxn3_ring6_elim_33/s0,0,DFT 剛好 1 個虛頻，但兩側都滑回反應物,kept,docs/results/2026-08-07-omol25-surface-swap.md,| s0 | +0.772 | +0.873 | 0.074 Å | **−0.0045** |,failed,present,docs/results/2026-08-31-recertification-at-vendor-level.md,lands on the **reactant side in both directions**
+rxn3_ring6_elim_33/s0,1,DFT 剛好 1 個虛頻，兩側接對,kept,docs/results/2026-08-07-omol25-surface-swap.md,| s0 | +0.772 | +0.873 | 0.074 Å | **−0.0045** |,passed,present,data/jev_b/runs/rxn3_ring6_elim_33/s0_certify.json,"""verdict"": ""connects"""
 rxn3_ring6_elim_33/s1,0,DFT 數到 2 個虛頻,kept,docs/results/2026-08-07-omol25-surface-swap.md,| s1 | +1.141 | +1.107 | 0.048 Å | −0.0367 |,failed,former,research/rits/audit_567.log,s1: +1.107 eV n_neg=2
 rxn3_ring6_elim_33/s2,0,DFT 精修不收斂,kept,docs/results/2026-08-07-omol25-surface-swap.md,| s2 | +3.134 | never converged | — | −0.0059 |,failed,former,research/rits/audit_567.log,s2: NOT CONVERGED
 rxn3_ring6_elim_33/s3,0,模型淘汰：能障 9.56 eV，高過上限,rejected,docs/results/2026-08-07-omol25-surface-swap.md,"| s3 | +9.563 | never converged | — | −2.5165 | connects | implausible, filtered |",,,,

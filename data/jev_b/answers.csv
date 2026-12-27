@@ -5,7 +5,7 @@ rxn2_ring4_open_27/s3,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,mod
 rxn2_ring4_open_27/s0,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s0: +1.079 eV n_neg=1
 rxn2_ring4_open_27/s4,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s4: +1.114 eV n_neg=1
 rxn2_ring4_open_27/s1,1,DFT 剛好 1 個虛頻，兩側由模型確認接對,model,former,research/rits/audit_567.log,s1: +1.146 eV n_neg=1
-rxn3_ring6_elim_33/s0,0,DFT 剛好 1 個虛頻，但兩側都滑回反應物,dft,present,docs/results/2026-08-31-recertification-at-vendor-level.md,lands on the **reactant side in both directions**
+rxn3_ring6_elim_33/s0,1,DFT 剛好 1 個虛頻，兩側由 DFT 確認接對,dft,present,data/jev_b/runs/rxn3_ring6_elim_33/s0_certify.json,"""verdict"": ""connects"""
 rxn3_ring6_elim_33/s4,1,DFT 剛好 1 個虛頻，兩側由 DFT 確認接對,dft,present,docs/results/2026-08-31-recertification-at-vendor-level.md,| rxn 6 — 6-ring + HCl elim. | **s4** | 1 | −141.9 | **+0.339 eV** | +1.001 | connects ✓ |
 rxn3_ring6_elim_33/s1,0,DFT 數到 2 個虛頻,,present,data/jev_b/runs/rxn3_ring6_elim_33/run.log,"s1: index-2 saddle: n_negative=2, fmax=0.0032, mode -0.0423 (analytic), barrier +1.268 eV vs the reactant complex"
 rxn3_ring6_elim_33/s5,,沒有送過 DFT,,,,

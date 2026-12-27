@@ -1,6 +1,7 @@
 """Jev B's questions must match the records they come from, hide the answer, and rest on what is on record."""
 from __future__ import annotations
 
+import itertools
 import json
 import re
 import sys
@@ -104,15 +105,29 @@ def test_answers_belong_to_the_right_candidate():
     assert checked == 5
 
 
-def test_rxn3_s0_was_judged_far_from_the_relaxed_reactants():
-    """Why its answer counts as unsettled: DFT stopped with O-Si at 1.98 and 1.82 A, against 3.09 A in the reactants,
-    and "reactant side" says little, since the transition state s4 itself is on that side by the same rule."""
+def test_rxn3_s0_leads_to_the_reactants_and_to_the_products():
+    """Its answer says the opposite of the report of 2026-08-31, so it is checked on the coordinates of both landings:
+    every bond is that of one relaxed end. The report's landings are where the same descent was after 20 steps or
+    fewer, and "reactant side", its verdict on both, says little: the transition state s4 is on that side as well."""
     rx = R.load("rxn3_ring6_elim_33")
-    report = REPO / "docs/results/2026-08-31-recertification-at-vendor-level.md"            # rxn 6 then, rxn3 now
-    for landing in ("s0 fwd: [0.967, 2.224, 1.977, 2.293]", "s0 rev: [0.993, 2.547, 1.815, 1.953]"):
-        assert landing in report.read_text(encoding="utf-8")
-    reactants = np.load(REPO / "data/endpoints/rxn3_ring6_elim_33.npz", allow_pickle=True)["x_react"].reshape(-1, 3)
-    assert distances(reactants, [*rx.breaking, *rx.forming]) == pytest.approx([0.96, 2.07, 3.09, 2.46], abs=0.01)
+    run = json.loads((B.folder(rx.name) / "s0_certify.json").read_text(encoding="utf-8"))
+    ends = np.load(REPO / "data/endpoints/rxn3_ring6_elim_33.npz", allow_pickle=True)
+    pairs = list(itertools.combinations(range(1, rx.n_atoms + 1), 2))
+
+    def bonds(x):
+        return {p for p, d in zip(pairs, distances(x, pairs)) if d < 1.25 * rx.bond_scale(p)}
+
+    numbers = [c["index"] for c in B.in_line(rx.name)]
+    found = nearest(np.reshape(run["ts"]["x"], (-1, 3)), [candidate(rx.name, k) for k in numbers], rx.name)
+    assert numbers[found] == 0 and run["ts"]["n_negative"] == 1
+    assert bonds(run["sides"]["fwd"]["x"]) == bonds(ends["x_react"]) != bonds(ends["x_prod"])
+    assert bonds(run["sides"]["rev"]["x"]) == bonds(ends["x_prod"])
+
+    report = (REPO / "docs/results/2026-08-31-recertification-at-vendor-level.md").read_text(encoding="utf-8")
+    for side, landing in (("fwd", [0.967, 2.224, 1.977, 2.293]), ("rev", [0.993, 2.547, 1.815, 1.953])):
+        assert f"s0 {side}: {landing}" in report                                            # rxn 6 then, rxn3 now
+        halfway, _ = run["sides"][side]["stops"]
+        assert halfway["step"] <= 20 and [*halfway["bonds"].values()] == pytest.approx(landing, abs=0.05)
     assert _side_class(rx, candidate(rx.name, 4)) == (False, True)                          # (products, reactants)
 
 
