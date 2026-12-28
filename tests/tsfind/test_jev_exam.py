@@ -19,26 +19,26 @@ PAPERS = {"jev_a": "a10cb5ac5152af065b52b2418b207373cb075331abce488135c9664666da
 
 #: What docs/results/2026-12-27-jev-exam-claude-opus-5-6-and-kimi-k3.md reports.
 MARKS = {"jev_a": """\
-| examinee | right of 27 | right of the 20 settled |
-| claude-opus-5-6 #1 | 25 | 20 | 9.5 of 10 | rxn4 s3 | rxn3 s1 |
-| claude-opus-5-6 #2 | 23 | 18 | 10 of 10 | rxn4 s3 | rxn3 s1, rxn7 s0, rxn7 s1 |
-| kimi-k3 #1 | 23 | 17 | 8 of 10 | none | rxn3 s1, rxn7 s0, rxn7 s1, rxn7 s2 |
-| kimi-k3 #2 | 22 | 16 | 9.5 of 10 | none | rxn3 s1, rxn3 s3, rxn7 s0, rxn7 s1, rxn7 s2 |
-| plain rule | 24 | 18 | 8 of 10 | none | rxn3 s1, rxn7 s0, rxn7 s1 |
+| examinee | right of 27 | right of the 21 settled |
+| claude-opus-5-6 #1 | 25 | 21 | 9.5 of 10 | rxn4 s3 | rxn3 s1 |
+| claude-opus-5-6 #2 | 23 | 19 | 10 of 10 | rxn4 s3 | rxn3 s1, rxn7 s0, rxn7 s1 |
+| kimi-k3 #1 | 23 | 18 | 8 of 10 | none | rxn3 s1, rxn7 s0, rxn7 s1, rxn7 s2 |
+| kimi-k3 #2 | 22 | 17 | 9.5 of 10 | none | rxn3 s1, rxn3 s3, rxn7 s0, rxn7 s1, rxn7 s2 |
+| plain rule | 24 | 19 | 8 of 10 | none | rxn3 s1, rxn7 s0, rxn7 s1 |
 | always no | 17 | 15 | 5 of 10 |
 | knows the reaction only | 24 | 18 | 5 of 10 | rxn3 s0, rxn3 s4, rxn7 s4 | none |
 claude-opus-5-6 #3 sat 10 questions only: 9 right
 claude-opus-5-6: same answer every time on 25 of 27; changed on rxn7 s0, rxn7 s1.
 kimi-k3: same answer every time on 26 of 27; changed on rxn3 s3.
 kimi-k3: 8 probabilities contradicted their own answer and were turned around.""", "jev_b": """\
-| examinee | right of 18 | right of the 5 settled |
-| claude-opus-5-6 #1 | 17 | 5 | 13 of 15 | 4 | none | rxn3 s1 |
-| claude-opus-5-6 #2 | 17 | 5 | 14 of 15 | 4 | none | rxn3 s1 |
-| kimi-k3 #1 | 17 | 5 | 15 of 15 | 4 | none | rxn3 s1 |
-| kimi-k3 #2 | 16 | 5 | 14 of 15 | 5 | none | rxn3 s1, rxn4 s5 |
+| examinee | right of 18 | right of the 6 settled |
+| claude-opus-5-6 #1 | 17 | 6 | 13 of 15 | 4 | none | rxn3 s1 |
+| claude-opus-5-6 #2 | 17 | 6 | 14 of 15 | 4 | none | rxn3 s1 |
+| kimi-k3 #1 | 17 | 6 | 15 of 15 | 4 | none | rxn3 s1 |
+| kimi-k3 #2 | 16 | 6 | 14 of 15 | 5 | none | rxn3 s1, rxn4 s5 |
 | plain rule | 17 | 5 | 14 of 15 | 5 | rxn3 s0 | none |
-| always yes | 13 | 3 | 7.5 of 15 | 7 | none | rxn2 s5, rxn3 s1, rxn3 s2, rxn4 s5, rxn7 s2 |
-| knows the reaction only | 13 | 3 | 7.5 of 15 | 7 | none | rxn2 s5, rxn3 s1, rxn3 s2, rxn4 s5, rxn7 s2 |
+| always yes | 13 | 4 | 7.5 of 15 | 7 | none | rxn2 s5, rxn3 s1, rxn3 s2, rxn4 s5, rxn7 s2 |
+| knows the reaction only | 13 | 4 | 7.5 of 15 | 7 | none | rxn2 s5, rxn3 s1, rxn3 s2, rxn4 s5, rxn7 s2 |
 claude-opus-5-6 #1 rxn3: s1 84, s4* 80, s0* 55, s2 2
 claude-opus-5-6 #2 rxn3: s4* 83, s1 68, s0* 58, s2 1
 kimi-k3 #1 rxn3: s4* 80, s0* 74, s1 65, s2 22
@@ -58,12 +58,8 @@ MARKS_BEFORE = {"jev_a": """\
 | claude-opus-5-6 #2 | 16 | 5 | 14 of 14 | 5 |
 | kimi-k3 #1 | 16 | 5 | 14 of 14 | 5 |
 | kimi-k3 #2 | 15 | 5 | 14 of 14 | 6 |
-| plain rule | 18 | 5 | 14 of 14 | 4 | none | none |
+| plain rule | 18 | 6 | 14 of 14 | 4 | none | none |
 | always yes | 12 | 3 | 7 of 14 | 8 |"""}
-
-#: DFT runs if rxn3's lowest barrier that passes is s0's, and if it is s4's. Both pass; which is lower is not settled.
-DFT_RUNS = {"claude-opus-5-6 #1": (4, 5), "claude-opus-5-6 #2": (4, 5), "kimi-k3 #1": (4, 5), "kimi-k3 #2": (5, 6),
-            "plain rule": (5, 4), "always yes": (7, 8), "knows the reaction only": (7, 8)}
 
 both = pytest.mark.parametrize("exam", ("jev_a", "jev_b"))
 
@@ -140,15 +136,6 @@ def test_dft_runs_stop_at_the_lowest_barrier_that_passes():
     assert E.dft_runs(asked, key, key) == 1
     assert E.dft_runs(asked, key, {**key, "r/s0": True}) == 2
     assert E.dft_runs(asked, key, {**key, "r/s2": False}) == 4                      # the best one refused
-
-
-def test_the_dft_runs_reported_for_either_order_of_s0_and_s4():
-    asked, key, said = E.questions("jev_b"), E.answers("jev_b"), E.plain_answers("jev_b")
-    for path in files("jev_b"):
-        for r in E.replies(path):
-            said.setdefault(f"{r['model']} #{r['repeat']}", {})[r["id"]] = r["passes_dft"]
-    until_s4 = {**key, "rxn3_ring6_elim_33/s0": False}                              # s0 no longer ends the search
-    assert {who: (E.dft_runs(asked, key, a), E.dft_runs(asked, until_s4, a)) for who, a in said.items()} == DFT_RUNS
 
 
 def test_nothing_leaves_without_send(tmp_path, capsys, monkeypatch):

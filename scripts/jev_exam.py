@@ -94,13 +94,13 @@ The probability says how likely it is that true is the correct answer: 0 means c
 true. An answer of false therefore comes with a number below 50.
 """}
 
-#: Answers on file that are not settled (2026-12-27), so every mark is also given without them: DFT has not had the
+#: Answers on file that are not settled (2026-12-28), so every mark is also given without them: DFT has not had the
 #: last word, or the two sides were judged by the learned surface alone. data/jev_b/README.md gives the reasons.
 UNSETTLED = {
-    "jev_a": ("rxn3_ring6_elim_33/s0", "rxn3_ring6_elim_33/s1", "rxn3_ring6_elim_33/s2",
+    "jev_a": ("rxn3_ring6_elim_33/s1", "rxn3_ring6_elim_33/s2",
               "rxn4_ring6_open_33/s1", "rxn4_ring6_open_33/s2", "rxn4_ring6_open_33/s3", "rxn4_ring6_open_33/s4"),
     "jev_b": ("rxn2_ring4_open_27/s0", "rxn2_ring4_open_27/s1", "rxn2_ring4_open_27/s3", "rxn2_ring4_open_27/s4",
-              "rxn3_ring6_elim_33/s0", "rxn3_ring6_elim_33/s1", "rxn3_ring6_elim_33/s2",
+              "rxn3_ring6_elim_33/s1", "rxn3_ring6_elim_33/s2",
               "rxn4_ring6_open_33/s1", "rxn4_ring6_open_33/s2", "rxn4_ring6_open_33/s3", "rxn4_ring6_open_33/s4",
               "rxn4_ring6_open_33/s5", "rxn7_dehydro_54/s4"),
 }
@@ -242,7 +242,8 @@ def in_order(key: dict[str, bool], score: dict[str, float]) -> tuple[float, int]
 
 def dft_runs(asked: list[dict], key: dict[str, bool], said: dict[str, bool]) -> int:
     """How many structures go through DFT before each reaction's lowest barrier that passes is found, when those
-    said to pass go first and each group keeps today's order, lowest barrier first."""
+    said to pass go first and each group keeps today's order, lowest barrier first. Lowest is by the learned surface;
+    DFT finds the same structure lowest in all four reactions."""
     line: dict[str, list[tuple[bool, int, bool]]] = {}
     for q in asked:
         place = int(q["state"]["on_the_learned_surface"]["place_in_line"].split()[0])

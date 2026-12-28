@@ -1,6 +1,7 @@
 """Jev B's questions must match the records they come from, hide the answer, and rest on what is on record."""
 from __future__ import annotations
 
+import csv
 import itertools
 import json
 import re
@@ -20,7 +21,7 @@ import jev_b_questions as B
 
 from tsfind import reactions as R
 from tsfind.ensemble import _side_class
-from tsfind.geometry import distances, perm_rmsd, read_xyz_frames
+from tsfind.geometry import EV, distances, perm_rmsd, read_xyz_frames
 
 from .test_jev_a_questions import same_equation
 
@@ -129,6 +130,27 @@ def test_rxn3_s0_leads_to_the_reactants_and_to_the_products():
         halfway, _ = run["sides"][side]["stops"]
         assert halfway["step"] <= 20 and [*halfway["bonds"].values()] == pytest.approx(landing, abs=0.05)
     assert _side_class(rx, candidate(rx.name, 4)) == (False, True)                          # (products, reactants)
+
+
+def test_rxn3_s0_has_the_lowest_barrier_that_passes():
+    """Below s4 once both, and the reactants, are refined to forces ten times smaller than the program stops at. It is
+    also ahead of s4 in line, so the DFT runs that `jev_exam.py mark` counts end at the right one."""
+    rx = "rxn3_ring6_elim_33"
+    with open(B.folder(rx) / "s0_s4_refined.csv", encoding="utf-8", newline="") as f:
+        refined = {row.pop("quantity"): row for row in csv.DictReader(f)}
+    energy = {k: float(v) * EV for k, v in refined["energy_Ha"].items()}
+    assert all(float(f) < 0.0005 for f in refined["fmax_Ha_A"].values())
+    for s, barrier in (("s0", 0.668), ("s4", 1.029)):
+        assert refined["n_imag"][s] == "1" and energy[s] - energy["reactant"] == pytest.approx(barrier, abs=5e-4)
+        assert (refined["fwd_side"][s], refined["rev_side"][s]) == ("product", "reactant")
+    assert energy["s4"] - energy["s0"] == pytest.approx(0.361, abs=5e-4)
+
+    before = json.loads((B.folder(rx) / "s0_certify.json").read_text(encoding="utf-8"))
+    old = {"s0": before["ts"]["E_Ha"], "s4": before["E_s4_Ha"], "reactant": before["complex_Ha"]}
+    for k, lower in refined["below_old_structure_eV"].items():
+        assert old[k] * EV - energy[k] == pytest.approx(float(lower), abs=1e-4)
+    line = [c["index"] for c in B.in_line(rx)]
+    assert line.index(0) < line.index(4)
 
 
 def test_rxn1_would_put_the_plain_rule_to_the_test():
