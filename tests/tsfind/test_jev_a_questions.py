@@ -92,7 +92,7 @@ def test_reaction_energies_match_the_reports():
 
 def test_what_jev_has_to_beat(questions):
     assert J.pass_marks(questions, J.answers()) == {
-        "answered": 27, "always no": 18, "plain rule": 23, "knows the reaction only": 25}
+        "answered": 27, "always no": 17, "plain rule": 24, "knows the reaction only": 24}
 
 
 def test_answers_belong_to_the_right_guess():

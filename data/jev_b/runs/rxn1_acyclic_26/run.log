@@ -1,0 +1,53 @@
+[endpoints] using the endpoints bundled for rxn1_acyclic_26 (pass --build to construct them from SMILES instead)
+[endpoints] imported from /home/claude/jx/wt/data/endpoints/rxn1_acyclic_26.npz
+[search] rxn1_acyclic_26 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 4 bond(s), 13 points, K=8.0: 5-24 0.96->3.88, 6-10 1.83->4.00, 5-6 3.35->1.59, 10-24 3.22->1.09
+  [ 0] dE= -0.005 eV  [0.962, 1.833, 3.351, 3.222]  (12 it)
+  [ 1] dE= +1.004 eV  [1.179, 2.002, 3.204, 3.044]  (56 it)
+  [ 2] dE= +2.874 eV  [1.421, 2.18, 3.057, 2.868]  (72 it)
+  [ 3] dE= +4.241 eV  [1.679, 2.359, 2.91, 2.689]  (77 it)
+  [ 4] dE= +5.305 eV  [1.924, 2.541, 2.761, 2.513]  (62 it)
+  [ 5] dE= +6.123 eV  [2.168, 2.724, 2.612, 2.336]  (61 it)
+  [ 6] dE= +6.603 eV  [2.415, 2.908, 2.462, 2.157]  (59 it)
+  [ 7] dE= +6.711 eV  [2.657, 3.091, 2.311, 1.98]  (57 it)
+  [ 8] dE= +4.411 eV  [2.902, 3.283, 2.156, 1.78]  (138 it)
+  [ 9] dE= +2.703 eV  [3.146, 3.463, 2.009, 1.601]  (74 it)
+  [10] dE= +1.027 eV  [3.387, 3.642, 1.863, 1.423]  (79 it)
+  [11] dE= -0.251 eV  [3.629, 3.822, 1.724, 1.251]  (71 it)
+  [12] dE= -0.852 eV  [3.872, 4.002, 1.594, 1.088]  (62 it)
+  top at point 7/12, dE=+6.711 eV
+  four-centre diagnostic: FAIL — 5-24 already fully broken (2.66 A, 2.74x r_cov)
+  refine: converged in 24 steps, fmax=0.0075
+  5 bundled candidate(s) for rxn1_acyclic_26
+  + drive seed appended as the last candidate
+  reaction energy on this surface -1.04 eV -> plausibility window [-2.54, 3.46] eV
+  s0: refine converged in 2 steps, barrier +1.697 eV
+  s1: refine converged in 2 steps, barrier +2.034 eV
+  s2: refine converged in 2 steps, barrier +2.078 eV
+  s3: refine converged in 2 steps, barrier +1.786 eV
+  s4: refine converged in 4 steps, barrier +1.921 eV
+  s5: refine converged in 0 steps, barrier +9.745 eV
+  connectivity screen:
+  s0:
+    fwd: [2.737, 3.93, 1.595, 1.091] made=True intact=False
+    rev: [0.968, 1.936, 1.878, 2.218] made=False intact=True
+    -> CONNECTS  (mode -0.4589)
+  s1:
+    fwd: [2.356, 3.962, 1.605, 1.089] made=True intact=False
+    rev: [0.962, 1.862, 3.014, 2.839] made=False intact=True
+    -> CONNECTS  (mode -0.4766)
+  s2:
+    fwd: [0.964, 1.853, 3.211, 2.868] made=False intact=True
+    rev: [2.744, 4.319, 1.597, 1.091] made=True intact=False
+    -> CONNECTS  (mode -0.4277)
+  s3:
+    fwd: [0.962, 1.857, 3.211, 3.202] made=False intact=True
+    rev: [2.644, 4.093, 1.595, 1.092] made=True intact=False
+    -> CONNECTS  (mode -0.3736)
+  s4:
+    fwd: [2.775, 4.01, 1.59, 1.092] made=True intact=False
+    rev: [0.962, 1.85, 3.31, 3.087] made=False intact=True
+    -> CONNECTS  (mode -0.3871)
+  s5: barrier +9.74 eV exceeds the 3.46 eV ceiling — not screened
+[search] 5 candidate(s) ready for certification

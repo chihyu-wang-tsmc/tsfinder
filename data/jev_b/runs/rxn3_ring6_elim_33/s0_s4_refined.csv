@@ -1,0 +1,19 @@
+quantity,s0,s4,reactant
+energy_Ha,-4233.357052,-4233.343789,-4233.381596
+below_old_structure_eV,0.3583,0.0818,0.1094
+fmax_Ha_A,6e-05,0.00034,8e-05
+n_imag,1,1,0
+lowest_4_cm,-63 37 47 55,-109 31 41 52,23 32 40 48
+lowest_4_cm_denser_grid,-65 33 43 53,-115 31 33 48,
+rmsd_from_model_start_A,0.08,0.03,0.18
+O5-H27_A,0.965,1.005,0.961
+Si6-Cl17_A,2.19,2.521,2.069
+O5-Si6_A,2.018,1.803,3.216
+Cl17-H27_A,2.259,1.904,2.689
+fwd_side,product,product,
+fwd_below_TS_eV,0.728,0.698,
+fwd_energy_Ha,-4233.383791,-4233.369439,
+rev_side,reactant,reactant,
+rev_below_TS_eV,0.498,0.965,
+rev_energy_Ha,-4233.375342,-4233.37924,
+rev_lowest_4_cm,26 36 37 55,18 40 53 61,

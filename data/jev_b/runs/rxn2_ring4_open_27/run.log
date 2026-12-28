@@ -1,0 +1,74 @@
+[endpoints] rxn2_ring4_open_27: building from mapped SMILES at the reference level
+  react fragment 0: 15 atoms, fmax->0.0043, E=-485.175173
+  react fragment 1: 12 atoms, fmax->0.0040, E=-2498.742209
+  react: placed with 1.87 A clearance, contacts 14-1=3.60, 9-6=3.60
+  react: binding -0.253 eV (accepted)
+  prod: single molecule, fmax->0.005 (converged), E=-2984.011750
+[search] rxn2_ring4_open_27 on eSEN-sm-conserving (OMol25) (wB97M-V/def2-TZVPD)
+         this stage costs NO reference calculations and claims nothing
+  drive 2 bond(s), 13 points, K=8.0: 1-14 3.62->1.09, 6-9 3.59->1.60
+  [ 0] dE= -0.004 eV  [1.867, 0.961, 3.621, 3.587]  (13 it)
+  [ 1] dE= +0.047 eV  [1.864, 0.962, 3.411, 3.423]  (64 it)
+  [ 2] dE= +0.144 eV  [1.861, 0.961, 3.201, 3.259]  (64 it)
+  [ 3] dE= +0.186 eV  [1.867, 0.957, 2.989, 3.093]  (65 it)
+  [ 4] dE= +0.244 eV  [1.871, 0.957, 2.78, 2.927]  (74 it)
+  [ 5] dE= +0.068 eV  [1.883, 0.967, 2.567, 2.762]  (85 it)
+  [ 6] dE= +0.210 eV  [1.881, 0.966, 2.358, 2.598]  (65 it)
+  [ 7] dE= +0.343 eV  [1.891, 0.966, 2.147, 2.432]  (71 it)
+  [ 8] dE= +0.560 eV  [1.897, 0.97, 1.938, 2.267]  (67 it)
+  [ 9] dE= +0.870 eV  [1.908, 0.985, 1.73, 2.103]  (67 it)
+  [10] dE= +1.360 eV  [1.933, 1.023, 1.522, 1.941]  (69 it)
+  [11] dE= -1.377 eV  [3.549, 2.534, 1.283, 1.754]  (109 it)
+  [12] dE= -2.147 eV  [3.483, 2.677, 1.09, 1.604]  (45 it)
+  top at point 10/12, dE=+1.360 eV
+  four-centre diagnostic: FAIL — 1-6 still at equilibrium (1.93 A, 1.03x r_cov)
+  refine: converged in 7 steps, fmax=0.0080
+  5 bundled candidate(s) for rxn2_ring4_open_27
+  + drive seed appended as the last candidate
+  reaction energy on this surface -2.36 eV -> plausibility window [-3.86, 3.00] eV
+  s0: refine converged in 2 steps, barrier +1.011 eV
+  s1: refine converged in 3 steps, barrier +1.110 eV
+  s2: refine converged in 3 steps, barrier +0.940 eV
+  s3: refine converged in 2 steps, barrier +0.983 eV
+  s4: refine converged in 4 steps, barrier +1.024 eV
+  s5: refine converged in 0 steps, barrier +0.186 eV
+  connectivity screen:
+  s0:
+    fwd: [3.569, 2.519, 1.09, 1.607] made=True intact=False
+    rev: [1.986, 0.969, 2.199, 1.912] made=False intact=True
+    -> CONNECTS  (mode -0.1985)
+  s1:
+    fwd: [3.651, 2.661, 1.091, 1.607] made=True intact=False
+    rev: [1.981, 0.967, 2.213, 1.99] made=False intact=True
+    -> CONNECTS  (mode -0.1239)
+  s2:
+    fwd: [3.569, 2.708, 1.091, 1.605] made=True intact=False
+    rev: [1.985, 0.969, 2.269, 1.871] made=False intact=True
+    -> CONNECTS  (mode -0.1596)
+  s3:
+    fwd: [1.992, 0.97, 2.203, 1.88] made=False intact=True
+    rev: [3.597, 2.727, 1.092, 1.602] made=True intact=False
+    -> CONNECTS  (mode -0.1509)
+  s4:
+    fwd: [1.989, 0.969, 2.223, 1.904] made=False intact=True
+    rev: [3.537, 2.587, 1.091, 1.606] made=True intact=False
+    -> CONNECTS  (mode -0.1829)
+  s5:
+    dominant mode -0.0076 is below the resolvability floor 0.05 — UNRESOLVED, deferring connectivity to DFT
+[search] 6 candidate(s) ready for certification
+[certify] rxn2_ring4_open_27: working down the ranked candidates until one certifies as a connecting index-1 saddle, then out to 0.08 eV beyond it (cap 3)
+  [5] refine: converged in 4 steps, fmax=0.0050
+  the learned surface could not resolve this candidate's connectivity (dominant mode below the floor), so it is being decided here
+  IRC on relaxed landings — this is the expensive part; two free relaxations at the reference level
+  IRC fwd: [1.883, 0.956, 2.586, 2.789] made=False intact=True
+  IRC rev: [1.879, 0.958, 2.674, 2.871] made=False intact=True
+  s5: transition state: n_negative=1, fmax=0.0050, mode -0.0031 (analytic), barrier -0.215 eV vs the reactant complex, IRC does NOT connect
+  [2] refine: converged in 1 steps, fmax=0.0016
+  connectivity: True (from the learned-surface screen, dominant mode -0.1596; pass --irc always to re-check on DFT)
+  s2: transition state: n_negative=1, fmax=0.0016, mode -0.1605 (analytic), barrier +0.737 eV vs the reactant complex, IRC connects the reaction
+  [3] refine: converged in 1 steps, fmax=0.0017
+  connectivity: True (from the learned-surface screen, dominant mode -0.1509; pass --irc always to re-check on DFT)
+  s3: transition state: n_negative=1, fmax=0.0017, mode -0.1640 (analytic), barrier +0.837 eV vs the reactant complex, IRC connects the reaction
+  reached the 3-geometry cap; stopping
+
+=== CERTIFIED: transition state: n_negative=1, fmax=0.0016, mode -0.1605 (analytic), barrier +0.737 eV vs the reactant complex, IRC connects the reaction ===

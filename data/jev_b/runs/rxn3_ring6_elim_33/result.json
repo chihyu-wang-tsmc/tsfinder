@@ -1,0 +1,87 @@
+{
+ "reaction": "rxn3_ring6_elim_33",
+ "started": "2026-12-25T09:45:01",
+ "stages": [
+  {
+   "name": "endpoints",
+   "status": "ok",
+   "seconds": 0.0,
+   "detail": {
+    "source": "/mnt/e/claude/tsfinder/data/endpoints/rxn3_ring6_elim_33.npz"
+   }
+  },
+  {
+   "name": "drive",
+   "status": "ok",
+   "seconds": 86.8,
+   "detail": {
+    "barrier_estimate_eV": 1.75,
+    "top_index": 10,
+    "diagnostic": "all changing bonds intermediate",
+    "refine_converged": true
+   }
+  },
+  {
+   "name": "ensemble",
+   "status": "ok",
+   "seconds": 381.3,
+   "detail": {
+    "n_candidates": 6,
+    "n_survivors": 5,
+    "single_conformer": false,
+    "ranking": [
+     {
+      "index": 0,
+      "barrier": 0.974,
+      "connects": null,
+      "unresolved": true,
+      "mode": -0.0045,
+      "note": "dominant mode below the resolvability floor; connectivity deferred to DFT"
+     },
+     {
+      "index": 4,
+      "barrier": 1.117,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.0624,
+      "note": ""
+     },
+     {
+      "index": 1,
+      "barrier": 1.342,
+      "connects": null,
+      "unresolved": true,
+      "mode": -0.0367,
+      "note": "dominant mode below the resolvability floor; connectivity deferred to DFT"
+     },
+     {
+      "index": 5,
+      "barrier": 1.661,
+      "connects": true,
+      "unresolved": false,
+      "mode": -0.1953,
+      "note": ""
+     },
+     {
+      "index": 2,
+      "barrier": 3.335,
+      "connects": null,
+      "unresolved": true,
+      "mode": -0.0059,
+      "note": "dominant mode below the resolvability floor; connectivity deferred to DFT"
+     },
+     {
+      "index": 3,
+      "barrier": 9.764,
+      "connects": null,
+      "unresolved": false,
+      "mode": null,
+      "note": "barrier +9.76 eV exceeds the 4.43 eV ceiling"
+     }
+    ]
+   }
+  }
+ ],
+ "result": {},
+ "surface": "esen"
+}
