@@ -22,7 +22,7 @@
    "atoms": 33,
    "mechanism": "four-center sigma-bond metathesis on a 6-ring (ring intact): silanol O5-H27 + ring Si6-Cl17 break, O5-Si6 + Cl17-H27 (HCl) form",
    "topology": "bimolecular -> bimolecular (A+B -> C + HCl)",
-   "status": "CERTIFIED 2026-08-31: champion s4, n_neg=1, imag -141.9 cm-1, +0.339 eV vs separated (+1.001 vs complex), IRC connects. Chosen by CONNECTIVITY: s0 is index-1 and 0.071 eV lower but its IRC lands reactant-side both directions -- the 'wrong place' the vendor's optimisation walked into. Same document.",
+   "status": "CERTIFIED 2026-12-28: champion s0, n_neg=1, imag -63 cm-1, -0.092 eV vs separated (+0.668 vs complex), IRC connects, relaxed to fmax < 0.0005 Ha/A. Corrects the 2026-08-31 entry, which named s4 (+0.339 / +1.001) because s0's IRC landings had been read on a slope; s4 connects too but lies 0.361 eV higher. docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md.",
    "smiles": "[C:1]([Si:2]([C:3]([H:21])([H:22])[H:23])([C:4]([H:24])([H:25])[H:26])[O:5][H:27])([H:18])([H:19])[H:20].[Si:6]1([Cl:7])([Cl:17])[C:8]([H:28])([H:29])[Si:9]([Cl:10])([Cl:11])[C:12]([H:30])([H:31])[Si:13]([Cl:14])([Cl:15])[C:16]1([H:32])[H:33]>>[C:1]([Si:2]([C:3]([H:21])([H:22])[H:23])([C:4]([H:24])([H:25])[H:26])[O:5][Si:6]1([Cl:7])[C:8]([H:28])([H:29])[Si:9]([Cl:10])([Cl:11])[C:12]([H:30])([H:31])[Si:13]([Cl:14])([Cl:15])[C:16]1([H:32])[H:33])([H:18])([H:19])[H:20].[Cl:17][H:27]",
    "formerly": "rxn_ring6_elim_33"
   },
@@ -30,7 +30,7 @@
    "atoms": 33,
    "mechanism": "four-center ring-opening (larger ring): silanol O13-H18 + ring C1-Si10 break, O13-Si10 + C1-H18 form",
    "topology": "bimolecular -> unimolecular (A+B -> C)",
-   "status": "CERTIFIED 2026-08-31: champion s0, n_neg=1, imag -921.6 cm-1, +0.944 eV vs separated (+1.380 vs complex), IRC connects. Same document.",
+   "status": "CERTIFIED 2026-08-31: champion s0, n_neg=1, imag -921.6 cm-1, +0.944 eV vs separated (+1.380 vs complex), IRC connects. docs/results/2026-08-31-recertification-at-vendor-level.md.",
    "smiles": "[O:13]([Si:14]([C:15]([H:19])([H:20])[H:21])([C:16]([H:22])([H:23])[H:24])[C:17]([H:25])([H:26])[H:27])[H:18].[C:1]1([H:28])([H:29])[Si:2]([Cl:3])([Cl:4])[C:5]([H:30])([H:31])[Si:6]([Cl:7])([Cl:8])[C:9]([H:32])([H:33])[Si:10]1([Cl:11])[Cl:12]>>[C:1]([Si:2]([Cl:3])([Cl:4])[C:5]([Si:6]([Cl:7])([Cl:8])[C:9]([Si:10]([Cl:11])([Cl:12])[O:13][Si:14]([C:15]([H:19])([H:20])[H:21])([C:16]([H:22])([H:23])[H:24])[C:17]([H:25])([H:26])[H:27])([H:32])[H:33])([H:30])[H:31])([H:18])([H:28])[H:29]",
    "formerly": "rxn_ring_open_33"
   },

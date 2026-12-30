@@ -125,29 +125,36 @@ For scale: 4 605 energy/force evaluations moved from DFT to the learned surface;
 `tsfind run <reaction>`, bundled endpoints, eSEN search surface, DFT acceptance. All four were
 re-certified on 2026-08-31 at the current standard, wB97X-D3(BJ)/6-311+G(d,p) — the pipeline's
 stages 1–4 are level-free, so only the references and the certification were redone
-(`results/2026-08-31-recertification-at-vendor-level.md`, 7.3 GPU-hours):
+(`results/2026-08-31-recertification-at-vendor-level.md`, 7.3 GPU-hours). `rxn3` was corrected on
+2026-12-28 and is relaxed to a ten times tighter force tolerance than the other three
+(`results/2026-12-28-rxn3-s0-is-the-transition-state.md`):
 
 | reaction | champion | `n_negative` | imag (cm⁻¹) | barrier vs separated | vs complex | IRC |
 |---|---|---|---|---|---|---|
 | `rxn1_acyclic_26` | s0 | 1 | −1256.9 | **+1.085 eV** | +1.664 | connects |
 | `rxn2_ring4_open_27` | s2 | 1 | −549.0 | **+0.486 eV** | +0.973 | connects |
-| `rxn3_ring6_elim_33` | **s4** | 1 | −141.9 | **+0.339 eV** | +1.001 | connects |
+| `rxn3_ring6_elim_33` | **s0** | 1 | −63 | **−0.092 eV** | +0.668 | connects |
 | `rxn4_ring6_open_33` | s0 | 1 | −921.6 | **+0.944 eV** | +1.380 | connects |
 
 Machine-readable, with geometries: `deliverable/vendor-level-wb97x/expected_values.json`. The vendor
 independently reproduced three of the four at their own level.
 
-**The fourth, `rxn3_ring6_elim_33`, is the reaction worth understanding.** Their optimisation
-"converged to the wrong place", and the wrong place turned out to be real: at this level candidate
-s0 is a genuine index-1 saddle sitting **0.071 eV below** the true transition state, whose DFT IRC
-lands on the *reactant* side in both directions. It connects nothing. Energy ranking picks it;
-only the connectivity screen rejects it, which is why the champion here is s4 despite ranking
-second. (At B3LYP the same s0 connected — its connectivity is functional-dependent, which is what a
-−81 cm⁻¹ mode on a near-degenerate conformer manifold looks like. The B3LYP-era recommendation to
-revise this reaction's barrier is moot at the current standard.)
+**The fourth, `rxn3_ring6_elim_33`, is the reaction worth understanding, because this project got
+it wrong.** Until 2026-12-28 this guide named s4, at +0.339 eV, and said that the lower saddle s0
+connects nothing. s0 does connect. The check of 08-31 had stopped relaxing s0's two landings at
+fmax 0.006 Ha/Å, while both were still on a slope, and read them as the reactant side. Relaxed to
+0.002, one reaches the reactant and the other the product. The two saddles were not at the top yet
+either: relaxed to 0.0005, s0 lies **0.361 eV below** s4. s4 is a real transition state of the same
+reaction, only a higher one.
+
+Its barrier against separated reactants is negative because the two molecules bind by 0.760 eV
+before they react. The climb that has to be made is the one out of the complex, **+0.668 eV**. The
+vendor's own optimisation "converged to the wrong place". Their geometry is not on record here, so
+where it ended is open. If it ended at s0, that was the right place.
 
 Barriers at the former B3LYP-D3(BJ)/def2-TZVP level ran 0.29–0.47 eV higher, all four in the same
-direction — a level difference, not a per-reaction disagreement. Do not mix the two sets.
+direction (for `rxn3`, comparing s4 with s4) — a level difference, not a per-reaction disagreement.
+Do not mix the two sets.
 
 ### The reference end-to-end run
 
@@ -305,8 +312,9 @@ These are deliberately not decided in code, because they are commercial rather t
    complex reference while reaction energies used separated reactants; energy diagrams misplace the
    transition states by 0.08-0.23 eV — each reaction's reactant binding energy.
 3. **Whether the current precision is sufficient to ship.**
-A fourth used to sit here — whether to revise reaction 6 (now `rxn3_ring6_elim_33`) from +0.892 to
-+0.857 eV. It is closed: the acceptance standard moved to the vendor's level on 2026-08-25, both
-numbers are B3LYP-era, and at the current level the candidate that revision rested on turns out to
-connect nothing. The reaction's certified barrier is **+0.339 eV** (champion s4, by connectivity).
-Both adjudications remain on the record in `results/`.
+A fourth used to sit here — whether to move reaction 6 (now `rxn3_ring6_elim_33`) from s4 to s0. It
+is closed, in favour of s0. The 2026-08-13 adjudication was right that s0 connects. The 2026-08-31
+verdict, that it connects nothing at the current level, was wrong and was withdrawn on 2026-12-28.
+The barrier is **+0.668 eV** from the reactant complex and **−0.092 eV** against separated reactants.
+Of the batch-1 reactions this is the only one where the two references differ in sign, so decision 1
+matters most here. All the verdicts remain on the record in `results/`.

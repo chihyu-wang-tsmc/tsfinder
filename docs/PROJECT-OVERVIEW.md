@@ -10,7 +10,10 @@ gas phase, closed shell.
 > all four batch-1 barriers moved down by 0.29–0.47 eV. For the current numbers see
 > `docs/HANDOFF.md`, `deliverable/vendor-level-wb97x/expected_values.json`, or the Chinese
 > operational overview `PROJECT-OVERVIEW.zh-TW.md`. The methodology, measurements and reasoning
-> below are unaffected — a level change moves the numbers, not the argument.
+> below are unaffected — a level change moves the numbers, not the argument. One verdict did change:
+> on 2026-12-28 reaction 6's champion went from s4 to **s0**, because s0 connects after all
+> (`docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md`). Below, "a lower saddle that connects nothing" is
+> that saddle, and the screen that rejected it was wrong.
 
 This is the whole project in one document: why it exists, what was tried, what each thing cost, what
 survived, and what is still open. Every number traces to a dated result document in `docs/results/`;

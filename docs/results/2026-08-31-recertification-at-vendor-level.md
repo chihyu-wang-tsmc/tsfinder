@@ -7,6 +7,24 @@ now the acceptance standard by the project owner's decision) · **Scripts:**
 stage 5 (certification) carry the ruler and were redone. Every ensemble survivor was re-certified,
 not just the old champions, because level shifts (~0.05 eV) are the size of the conformer gaps.
 
+## Correction (2026-12-28): rxn 6's champion is s0, not s4
+
+Full account in `2026-12-28-rxn3-s0-is-the-transition-state.md`. In short, everything below about rxn 6's s0 is
+wrong, and the reasons are worth keeping:
+
+1. **s0 connects.** The two landings quoted below were read at fmax 0.006 Ha/Å, while both were still on
+   a slope. Relaxed to 0.002, one reaches the reactant and the other the product.
+2. **Its connectivity does not depend on the functional.** It connects at B3LYP and at ωB97X.
+3. **The gap of 0.071 eV was not settled.** Neither saddle had reached its top. Relaxed to 0.0005 Ha/Å,
+   s0 lies 0.361 eV below s4.
+
+| reaction | champion | `n_neg` | imag (cm⁻¹) | barrier vs separated | vs complex | IRC |
+|---|---|---|---|---|---|---|
+| rxn 6, as of 2026-12-28 | **s0** | 1 | −63 | **−0.092 eV** | +0.668 | connects ✓ |
+
+The text below is left as it was written. Its row for s4 still describes s4, a real transition state
+that is not the lowest one. The other three reactions are not affected.
+
 ## Certified results at the new level
 
 | reaction | champion | `n_neg` | imag (cm⁻¹) | barrier vs separated | vs complex | IRC |
@@ -26,6 +44,8 @@ transition states), not a per-reaction disagreement.
 
 ## rxn 6: the vendor's "wrong place" now has a name and a verdict
 
+> **Withdrawn on 2026-12-28.** See the correction at the top.
+
 At this level the conformer saddle **s0 sits 0.071 eV *below* the true TS s4** — and its DFT IRC
 lands on the **reactant side in both directions**:
 
@@ -42,6 +62,8 @@ was *correct observation*: the wrong place is real, certifiable, and energetical
 **The reaction TS at their level is s4, at +0.339 eV vs separated reactants.**
 
 ## The B3LYP pending revision is superseded
+
+> **Withdrawn on 2026-12-28.** The B3LYP adjudication was right, and it holds at this level too.
 
 At B3LYP the 2026-08-13/14 adjudication found s0's relaxed IRC landing on the product side and its
 eigenvector carrying the four-centre signature; at wb97x its IRC lands reactant-side. **s0's

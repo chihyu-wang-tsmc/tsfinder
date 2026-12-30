@@ -30,17 +30,18 @@ were retracted in July (`docs/results/2026-07-31-*.md`) and it is not negotiable
 |---|---|---|
 | `rxn1_acyclic_26` | 26 | certified, **+1.085 eV** vs separated reactants |
 | `rxn2_ring4_open_27` | 27 | certified, **+0.486 eV** |
-| `rxn3_ring6_elim_33` | 33 | certified, **+0.339 eV** (champion s4, chosen by *connectivity*) |
+| `rxn3_ring6_elim_33` | 33 | certified, **−0.092 eV** (+0.668 vs complex; champion **s0**, corrected 2026-12-28) |
 | `rxn4_ring6_open_33` | 33 | certified, **+0.944 eV** |
 | `rxn5_ring6_sin_84` | 84 | **certification in flight** (see below) |
 | `rxn6_cage_sin_75` | 75 | **certification queued** (see below) |
 | `rxn7_dehydro_54` | 54 | certified, **+5.99 eV** vs separated (+6.24 vs complex) |
 
 Batch-1 numbers and geometries: `deliverable/vendor-level-wb97x/expected_values.json`. The vendor
-re-verified 3/4 independently; the fourth (`rxn3`) is the instructive one — at this level a
-*lower* certified index-1 saddle (s0, 0.071 eV below s4) exists whose IRC lands reactant-side in
-both directions. It is a conformer saddle, and it is where a plain TS optimisation walks. Energy
-ranking picks it; only connectivity rejects it. That is the whole argument for stage 3.
+re-verified 3/4 independently; the fourth (`rxn3`) is the instructive one. Until 2026-12-28 this file
+named s4 and said that the lower saddle s0 connects nothing. s0 does connect: the 08-31 check had read
+its landings while they were still on a slope. Relaxed to the end it reaches reactant and product and
+lies 0.361 eV below s4 (`docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md`). Connectivity still
+decides, but only on landings that have landed: 0.002 Ha/Å was tight enough here, 0.006 was not.
 
 `rxn7_dehydro_54`'s barrier is high enough that the thermal path is quantitatively infeasible — the
 finding is real and is a catalysis question, not a search failure

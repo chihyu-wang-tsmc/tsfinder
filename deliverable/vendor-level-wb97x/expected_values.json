@@ -18,13 +18,15 @@
   "irc_connects": true
  },
  "rxn6": {
-  "champion": "s4",
-  "energy_hartree": -4233.340784153573,
-  "imag_cm": -141.9,
-  "barrier_vs_separated_eV": 0.339,
-  "barrier_vs_complex_eV": 1.001,
+  "champion": "s0",
+  "energy_hartree": -4233.357050151349,
+  "imag_cm": -63,
+  "barrier_vs_separated_eV": -0.092,
+  "barrier_vs_complex_eV": 0.668,
   "n_imaginary": 1,
-  "irc_connects": true
+  "irc_connects": true,
+  "fmax_hartree_per_angstrom": 0.00041,
+  "corrected": "2026-12-28"
  },
  "rxn7": {
   "champion": "s0",
@@ -36,5 +38,5 @@
   "irc_connects": true
  },
  "_level": "wb97x + D3(BJ) / 6-311+g(d,p)  (PySCF: xc=wb97x, disp=d3bj)",
- "_note_rxn6": "s0 at this level: index-1, -80.8 cm-1, 0.071 eV BELOW s4, IRC lands reactant-side both directions -> a conformer saddle, not the reaction TS. This is the 'wrong place' a TS optimisation walks into."
+ "_note_rxn6": "Corrected 2026-12-28. Until then this entry named s4 (-4233.340784153573 Ha, imag -141.9 cm-1, +0.339 eV vs separated, +1.001 eV vs complex) and said that s0 connects nothing; its IRC landings had been read before they were relaxed. s0 connects reactant and product. Relaxed to fmax < 0.0005 Ha/A like s0, s4 is a second, higher transition state: -4233.343789 Ha, imag -109 cm-1, +0.269 vs separated, +1.029 vs complex. References at that tolerance: complex -4233.381596 Ha, separated -485.175613 and -3748.178048 Ha. rxn6_ts_s4.xyz is the 2026-08-31 geometry."
 }
