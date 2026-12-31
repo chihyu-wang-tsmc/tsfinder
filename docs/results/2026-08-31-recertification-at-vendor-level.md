@@ -23,7 +23,22 @@ wrong, and the reasons are worth keeping:
 | rxn 6, as of 2026-12-28 | **s0** | 1 | −63 | **−0.092 eV** | +0.668 | connects ✓ |
 
 The text below is left as it was written. Its row for s4 still describes s4, a real transition state
-that is not the lowest one. The other three reactions are not affected.
+that is not the lowest one.
+
+## Update (2026-12-30 and 12-31): the other three, relaxed to the end
+
+Champions unchanged, all relaxed to fmax < 0.0005 Ha/Å like s0 above
+(`2026-12-30-four-champions-at-one-tolerance.md`). These replace the barriers in the table below:
+
+| reaction | champion | `n_neg` | imag (cm⁻¹) | barrier vs separated | vs complex |
+|---|---|---|---|---|---|
+| rxn 4 | s0 | 1 | −1233 | **+1.049 eV** | +1.755 |
+| rxn 5 | s2 | 1 | −517 | **+0.465 eV** | +1.156 |
+| rxn 7 | s0 | 1 | −871 | **+0.936 eV** | +1.543 |
+
+rxn 7 "connects" below only in the sense that the breaking bonds are intact on the reactant side. That
+side is a five-coordinate intermediate, and a second, lower transition state leads from it to the two
+molecules (`2026-12-31-rxn4-goes-in-two-steps.md`).
 
 ## Certified results at the new level
 

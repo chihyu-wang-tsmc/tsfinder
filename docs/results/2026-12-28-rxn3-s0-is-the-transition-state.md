@@ -105,19 +105,18 @@ Archived in `data/`: `rxn3_ring6_elim_33_ts_s0_refined.npz`,
 
 ## What this does not settle
 
-- **The archived coordinates have no Hessian of their own.** The mode counts and the landings belong to
-  the structures on the A100, which agree with the archived ones as stated in step 3. On the learned
-  surface UMA the archived s0 has one negative mode too (−69, then 34, 49, 53 cm⁻¹), but that is no
-  certificate. One `python -m tsfind.cli verify` on the `.xyz`, about 10 minutes on an 80 GB card,
-  closes this. It should be done before the file goes to the vendor.
+- *Settled on 2026-12-30:* **the archived coordinates have a Hessian of their own.** On the archived
+  files, s0 has one negative mode (−63, 37, 47, 55 cm⁻¹) and the reactant complex has none
+  (`2026-12-30-four-champions-at-one-tolerance.md`). The landings were computed on the A100's own
+  structures, which agree with the archived ones as stated in step 3.
 - **There may be a lower one still.** Relaxing finds the nearest pass, not the lowest. Of the other
   candidates of this reaction, s1b passes at +1.182 eV, s5 has three negative modes, and s2 reached
   no pass within three rounds and stood at 3.6 eV. These three were run at the old tolerance. Relaxed
   to the end on two learned surfaces, eSEN and UMA (2026-12-29), s0 stayed the lowest: 0.69 eV on
   both, against 0.94 to 1.08 eV for s1b, s4 and s5, from the project's complex. s2 did not settle on
   either. These are estimates, not DFT.
-- **The other three reactions are still at the old tolerance.** Until they are tightened as well, do
-  not compare rxn3's barrier with theirs to better than about 0.1 eV.
+- *Settled on 2026-12-30:* **the other three reactions are at the same tolerance now** (same document).
+  The four barriers can be compared with each other.
 - **What the vendor's optimisation converged to is not known.** We asked for the geometry on
   2026-08-25, and no answer is on record here. If it was s0, their run ended at the lower transition
   state and not in a wrong place.

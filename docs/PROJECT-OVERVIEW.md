@@ -10,10 +10,14 @@ gas phase, closed shell.
 > all four batch-1 barriers moved down by 0.29–0.47 eV. For the current numbers see
 > `docs/HANDOFF.md`, `deliverable/vendor-level-wb97x/expected_values.json`, or the Chinese
 > operational overview `PROJECT-OVERVIEW.zh-TW.md`. The methodology, measurements and reasoning
-> below are unaffected — a level change moves the numbers, not the argument. One verdict did change:
-> on 2026-12-28 reaction 6's champion went from s4 to **s0**, because s0 connects after all
-> (`docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md`). Below, "a lower saddle that connects nothing" is
-> that saddle, and the screen that rejected it was wrong.
+> below are unaffected — a level change moves the numbers, not the argument. Two verdicts did change:
+>
+> - On 2026-12-28 reaction 6's champion went from s4 to **s0**, because s0 connects after all
+>   (`docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md`). Below, "a lower saddle that connects
+>   nothing" is that saddle, and the screen that rejected it was wrong.
+> - On 2026-12-31 reaction 7 turned out to go in **two steps**, through a five-coordinate intermediate
+>   that is a certified minimum (`docs/results/2026-12-31-rxn4-goes-in-two-steps.md`). Its champion and
+>   its barrier do not change. Below, "all four are concerted" holds for reactions 4 to 6 only.
 
 This is the whole project in one document: why it exists, what was tried, what each thing cost, what
 survived, and what is still open. Every number traces to a dated result document in `docs/results/`;
@@ -33,7 +37,7 @@ The project started as an ML question — *can a learned potential make this che
 answer arrived in two halves:
 
 - **The expensive part was never the search. It was knowing when to believe a result.** Four of four
-  reaction intermediates in the first delivered report turned out not to be chemical species at all.
+  reaction intermediates in the first delivered report failed when they were given a Hessian.
   That discovery cost more than every ML experiment combined and reshaped the whole project.
 - **Once acceptance is disciplined, the search genuinely does become cheap** — currently ≈47× on an
   in-span reaction — and, as of the last week, most of that cheapness comes from foundation models
@@ -124,6 +128,10 @@ intermediate underpinning the published mechanisms had been accepted on a conver
 **Four of four. The headline "all four reactions are stepwise via a pentacoordinate silicate" was
 retracted in full; all four are concerted.** Every certified *saddle* survived unchanged — the
 saddles had always been certified; the intermediates never had.
+
+*(Added 2026-12-31: reaction 7 is not concerted. Its five-coordinate intermediate exists, with no
+negative mode at this level either. The structure in the table had stopped 0.162 eV above it and
+outside its well. That a structure fails the test does not show that there is no minimum close by.)*
 
 Two further findings from the same audit:
 
@@ -343,8 +351,10 @@ against the certified DFT order.
 | 7 — 6-ring opening | 33 | +1.617 | +1.291 | **+1.229** | +1.503 |
 
 All four saddles are certified `n_negative = 1` with IRC connectivity on relaxed landings. All four
-published *mechanisms* (stepwise via pentacoordinate silicate) are retracted; all four reactions are
-concerted four-centre metathesis.
+published *mechanisms* (stepwise via pentacoordinate silicate) are retracted. For reactions 4, 5 and 6
+no intermediate has been found, and they are described as concerted four-centre metathesis. Reaction 7
+goes in two steps through a five-coordinate intermediate, certified on 2026-12-31. The barriers at the
+current level are in `docs/HANDOFF.md`.
 
 ### 5.2 Cost, per reaction
 

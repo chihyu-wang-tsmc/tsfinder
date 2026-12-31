@@ -51,8 +51,14 @@ pentacoordinate silicate intermediate. Every one of those intermediates had been
 | rxn 7, pentacoordinate Si | 2 | slides 3.32 Å, releases 0.84 eV |
 | rxn 4, contact pair | 3 | slides 2.19 Å, releases 0.52 eV |
 
-**Four of four were not species.** All four mechanisms were retracted; every certified *saddle*
+**Four of four were not minima.** All four mechanisms were retracted; every certified *saddle*
 survived unchanged, because saddles had always been certified and intermediates never had.
+
+**One of them came back, with a Hessian this time.** On 2026-12-31 rxn 7 (`rxn4` today) turned out to
+have a five-coordinate intermediate after all: no negative mode, on two grids and at two levels of
+theory. The structure in the table had stopped 0.162 eV above it, outside its well
+(`results/2026-12-31-rxn4-goes-in-two-steps.md`). A structure that fails the test is not a species.
+That does not show that there is none close by.
 
 The lesson is mechanical, not philosophical: **force convergence is not stationarity.** On a 26–33
 atom system with soft torsions, `fmax < 0.006` is satisfied 0.8–1.1 eV above the floor of a shallow
@@ -126,15 +132,26 @@ For scale: 4 605 energy/force evaluations moved from DFT to the learned surface;
 re-certified on 2026-08-31 at the current standard, wB97X-D3(BJ)/6-311+G(d,p) — the pipeline's
 stages 1–4 are level-free, so only the references and the certification were redone
 (`results/2026-08-31-recertification-at-vendor-level.md`, 7.3 GPU-hours). `rxn3` was corrected on
-2026-12-28 and is relaxed to a ten times tighter force tolerance than the other three
-(`results/2026-12-28-rxn3-s0-is-the-transition-state.md`):
+2026-12-28 (`results/2026-12-28-rxn3-s0-is-the-transition-state.md`). Since 2026-12-30 all four
+transition states and their reactants are relaxed to fmax 0.0005 Ha/Å, ten times tighter than the
+pipeline does it (`results/2026-12-30-four-champions-at-one-tolerance.md`). These are the reference
+values:
 
 | reaction | champion | `n_negative` | imag (cm⁻¹) | barrier vs separated | vs complex | IRC |
 |---|---|---|---|---|---|---|
-| `rxn1_acyclic_26` | s0 | 1 | −1256.9 | **+1.085 eV** | +1.664 | connects |
-| `rxn2_ring4_open_27` | s2 | 1 | −549.0 | **+0.486 eV** | +0.973 | connects |
+| `rxn1_acyclic_26` | s0 | 1 | −1233 | **+1.049 eV** | +1.755 | connects |
+| `rxn2_ring4_open_27` | s2 | 1 | −517 | **+0.465 eV** | +1.156 | connects |
 | `rxn3_ring6_elim_33` | **s0** | 1 | −63 | **−0.092 eV** | +0.668 | connects |
-| `rxn4_ring6_open_33` | s0 | 1 | −921.6 | **+0.944 eV** | +1.380 | connects |
+| `rxn4_ring6_open_33` | s0 | 1 | −871 | **+0.936 eV** | +1.543 | connects, in two steps |
+
+A run of your own stops earlier and gives slightly different numbers. On 08-31 the pipeline gave
++1.085, +0.486 and +0.944 eV vs separated reactants for `rxn1`, `rxn2` and `rxn4`, and +1.664, +0.973
+and +1.380 eV vs the complex. The complex is the softer of the two references, so it moves more.
+
+`rxn4` goes in two steps. A lower transition state (+0.082 eV vs separated reactants) leads from the
+two molecules to a five-coordinate intermediate, and s0 leads from there to the product. s0 is the
+higher one, so the barrier in the table is the barrier of the reaction
+(`results/2026-12-31-rxn4-goes-in-two-steps.md`).
 
 Machine-readable, with geometries: `deliverable/vendor-level-wb97x/expected_values.json`. The vendor
 independently reproduced three of the four at their own level.
@@ -152,9 +169,9 @@ before they react. The climb that has to be made is the one out of the complex, 
 vendor's own optimisation "converged to the wrong place". Their geometry is not on record here, so
 where it ended is open. If it ended at s0, that was the right place.
 
-Barriers at the former B3LYP-D3(BJ)/def2-TZVP level ran 0.29–0.47 eV higher, all four in the same
-direction (for `rxn3`, comparing s4 with s4) — a level difference, not a per-reaction disagreement.
-Do not mix the two sets.
+Barriers at the former B3LYP-D3(BJ)/def2-TZVP level ran 0.29–0.47 eV higher at the same tolerance,
+all four in the same direction (for `rxn3`, comparing s4 with s4) — a level difference, not a
+per-reaction disagreement. Do not mix the two sets.
 
 ### The reference end-to-end run
 
@@ -169,7 +186,8 @@ below were measured at the former level on one RTX PRO 6000 and are indicative o
 | certify | DFT | 1 365 s | 4 SCF solves, 2 geometries certified |
 
 Its certified champion at the current standard is s0, **+0.944 eV** vs separated reactants
-(+1.380 vs the reactant complex).
+(+1.380 vs the reactant complex) at the tolerance the run uses. Relaxed to the end it is +0.936 and
++1.543 eV.
 
 Note what the error band did on that run: it certified **two** candidates, and their certified
 barriers turned out to differ by 0.034 eV — inside the surface's own ranking error. The leader

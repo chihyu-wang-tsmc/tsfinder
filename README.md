@@ -36,7 +36,8 @@ python -m tsfind.cli run rxn4_ring6_open_33       # endpoints -> search -> certi
 
 Expected result for that last command (reference level: wB97X-D3(BJ)/6-311+G(d,p), the
 vendor-confirmed standard): champion `n_negative = 1`, barrier **+1.380 eV** vs the reactant
-complex. Per-reaction reference results:
+complex. Relaxed ten times tighter than the command does it, the same barrier is +1.543 eV.
+Per-reaction reference results:
 [docs/GUIDE.md](docs/GUIDE.md) §4 and `deliverable/gaussian-verification/expected_values.json`.
 
 ## Documentation

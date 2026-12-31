@@ -5,6 +5,21 @@
 `2026-07-28-conformer-audit-final.md`, `2026-07-23-rxn6-and-stepwise-mechanism-synthesis.md` and
 `2026-07-22-rxn5-ring-opening-ts.md`.
 
+> **Correction, 2026-12-31: reaction 7 does have a five-coordinate intermediate.** It is a minimum with
+> `n_negative = 0` on two integration grids, at the level of this document and at the current one
+> (`2026-12-31-rxn4-goes-in-two-steps.md`; reaction 7 is `rxn4` there).
+>
+> - **What does not stand:** "reaction 7 is concerted", "the pentacoordinate intermediate does not
+>   exist" where it is said of reaction 7, and the step from one structure that fails the test to "there
+>   is no such species". The structure tested here had stopped 0.162 eV above the minimum, outside its
+>   well, and slid away from it.
+> - **What stands:** the rule that a minimum needs `n_negative = 0`, the verdict on the four structures
+>   that were tested, the barrier of reaction 7, and the withdrawal of the process advice. s0 is still the
+>   highest point of reaction 7, so it still sets the rate. For the other three reactions no intermediate
+>   has been found.
+>
+> The text below is left as it was written.
+
 ## Result
 
 The work began as one task — clear the caveat on reaction 6, the single vendor number still shipping
@@ -246,6 +261,9 @@ caveat is **void rather than open** — no intermediate, no TS1 — and reaction
 ≤0.08 eV, the same way reaction 6's is.
 
 ## Reaction 7 makes it three for three
+
+> **Withdrawn for the mechanism on 2026-12-31.** The structure below is no minimum, but there is one
+> close by. See the correction at the top.
 
 Reaction 7's is the worst provenance of the four: `.scratch/rxn7v/finish.py:66` prints neither `fmax`
 nor `converged` **and discards the geometry**, so the landing had to be regenerated from the certified

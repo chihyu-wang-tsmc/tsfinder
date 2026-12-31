@@ -12,6 +12,10 @@
 > lower bound**: against the deepest certified basin (−0.225 eV) it is **+1.117**, and against
 > separated reactants **+0.735**. Full account:
 > `2026-07-31-uncertified-intermediates-four-mechanisms-retracted.md`.
+>
+> **Reaction 7 again, 2026-12-31:** it does go in two steps. Its five-coordinate intermediate has been
+> found and certified (`n_negative = 0`). The structure described below was not yet that minimum. See
+> `2026-12-31-rxn4-goes-in-two-steps.md`. The note above still holds for reactions 4, 5 and 6.
 
 **Run dates:** 2026-07-22/23 · **Level:** B3LYP-D3/def2-TZVP/RI on GPU (vendor-specified) ·
 **System:** vendor reaction 6, (CH₃)₃Si–OH + 6-ring chlorocarbosilane → siloxane-linked ring + HCl

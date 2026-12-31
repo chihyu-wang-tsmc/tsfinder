@@ -22,21 +22,25 @@ docs.
 
 A transition state means `n_negative == 1` from an **analytic** Hessian plus an IRC that connects
 reactant to product. A converged force is not a transition state. This rule is why four mechanisms
-were retracted in July (`docs/results/2026-07-31-*.md`) and it is not negotiable.
+were retracted in July (`docs/results/2026-07-31-*.md`) and it is not negotiable. One of the four came
+back in December, with its Hessian: `rxn4` goes through a five-coordinate intermediate
+(`docs/results/2026-12-31-rxn4-goes-in-two-steps.md`).
 
 ## Reaction status
 
 | reaction | atoms | status |
 |---|---|---|
-| `rxn1_acyclic_26` | 26 | certified, **+1.085 eV** vs separated reactants |
-| `rxn2_ring4_open_27` | 27 | certified, **+0.486 eV** |
+| `rxn1_acyclic_26` | 26 | certified, **+1.049 eV** vs separated reactants (+1.755 vs complex) |
+| `rxn2_ring4_open_27` | 27 | certified, **+0.465 eV** (+1.156 vs complex) |
 | `rxn3_ring6_elim_33` | 33 | certified, **−0.092 eV** (+0.668 vs complex; champion **s0**, corrected 2026-12-28) |
-| `rxn4_ring6_open_33` | 33 | certified, **+0.944 eV** |
+| `rxn4_ring6_open_33` | 33 | certified, **+0.936 eV** (+1.543 vs complex; two steps, s0 is the higher top) |
 | `rxn5_ring6_sin_84` | 84 | **certification in flight** (see below) |
 | `rxn6_cage_sin_75` | 75 | **certification queued** (see below) |
 | `rxn7_dehydro_54` | 54 | certified, **+5.99 eV** vs separated (+6.24 vs complex) |
 
-Batch-1 numbers and geometries: `deliverable/vendor-level-wb97x/expected_values.json`. The vendor
+The four batch-1 barriers are relaxed to fmax 0.0005 Ha/Å since 2026-12-30, ten times tighter than the
+pipeline's own stop (`docs/results/2026-12-30-four-champions-at-one-tolerance.md`). Numbers and
+geometries: `deliverable/vendor-level-wb97x/expected_values.json`. The vendor
 re-verified 3/4 independently; the fourth (`rxn3`) is the instructive one. Until 2026-12-28 this file
 named s4 and said that the lower saddle s0 connects nothing. s0 does connect: the 08-31 check had read
 its landings while they were still on a slope. Relaxed to the end it reaches reactant and product and

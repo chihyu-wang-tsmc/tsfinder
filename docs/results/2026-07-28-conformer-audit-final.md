@@ -4,6 +4,10 @@
 all five RitS samples per reaction; champions verified by h-sweep (3 step sizes) + IRC connectivity;
 revisions only for champions that CONNECT the reaction.
 
+> **Reaction 7, 2026-12-31:** where this document says that reaction 7 is concerted, it is out of date. It
+> goes in two steps, through a certified five-coordinate intermediate, with the same s0 on top
+> (`2026-12-31-rxn4-goes-in-two-steps.md`).
+
 ## Final numbers
 
 | reaction | published | **final** | basis |

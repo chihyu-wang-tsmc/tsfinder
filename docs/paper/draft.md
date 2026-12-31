@@ -12,6 +12,12 @@ is reported that is not reproducible from the repository.
 > surface that passed it and ranked it first was right. The places that rest on it are marked in the
 > Abstract, §6 and §8. They are marked and not rewritten, because what the paper argues instead is for
 > the authors to decide.
+>
+> **Correction, 2026-12-31. Rewrite before use.** The introduction says that every published
+> intermediate failed its first Hessian and that the stepwise mechanisms were retracted in full. The four
+> structures did fail. For rxn 7 the mechanism was right all the same: its five-coordinate intermediate is
+> a certified minimum, at B3LYP and at ωB97X, 0.162 eV below the structure that failed
+> (`docs/results/2026-12-31-rxn4-goes-in-two-steps.md`). The place is marked in §1.
 
 ## Abstract
 
@@ -52,7 +58,8 @@ Three observations motivate this work.
 (B3LYP-D3(BJ)/def2-TZVP/RI), every published intermediate — accepted, as is common practice, on a
 converged force alone — failed its first analytic Hessian: `n_negative` = 1, 2, 2 and 3 rather
 than 0. The published mechanisms built on them ("stepwise via pentacoordinate silicate") had to be
-retracted in full; the certified saddles survived unchanged. On 26–33-atom systems with soft
+retracted in full **[withdrawn 2026-12-31 for rxn 7: it does go through such an intermediate]**; the
+certified saddles survived unchanged. On 26–33-atom systems with soft
 torsions, a force convergence criterion of 0.006–0.01 Ha/Å is satisfied far above the floor of a
 shallow valley: measured landings sat 0.8–1.1 eV above floors they reached in 100–231 further FIRE
 iterations. Any ML acceleration inherits this lesson: *a claim requires a Hessian, and a pipeline
