@@ -105,7 +105,10 @@ and the starting structures in the repository named at the top.
 - **There may be lower transition states.** Relaxing finds the nearest top. The other candidates of
   `rxn1`, `rxn2` and `rxn4` were not refined with DFT. Relaxed to the end on two learned surfaces,
   eSEN and UMA (2026-12-29), none of them came out below the champion of its reaction, except
-  `rxn4`'s s5, which is the top of another step.
+  `rxn4`'s s5, which is the top of another step. That covers only the few candidates tried so far. A
+  wider search over all four reactions, with more guesses for each, was prepared on 2026-12-31
+  (<https://github.com/chihyu-wang-tsmc/tsfinder-gpu-tasks-recheck>). Until its result is here, read
+  each barrier as the lowest one known.
 - **For `rxn1` and `rxn2` no intermediate was found on the way, but nobody has looked for one
   directly.** The relaxation that stopped in `rxn4`'s intermediate went through to the two molecules
   here. It takes steps of up to 0.2 Å, so it could pass over a shallow well. UMA has a five-coordinate
