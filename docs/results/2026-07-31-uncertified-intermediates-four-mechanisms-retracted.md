@@ -15,8 +15,13 @@
 >   well, and slid away from it.
 > - **What stands:** the rule that a minimum needs `n_negative = 0`, the verdict on the four structures
 >   that were tested, the barrier of reaction 7, and the withdrawal of the process advice. s0 is still the
->   highest point of reaction 7, so it still sets the rate. For the other three reactions no intermediate
->   has been found.
+>   highest point of reaction 7, so it still sets the rate.
+>
+> **Correction, 2027-01-02: reaction 6 has one as well**, at the current level and on a way that does not
+> go over s4, next to which this document looked (`2027-01-02-rxn3-goes-in-two-steps.md`; reaction 6 is
+> `rxn3` there). "Reaction 6 is concerted" and "no pentacoordinate minimum" do not stand as statements about
+> the reaction. Whether the minimum exists at the level of this document too has not been tested. For
+> reactions 4 and 5 no intermediate has been found.
 >
 > The text below is left as it was written.
 

@@ -10,14 +10,17 @@ gas phase, closed shell.
 > all four batch-1 barriers moved down by 0.29–0.47 eV. For the current numbers see
 > `docs/HANDOFF.md`, `deliverable/vendor-level-wb97x/expected_values.json`, or the Chinese
 > operational overview `PROJECT-OVERVIEW.zh-TW.md`. The methodology, measurements and reasoning
-> below are unaffected — a level change moves the numbers, not the argument. Two verdicts did change:
+> below are unaffected — a level change moves the numbers, not the argument. Three verdicts did change:
 >
 > - On 2026-12-28 reaction 6's champion went from s4 to **s0**, because s0 connects after all
 >   (`docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md`). Below, "a lower saddle that connects
 >   nothing" is that saddle, and the screen that rejected it was wrong.
 > - On 2026-12-31 reaction 7 turned out to go in **two steps**, through a five-coordinate intermediate
 >   that is a certified minimum (`docs/results/2026-12-31-rxn4-goes-in-two-steps.md`). Its champion and
->   its barrier do not change. Below, "all four are concerted" holds for reactions 4 to 6 only.
+>   its barrier do not change.
+> - On 2027-01-02 reaction 6 turned out to go in **two steps** as well, on a way whose highest point lies
+>   0.047 eV below s0 (`docs/results/2027-01-02-rxn3-goes-in-two-steps.md`). Below, "all four are
+>   concerted" holds for reactions 4 and 5 only.
 
 This is the whole project in one document: why it exists, what was tried, what each thing cost, what
 survived, and what is still open. Every number traces to a dated result document in `docs/results/`;
@@ -131,7 +134,9 @@ saddles had always been certified; the intermediates never had.
 
 *(Added 2026-12-31: reaction 7 is not concerted. Its five-coordinate intermediate exists, with no
 negative mode at this level either. The structure in the table had stopped 0.162 eV above it and
-outside its well. That a structure fails the test does not show that there is no minimum close by.)*
+outside its well. That a structure fails the test does not show that there is no minimum close by.
+Added 2027-01-02: nor is reaction 6. Its intermediate was found at the current level, on another way than
+the one tested here. At the level of this table it has not been tested.)*
 
 Two further findings from the same audit:
 
@@ -351,10 +356,10 @@ against the certified DFT order.
 | 7 — 6-ring opening | 33 | +1.617 | +1.291 | **+1.229** | +1.503 |
 
 All four saddles are certified `n_negative = 1` with IRC connectivity on relaxed landings. All four
-published *mechanisms* (stepwise via pentacoordinate silicate) are retracted. For reactions 4, 5 and 6
-no intermediate has been found, and they are described as concerted four-centre metathesis. Reaction 7
-goes in two steps through a five-coordinate intermediate, certified on 2026-12-31. The barriers at the
-current level are in `docs/HANDOFF.md`.
+published *mechanisms* (stepwise via pentacoordinate silicate) were retracted. For reactions 4 and 5 no
+intermediate has been found, and they are described as concerted four-centre metathesis. Reactions 6 and
+7 go in two steps through a five-coordinate intermediate, certified on 2027-01-02 and 2026-12-31. The
+barriers at the current level are in `docs/HANDOFF.md`.
 
 ### 5.2 Cost, per reaction
 

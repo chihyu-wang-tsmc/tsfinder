@@ -6,6 +6,12 @@ document before 2026-09-04) · **Level:** wb97x + D3(BJ) / 6-311+G(d,p), unchang
 `refine_rxn3.py` in <https://github.com/chihyu-wang-tsmc/tsfinder-gpu-tasks-rxn3> (one 80 GB A100,
 3 h) · **Replaces:** the rxn 6 section of `2026-08-31-recertification-at-vendor-level.md`
 
+> **Update, 2027-01-02: there is a lower way, by 0.047 eV.** It goes in two steps, through a
+> five-coordinate intermediate, and its highest point lies at −0.140 eV against separated reactants and
+> +0.621 eV against the complex (`2027-01-02-rxn3-goes-in-two-steps.md`). What this document says about s0
+> and s4 stands: s0 connects the reactants to the product, in one step, and it lies 0.361 eV below s4.
+> "The champion" and "the barrier" below are those of 2026-12-28.
+
 ## Result
 
 | | **s0** | s4 |
@@ -39,7 +45,7 @@ At s0 the oxygen is already close to the silicon (2.018 Å, against 1.64 Å in t
 proton has not moved yet (0.965 Å, against 0.961 Å in the complex). Proton transfer and the departure
 of HCl come after the top, and they are downhill: three DFT energies on the way to the product, with
 O5–H27 at 1.00, 1.08 and 1.22 Å, lie 0.201, 0.291 and 0.474 eV below s0. The path itself was followed
-on a learned surface (UMA); only the three energies are DFT. No second pass was found.
+on a learned surface (UMA); only the three energies are DFT. No second pass was found on this way.
 
 ## What went wrong on 2026-08-31
 
@@ -109,7 +115,8 @@ Archived in `data/`: `rxn3_ring6_elim_33_ts_s0_refined.npz`,
   files, s0 has one negative mode (−63, 37, 47, 55 cm⁻¹) and the reactant complex has none
   (`2026-12-30-four-champions-at-one-tolerance.md`). The landings were computed on the A100's own
   structures, which agree with the archived ones as stated in step 3.
-- **There may be a lower one still.** Relaxing finds the nearest pass, not the lowest. Of the other
+- *Settled on 2027-01-02, by a wider search:* **there is a lower one**, by 0.047 eV
+  (`2027-01-02-rxn3-goes-in-two-steps.md`). Relaxing finds the nearest pass, not the lowest. Of the other
   candidates of this reaction, s1b passes at +1.182 eV, s5 has three negative modes, and s2 reached
   no pass within three rounds and stood at 3.6 eV. These three were run at the old tolerance. Relaxed
   to the end on two learned surfaces, eSEN and UMA (2026-12-29), s0 stayed the lowest: 0.69 eV on

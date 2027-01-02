@@ -54,11 +54,12 @@ pentacoordinate silicate intermediate. Every one of those intermediates had been
 **Four of four were not minima.** All four mechanisms were retracted; every certified *saddle*
 survived unchanged, because saddles had always been certified and intermediates never had.
 
-**One of them came back, with a Hessian this time.** On 2026-12-31 rxn 7 (`rxn4` today) turned out to
+**Two of them came back, with a Hessian this time.** On 2026-12-31 rxn 7 (`rxn4` today) turned out to
 have a five-coordinate intermediate after all: no negative mode, on two grids and at two levels of
 theory. The structure in the table had stopped 0.162 eV above it, outside its well
-(`results/2026-12-31-rxn4-goes-in-two-steps.md`). A structure that fails the test is not a species.
-That does not show that there is none close by.
+(`results/2026-12-31-rxn4-goes-in-two-steps.md`). On 2027-01-02 rxn 6 (`rxn3` today) turned out to have
+one as well, on a lower way than any tried before (`results/2027-01-02-rxn3-goes-in-two-steps.md`). A
+structure that fails the test is not a species. That does not show that there is none elsewhere.
 
 The lesson is mechanical, not philosophical: **force convergence is not stationarity.** On a 26–33
 atom system with soft torsions, `fmax < 0.006` is satisfied 0.8–1.1 eV above the floor of a shallow
@@ -132,42 +133,52 @@ For scale: 4 605 energy/force evaluations moved from DFT to the learned surface;
 re-certified on 2026-08-31 at the current standard, wB97X-D3(BJ)/6-311+G(d,p) — the pipeline's
 stages 1–4 are level-free, so only the references and the certification were redone
 (`results/2026-08-31-recertification-at-vendor-level.md`, 7.3 GPU-hours). `rxn3` was corrected on
-2026-12-28 (`results/2026-12-28-rxn3-s0-is-the-transition-state.md`). Since 2026-12-30 all four
-transition states and their reactants are relaxed to fmax 0.0005 Ha/Å, ten times tighter than the
-pipeline does it (`results/2026-12-30-four-champions-at-one-tolerance.md`). These are the reference
+2026-12-28 (`results/2026-12-28-rxn3-s0-is-the-transition-state.md`) and again on 2027-01-02, after a
+wider search over all four reactions (`results/2027-01-02-rxn3-goes-in-two-steps.md`). Since 2026-12-30
+all four transition states and their reactants are relaxed to fmax 0.0005 Ha/Å, ten times tighter than
+the pipeline does it (`results/2026-12-30-four-champions-at-one-tolerance.md`). These are the reference
 values:
 
 | reaction | champion | `n_negative` | imag (cm⁻¹) | barrier vs separated | vs complex | IRC |
 |---|---|---|---|---|---|---|
 | `rxn1_acyclic_26` | s0 | 1 | −1233 | **+1.049 eV** | +1.755 | connects |
 | `rxn2_ring4_open_27` | s2 | 1 | −517 | **+0.465 eV** | +1.156 | connects |
-| `rxn3_ring6_elim_33` | **s0** | 1 | −63 | **−0.092 eV** | +0.668 | connects |
+| `rxn3_ring6_elim_33` | **first of two tops** | 1 | −66 | **−0.140 eV** | +0.621 | connects, in two steps |
 | `rxn4_ring6_open_33` | s0 | 1 | −871 | **+0.936 eV** | +1.543 | connects, in two steps |
 
 A run of your own stops earlier and gives slightly different numbers. On 08-31 the pipeline gave
 +1.085, +0.486 and +0.944 eV vs separated reactants for `rxn1`, `rxn2` and `rxn4`, and +1.664, +0.973
-and +1.380 eV vs the complex. The complex is the softer of the two references, so it moves more.
+and +1.380 eV vs the complex. The complex is the softer of the two references, so it moves more. The way
+that the table gives for `rxn3` did not come from the bundled five guesses, so a run of your own will not
+show it.
 
-`rxn4` goes in two steps. A lower transition state (+0.082 eV vs separated reactants) leads from the
-two molecules to a five-coordinate intermediate, and s0 leads from there to the product. s0 is the
-higher one, so the barrier in the table is the barrier of the reaction
-(`results/2026-12-31-rxn4-goes-in-two-steps.md`).
+`rxn3` and `rxn4` go in two steps, through a silicon with five bonds, and the higher of the two tops is
+the barrier. In `rxn4` it is the second one, s0. The first one lies at +0.082 eV vs separated reactants
+(`results/2026-12-31-rxn4-goes-in-two-steps.md`). In `rxn3` it is the first one, and the second one lies
+at −0.206 eV (`results/2027-01-02-rxn3-goes-in-two-steps.md`).
 
 Machine-readable, with geometries: `deliverable/vendor-level-wb97x/expected_values.json`. The vendor
-independently reproduced three of the four at their own level.
+independently reproduced three of the four at their own level. The `rxn3` geometry in that folder is s0,
+0.047 eV above the transition state in the table. The coordinates of the lower one could not be copied off
+the machine that computed them.
 
 **The fourth, `rxn3_ring6_elim_33`, is the reaction worth understanding, because this project got
-it wrong.** Until 2026-12-28 this guide named s4, at +0.339 eV, and said that the lower saddle s0
+it wrong twice.** Until 2026-12-28 this guide named s4, at +0.339 eV, and said that the lower saddle s0
 connects nothing. s0 does connect. The check of 08-31 had stopped relaxing s0's two landings at
 fmax 0.006 Ha/Å, while both were still on a slope, and read them as the reactant side. Relaxed to
 0.002, one reaches the reactant and the other the product. The two saddles were not at the top yet
 either: relaxed to 0.0005, s0 lies **0.361 eV below** s4. s4 is a real transition state of the same
 reaction, only a higher one.
 
+s0 was not the lowest either. It had been picked from five guesses. 45 more per reaction left the other
+three champions where they were and led to a lower way for this one, in two steps. Its highest point lies
+0.047 eV below s0 and has the same four bonds: at both the oxygen is binding the silicon, and the proton
+has not moved yet.
+
 Its barrier against separated reactants is negative because the two molecules bind by 0.760 eV
-before they react. The climb that has to be made is the one out of the complex, **+0.668 eV**. The
+before they react. The climb that has to be made is the one out of the complex, **+0.621 eV**. The
 vendor's own optimisation "converged to the wrong place". Their geometry is not on record here, so
-where it ended is open. If it ended at s0, that was the right place.
+where it ended is open. If it ended at s0, it was a real transition state, and close to the lowest one.
 
 Barriers at the former B3LYP-D3(BJ)/def2-TZVP level ran 0.29–0.47 eV higher at the same tolerance,
 all four in the same direction (for `rxn3`, comparing s4 with s4) — a level difference, not a
@@ -331,8 +342,9 @@ These are deliberately not decided in code, because they are commercial rather t
    transition states by 0.08-0.23 eV — each reaction's reactant binding energy.
 3. **Whether the current precision is sufficient to ship.**
 A fourth used to sit here — whether to move reaction 6 (now `rxn3_ring6_elim_33`) from s4 to s0. It
-is closed, in favour of s0. The 2026-08-13 adjudication was right that s0 connects. The 2026-08-31
-verdict, that it connects nothing at the current level, was wrong and was withdrawn on 2026-12-28.
-The barrier is **+0.668 eV** from the reactant complex and **−0.092 eV** against separated reactants.
-Of the batch-1 reactions this is the only one where the two references differ in sign, so decision 1
-matters most here. All the verdicts remain on the record in `results/`.
+is closed: s0 lies below s4 and connects. The 2026-08-13 adjudication was right about that. The
+2026-08-31 verdict, that it connects nothing at the current level, was wrong and was withdrawn on
+2026-12-28. On 2027-01-02 a way in two steps turned out to be lower still, by 0.047 eV. The barrier is
+now **+0.621 eV** from the reactant complex and **−0.140 eV** against separated reactants. Of the
+batch-1 reactions this is the only one where the two references differ in sign, so decision 1 matters
+most here. All the verdicts remain on the record in `results/`.

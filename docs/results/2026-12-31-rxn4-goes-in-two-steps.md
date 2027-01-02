@@ -53,8 +53,8 @@ five-coordinate structure with no negative mode. Four further calculations teste
 
 - **Two independent ways lead to the same first top.** `s5` started from the drive seed, the last of
   this reaction's candidates. `back` started from the intermediate, pulled O13 away from Si10 in steps
-  of 0.06 to 0.09 Å with everything else relaxed, and refined the highest point. The results differ by
-  0.04 Å (RMSD) and 0.0001 eV.
+  of 0.06 to 0.09 Å with everything else relaxed, and refined the highest point. In the two results no
+  distance between two atoms differs by more than 0.04 Å, and the energies differ by 0.0001 eV.
 - **Both sides of that top were followed.** One is the two molecules side by side (Si10–O13 3.13 Å,
   0.334 eV below). It was not relaxed further once it was past 3 Å. The other is the intermediate:
   within 0.05 Å and 0.0006 eV of `middle` from both starts, with no negative mode.
@@ -89,10 +89,13 @@ something about that structure. It does not show that there is no minimum close 
 
 ## The other three reactions
 
-No intermediate has been found for them, and their mechanism stays as described.
+*Changed on 2027-01-02:* `rxn3` has a five-coordinate intermediate too, on a lower way than the one over s0
+(`2027-01-02-rxn3-goes-in-two-steps.md`). For `rxn1` and `rxn2` none has been found, and their mechanism
+stays as described.
 
-- `rxn3`: two restrained drives in July, one from each end, found no well along O–Si, and the three DFT
-  points of 2026-12-28 run downhill from s0 to the product.
+- `rxn3`: until then nothing pointed to one. Two restrained drives in July, one from each end, found no well
+  along O–Si, and the three DFT points of 2026-12-28 run downhill from s0 to the product. Both are still
+  right for the places where they were made, next to s4 and on the way over s0.
 - `rxn1`, `rxn2`: the relaxation that stopped in `rxn4`'s intermediate went through to the two separate
   molecules (`2026-12-30-four-champions-at-one-tolerance.md`). July's own evidence for `rxn2` is of
   the kind that failed here, one structure with two negative modes (O–Si 1.866 Å). A direct look from

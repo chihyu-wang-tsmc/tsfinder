@@ -7,6 +7,11 @@ fmax < 0.0005 Ha/Å for every transition state and every reactant, ten times tig
 (four 80 GB A100s, 201 card minutes) · **Updates:** the barriers of
 `2026-08-31-recertification-at-vendor-level.md`
 
+> **Update, 2027-01-02: `rxn3` has a lower way than s0**, in two steps: −0.140 eV against separated reactants
+> and +0.621 eV against the complex, instead of −0.092 and +0.668 (`2027-01-02-rxn3-goes-in-two-steps.md`).
+> It came out of a wider search over all four reactions. For `rxn1`, `rxn2` and `rxn4` that search found
+> nothing lower, so their numbers below stand.
+
 ## Result
 
 Barriers in eV:
@@ -102,13 +107,14 @@ and the starting structures in the repository named at the top.
 
 ## What this does not settle
 
-- **There may be lower transition states.** Relaxing finds the nearest top. The other candidates of
+- *Settled on 2027-01-02, as far as 45 more guesses for each reaction can settle it:* **there may be lower
+  transition states.** Relaxing finds the nearest top. The other candidates of
   `rxn1`, `rxn2` and `rxn4` were not refined with DFT. Relaxed to the end on two learned surfaces,
   eSEN and UMA (2026-12-29), none of them came out below the champion of its reaction, except
-  `rxn4`'s s5, which is the top of another step. That covers only the few candidates tried so far. A
-  wider search over all four reactions, with more guesses for each, was prepared on 2026-12-31
-  (<https://github.com/chihyu-wang-tsmc/tsfinder-gpu-tasks-recheck>). Until its result is here, read
-  each barrier as the lowest one known.
+  `rxn4`'s s5, which is the top of another step. That covers only the few candidates tried until then. A
+  wider search over all four reactions
+  (<https://github.com/chihyu-wang-tsmc/tsfinder-gpu-tasks-recheck>) has since found a lower way for
+  `rxn3` and nothing lower for the other three (`2027-01-02-rxn3-goes-in-two-steps.md`).
 - **For `rxn1` and `rxn2` no intermediate was found on the way, but nobody has looked for one
   directly.** The relaxation that stopped in `rxn4`'s intermediate went through to the two molecules
   here. It takes steps of up to 0.2 Å, so it could pass over a shallow well. UMA has a five-coordinate

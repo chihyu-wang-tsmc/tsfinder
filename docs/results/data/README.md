@@ -34,7 +34,10 @@ acceptance standard changed on 2026-08-25 to the vendor's wB97X-D3(BJ)/6-311+G(d
 was re-certified; certificates do not transfer across levels. Anything archived before that date is
 `b3lyp-d3(bj)/def2-tzvp` unless its note says otherwise. Concretely: `rxn6_ts_s4_certified.npz`
 holds the geometry behind the **retired** +0.892 eV B3LYP barrier, and s4 is no longer that reaction's
-champion either (`../2026-12-28-rxn3-s0-is-the-transition-state.md`).
+champion either (`../2026-12-28-rxn3-s0-is-the-transition-state.md`). Since 2027-01-02 neither is s0:
+`rxn3_ring6_elim_33_ts_s0_refined.npz` is a certified transition state of that reaction, but the lowest way
+goes over another one, whose coordinates are not archived here
+(`../2027-01-02-rxn3-goes-in-two-steps.md`).
 
 **The current, vendor-level certified geometries and numbers live in
 `deliverable/vendor-level-wb97x/`** (`expected_values.json` plus one `.xyz` per champion, also in

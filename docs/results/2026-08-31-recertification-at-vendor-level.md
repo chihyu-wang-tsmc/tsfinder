@@ -40,6 +40,17 @@ rxn 7 "connects" below only in the sense that the breaking bonds are intact on t
 side is a five-coordinate intermediate, and a second, lower transition state leads from it to the two
 molecules (`2026-12-31-rxn4-goes-in-two-steps.md`).
 
+## Update (2027-01-02): rxn 6 has a lower way than s0, in two steps
+
+s0 is a real transition state, as the correction above says, but it is not the lowest. A wider search over
+all four reactions found a way for rxn 6 that goes through a five-coordinate intermediate. Its highest
+point, the first of two tops, lies 0.047 eV below s0 (`2027-01-02-rxn3-goes-in-two-steps.md`). For rxn 4,
+rxn 5 and rxn 7 the search found nothing lower.
+
+| reaction | highest point | `n_neg` | imag (cm⁻¹) | barrier vs separated | vs complex | IRC |
+|---|---|---|---|---|---|---|
+| rxn 6, as of 2027-01-02 | **first of two tops** | 1 | −66 | **−0.140 eV** | +0.621 | connects, in two steps |
+
 ## Certified results at the new level
 
 | reaction | champion | `n_neg` | imag (cm⁻¹) | barrier vs separated | vs complex | IRC |

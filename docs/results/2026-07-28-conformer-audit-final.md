@@ -7,6 +7,9 @@ revisions only for champions that CONNECT the reaction.
 > **Reaction 7, 2026-12-31:** where this document says that reaction 7 is concerted, it is out of date. It
 > goes in two steps, through a certified five-coordinate intermediate, with the same s0 on top
 > (`2026-12-31-rxn4-goes-in-two-steps.md`).
+>
+> **Reaction 6, 2027-01-02:** the same holds for reaction 6, except that its highest point is neither s4
+> nor s0 but the first of two new transition states (`2027-01-02-rxn3-goes-in-two-steps.md`).
 
 ## Final numbers
 

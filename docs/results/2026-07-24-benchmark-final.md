@@ -12,6 +12,10 @@
 > **Reaction 7 again, 2026-12-31:** it does go in two steps, through a five-coordinate intermediate that
 > is certified now (`n_negative = 0`, `2026-12-31-rxn4-goes-in-two-steps.md`). The process advice below
 > stays withdrawn: the second transition state is the higher one and sets the rate.
+>
+> **Reaction 6 again, 2027-01-02:** it goes in two steps too (`2027-01-02-rxn3-goes-in-two-steps.md`).
+> There the first transition state is the higher one, and the intermediate comes after it. So the process
+> advice stays withdrawn here as well.
 
 **Level:** B3LYP-D3(BJ)/def2-TZVP/RI on GPU (vendor-specified) unless noted. Every claim below is
 backed by: certification (n_negative via projected Hessian), an h-sweep where any mode approached
