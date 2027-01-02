@@ -23,8 +23,9 @@ the old family numbering and are rxn1–rxn4 now. Atom count is the reliable dis
 | `rxn6_*` | 33 | `rxn3_ring6_elim_33` |
 | `rxn7_*`, `rxn7v_*` | 33 | `rxn4_ring6_open_33` |
 | `rxn7_dehydro_54_*` | 54 | `rxn7_dehydro_54` — **batch 2, a different reaction** |
+| `rxn3_ring6_elim_33_*` | 33 (its two reactants alone: 15 and 18) | `rxn3_ring6_elim_33` — new name, vendor's level, 2026-12-28 |
 
-The last row is the collision to watch: `rxn7_reactant_basin_certified.npz` (33 atoms) belongs to
+The row before the last is the collision to watch: `rxn7_reactant_basin_certified.npz` (33 atoms) belongs to
 today's *rxn4*, while `rxn7_dehydro_54_ts_certified.npz` (54 atoms) belongs to today's *rxn7*.
 `tsfind.reactions.ALIASES` resolves the old names in code; nothing renames these files.
 
@@ -32,7 +33,11 @@ today's *rxn4*, while `rxn7_dehydro_54_ts_certified.npz` (54 atoms) belongs to t
 acceptance standard changed on 2026-08-25 to the vendor's wB97X-D3(BJ)/6-311+G(d,p) and everything
 was re-certified; certificates do not transfer across levels. Anything archived before that date is
 `b3lyp-d3(bj)/def2-tzvp` unless its note says otherwise. Concretely: `rxn6_ts_s4_certified.npz`
-holds the geometry behind the **retired** +0.892 eV B3LYP barrier, not the current +0.339 eV one.
+holds the geometry behind the **retired** +0.892 eV B3LYP barrier, and s4 is no longer that reaction's
+champion either (`../2026-12-28-rxn3-s0-is-the-transition-state.md`). Since 2027-01-02 neither is s0:
+`rxn3_ring6_elim_33_ts_s0_refined.npz` is a certified transition state of that reaction, but the lowest way
+goes over another one, whose coordinates are not archived here
+(`../2027-01-02-rxn3-goes-in-two-steps.md`).
 
 **The current, vendor-level certified geometries and numbers live in
 `deliverable/vendor-level-wb97x/`** (`expected_values.json` plus one `.xyz` per champion, also in

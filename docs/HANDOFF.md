@@ -22,25 +22,35 @@ docs.
 
 A transition state means `n_negative == 1` from an **analytic** Hessian plus an IRC that connects
 reactant to product. A converged force is not a transition state. This rule is why four mechanisms
-were retracted in July (`docs/results/2026-07-31-*.md`) and it is not negotiable.
+were retracted in July (`docs/results/2026-07-31-*.md`) and it is not negotiable. Two of the four came
+back with their Hessians: `rxn4` and `rxn3` go through a five-coordinate intermediate
+(`docs/results/2026-12-31-rxn4-goes-in-two-steps.md`,
+`docs/results/2027-01-02-rxn3-goes-in-two-steps.md`).
 
 ## Reaction status
 
 | reaction | atoms | status |
 |---|---|---|
-| `rxn1_acyclic_26` | 26 | certified, **+1.085 eV** vs separated reactants |
-| `rxn2_ring4_open_27` | 27 | certified, **+0.486 eV** |
-| `rxn3_ring6_elim_33` | 33 | certified, **+0.339 eV** (champion s4, chosen by *connectivity*) |
-| `rxn4_ring6_open_33` | 33 | certified, **+0.944 eV** |
+| `rxn1_acyclic_26` | 26 | certified, **+1.049 eV** vs separated reactants (+1.755 vs complex) |
+| `rxn2_ring4_open_27` | 27 | certified, **+0.465 eV** (+1.156 vs complex) |
+| `rxn3_ring6_elim_33` | 33 | certified, **−0.140 eV** (+0.621 vs complex; two steps, the first top is the higher one; corrected 2026-12-28 and 2027-01-02) |
+| `rxn4_ring6_open_33` | 33 | certified, **+0.936 eV** (+1.543 vs complex; two steps, s0 is the higher top) |
 | `rxn5_ring6_sin_84` | 84 | **certification in flight** (see below) |
 | `rxn6_cage_sin_75` | 75 | **certification queued** (see below) |
 | `rxn7_dehydro_54` | 54 | certified, **+5.99 eV** vs separated (+6.24 vs complex) |
 
-Batch-1 numbers and geometries: `deliverable/vendor-level-wb97x/expected_values.json`. The vendor
-re-verified 3/4 independently; the fourth (`rxn3`) is the instructive one — at this level a
-*lower* certified index-1 saddle (s0, 0.071 eV below s4) exists whose IRC lands reactant-side in
-both directions. It is a conformer saddle, and it is where a plain TS optimisation walks. Energy
-ranking picks it; only connectivity rejects it. That is the whole argument for stage 3.
+The four batch-1 barriers are relaxed to fmax 0.0005 Ha/Å since 2026-12-30, ten times tighter than the
+pipeline's own stop (`docs/results/2026-12-30-four-champions-at-one-tolerance.md`). Numbers and
+geometries: `deliverable/vendor-level-wb97x/expected_values.json`. The vendor
+re-verified 3/4 independently; the fourth (`rxn3`) is the instructive one. Until 2026-12-28 this file
+named s4 and said that the lower saddle s0 connects nothing. s0 does connect: the 08-31 check had read
+its landings while they were still on a slope. Relaxed to the end it reaches reactant and product and
+lies 0.361 eV below s4 (`docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md`). Connectivity still
+decides, but only on landings that have landed: 0.002 Ha/Å was tight enough here, 0.006 was not. s0 was
+not the end of it either. A wider search with 45 more guesses per reaction found a way in two steps whose
+highest point lies 0.047 eV below s0 (`docs/results/2027-01-02-rxn3-goes-in-two-steps.md`), and nothing
+lower for the other three. The coordinates of that transition state could not be copied off the machine
+that computed them, so the geometry in `deliverable/` is still s0.
 
 `rxn7_dehydro_54`'s barrier is high enough that the thermal path is quantitatively infeasible — the
 finding is real and is a catalysis question, not a search failure

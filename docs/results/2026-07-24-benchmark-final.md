@@ -8,6 +8,14 @@
 > rxn 7 +0.948 → +0.777. Reaction 4's contact pair is `n_neg = 3` — **four of four**, and **the zero
 > of every barrier here is uncertified too**. See `2026-07-31-uncertified-intermediates-four-mechanisms-retracted.md`.
 > Barriers in this table are separately superseded by the 2026-07-28 conformer audit.
+>
+> **Reaction 7 again, 2026-12-31:** it does go in two steps, through a five-coordinate intermediate that
+> is certified now (`n_negative = 0`, `2026-12-31-rxn4-goes-in-two-steps.md`). The process advice below
+> stays withdrawn: the second transition state is the higher one and sets the rate.
+>
+> **Reaction 6 again, 2027-01-02:** it goes in two steps too (`2027-01-02-rxn3-goes-in-two-steps.md`).
+> There the first transition state is the higher one, and the intermediate comes after it. So the process
+> advice stays withdrawn here as well.
 
 **Level:** B3LYP-D3(BJ)/def2-TZVP/RI on GPU (vendor-specified) unless noted. Every claim below is
 backed by: certification (n_negative via projected Hessian), an h-sweep where any mode approached

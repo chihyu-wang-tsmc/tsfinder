@@ -6,7 +6,7 @@
    "atoms": 26,
    "mechanism": "four-center sigma-bond metathesis (acyclic): O5-H24 + Si6-C10 break, O5-Si6 + H24-C10 form",
    "topology": "bimolecular -> bimolecular (A+B -> C+D)",
-   "status": "CERTIFIED 2026-08-31 at the reference level: champion s0, n_neg=1, imag -1256.9 cm-1, +1.085 eV vs separated (+1.664 vs complex), IRC connects. docs/results/2026-08-31-recertification-at-vendor-level.md",
+   "status": "CERTIFIED 2026-08-31 at the reference level: champion s0, n_neg=1, IRC connects. Relaxed to fmax < 0.0005 Ha/A on 2026-12-30: imag -1233 cm-1, +1.049 eV vs separated (+1.755 vs complex); at the pipeline's own tolerance -1256.9, +1.085 and +1.664. docs/results/2026-12-30-four-champions-at-one-tolerance.md",
    "smiles": "[C:1]([Si:2]([C:3]([H:18])([H:19])[H:20])([C:4]([H:21])([H:22])[H:23])[O:5][H:24])([H:15])([H:16])[H:17].[Si:6]([Cl:7])([Cl:8])([Cl:9])[C:10]([Si:11]([Cl:12])([Cl:13])[Cl:14])([H:25])[H:26]>>[C:1]([Si:2]([C:3]([H:18])([H:19])[H:20])([C:4]([H:21])([H:22])[H:23])[O:5][Si:6]([Cl:7])([Cl:8])[Cl:9])([H:15])([H:16])[H:17].[C:10]([Si:11]([Cl:12])([Cl:13])[Cl:14])([H:24])([H:25])[H:26]",
    "formerly": "rxn4_acyclic_26"
   },
@@ -14,7 +14,7 @@
    "atoms": 27,
    "mechanism": "four-center ring-opening: silanol O9-H14 + ring C1-Si6 break, O9-Si6 + C1-H14 form (1,3-disilacyclobutane opens)",
    "topology": "bimolecular -> unimolecular (A+B -> C, addition/insertion)",
-   "status": "CERTIFIED 2026-08-31: champion s2, n_neg=1, imag -549.0 cm-1, +0.486 eV vs separated (+0.973 vs complex), IRC connects. Same document.",
+   "status": "CERTIFIED 2026-08-31: champion s2, n_neg=1, IRC connects. Relaxed to fmax < 0.0005 Ha/A on 2026-12-30: imag -517 cm-1, +0.465 eV vs separated (+1.156 vs complex); at the pipeline's own tolerance -549.0, +0.486 and +0.973. Same document.",
    "smiles": "[O:9]([Si:10]([C:11]([H:15])([H:16])[H:17])([C:12]([H:18])([H:19])[H:20])[C:13]([H:21])([H:22])[H:23])[H:14].[C:1]1([H:24])([H:25])[Si:2]([Cl:3])([Cl:4])[C:5]([H:26])([H:27])[Si:6]1([Cl:7])[Cl:8]>>[C:1]([Si:2]([Cl:3])([Cl:4])[C:5]([Si:6]([Cl:7])([Cl:8])[O:9][Si:10]([C:11]([H:15])([H:16])[H:17])([C:12]([H:18])([H:19])[H:20])[C:13]([H:21])([H:22])[H:23])([H:26])[H:27])([H:14])([H:24])[H:25]",
    "formerly": "rxn5_ring4_open_27"
   },
@@ -22,7 +22,7 @@
    "atoms": 33,
    "mechanism": "four-center sigma-bond metathesis on a 6-ring (ring intact): silanol O5-H27 + ring Si6-Cl17 break, O5-Si6 + Cl17-H27 (HCl) form",
    "topology": "bimolecular -> bimolecular (A+B -> C + HCl)",
-   "status": "CERTIFIED 2026-08-31: champion s4, n_neg=1, imag -141.9 cm-1, +0.339 eV vs separated (+1.001 vs complex), IRC connects. Chosen by CONNECTIVITY: s0 is index-1 and 0.071 eV lower but its IRC lands reactant-side both directions -- the 'wrong place' the vendor's optimisation walked into. Same document.",
+   "status": "CERTIFIED 2027-01-02: goes in two steps, relaxed to fmax < 0.0005 Ha/A. The first top is the higher one and gives the barrier: n_neg=1, imag -66 cm-1, -0.140 eV vs separated (+0.621 vs complex). O5 binds Si6 there, which leads to a five-coordinate intermediate (n_neg=0, -0.301 eV); Cl17 then leaves with H27 over a second top (n_neg=1, -0.206 eV). Replaces s0 (2026-12-28, -0.092 / +0.668), which connects in one step but lies 0.047 eV higher, and s4 (2026-08-31, +0.339 / +1.001), which was named because s0's IRC landings had been read on a slope. docs/results/2027-01-02-rxn3-goes-in-two-steps.md, docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md.",
    "smiles": "[C:1]([Si:2]([C:3]([H:21])([H:22])[H:23])([C:4]([H:24])([H:25])[H:26])[O:5][H:27])([H:18])([H:19])[H:20].[Si:6]1([Cl:7])([Cl:17])[C:8]([H:28])([H:29])[Si:9]([Cl:10])([Cl:11])[C:12]([H:30])([H:31])[Si:13]([Cl:14])([Cl:15])[C:16]1([H:32])[H:33]>>[C:1]([Si:2]([C:3]([H:21])([H:22])[H:23])([C:4]([H:24])([H:25])[H:26])[O:5][Si:6]1([Cl:7])[C:8]([H:28])([H:29])[Si:9]([Cl:10])([Cl:11])[C:12]([H:30])([H:31])[Si:13]([Cl:14])([Cl:15])[C:16]1([H:32])[H:33])([H:18])([H:19])[H:20].[Cl:17][H:27]",
    "formerly": "rxn_ring6_elim_33"
   },
@@ -30,7 +30,7 @@
    "atoms": 33,
    "mechanism": "four-center ring-opening (larger ring): silanol O13-H18 + ring C1-Si10 break, O13-Si10 + C1-H18 form",
    "topology": "bimolecular -> unimolecular (A+B -> C)",
-   "status": "CERTIFIED 2026-08-31: champion s0, n_neg=1, imag -921.6 cm-1, +0.944 eV vs separated (+1.380 vs complex), IRC connects. Same document.",
+   "status": "CERTIFIED 2026-08-31: champion s0, n_neg=1, IRC connects. Relaxed to fmax < 0.0005 Ha/A on 2026-12-30: imag -871 cm-1, +0.936 eV vs separated (+1.543 vs complex); at the pipeline's own tolerance -921.6, +0.944 and +1.380. Goes in two steps: O13 binds Si10 first (+0.082 eV), giving a five-coordinate intermediate (n_neg=0, +0.024 eV), and s0 is the second and higher top. docs/results/2026-12-31-rxn4-goes-in-two-steps.md",
    "smiles": "[O:13]([Si:14]([C:15]([H:19])([H:20])[H:21])([C:16]([H:22])([H:23])[H:24])[C:17]([H:25])([H:26])[H:27])[H:18].[C:1]1([H:28])([H:29])[Si:2]([Cl:3])([Cl:4])[C:5]([H:30])([H:31])[Si:6]([Cl:7])([Cl:8])[C:9]([H:32])([H:33])[Si:10]1([Cl:11])[Cl:12]>>[C:1]([Si:2]([Cl:3])([Cl:4])[C:5]([Si:6]([Cl:7])([Cl:8])[C:9]([Si:10]([Cl:11])([Cl:12])[O:13][Si:14]([C:15]([H:19])([H:20])[H:21])([C:16]([H:22])([H:23])[H:24])[C:17]([H:25])([H:26])[H:27])([H:32])[H:33])([H:30])[H:31])([H:18])([H:28])[H:29]",
    "formerly": "rxn_ring_open_33"
   },

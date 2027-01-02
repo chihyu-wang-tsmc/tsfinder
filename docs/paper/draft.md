@@ -4,6 +4,26 @@
 pre-registered gates (`docs/superpowers/specs/2026-08-04-delta-learning-study-design.md`); nothing
 is reported that is not reproducible from the repository.
 
+> **Correction, 2026-12-28. Rewrite before use.** The saddle this draft calls "a lower barrier that
+> connects nothing" (rxn 6, s0) does connect reactant to product, at B3LYP
+> (`docs/results/2026-08-13-packaged-pipeline-validation-and-rxn6-discrepancy.md`) and at ωB97X
+> (`docs/results/2026-12-28-rxn3-s0-is-the-transition-state.md`), and it is the lower of the two
+> transition states. The learned-surface screen that rejected it was therefore wrong, and the newer
+> surface that passed it and ranked it first was right. The places that rest on it are marked in the
+> Abstract, §6 and §8. They are marked and not rewritten, because what the paper argues instead is for
+> the authors to decide.
+>
+> **Correction, 2026-12-31. Rewrite before use.** The introduction says that every published
+> intermediate failed its first Hessian and that the stepwise mechanisms were retracted in full. The four
+> structures did fail. For rxn 7 the mechanism was right all the same: its five-coordinate intermediate is
+> a certified minimum, at B3LYP and at ωB97X, 0.162 eV below the structure that failed
+> (`docs/results/2026-12-31-rxn4-goes-in-two-steps.md`). The place is marked in §1.
+>
+> **Correction, 2027-01-02. Rewrite before use.** rxn 6 goes through a five-coordinate intermediate too,
+> certified at ωB97X and not tested at B3LYP. The way is a new one. Its highest point lies 0.047 eV below s0,
+> so neither s0 nor s4 is the lowest transition state of that reaction
+> (`docs/results/2027-01-02-rxn3-goes-in-two-steps.md`). The place is marked in §1.
+
 ## Abstract
 
 Locating and certifying a transition state (TS) for a 26–33-atom gas-phase organosilicon
@@ -26,7 +46,7 @@ Hessian eigenvector is reliable, while the Δ-correction's *curvature* is not (f
 Hessians h-dependent by 100×, indices of 4–12 where DFT says 1) and its energy ranking inverts
 conformer gaps of 0.2 eV. Screening on connectivity rather than on eigenvalue counts, on a fold that
 excluded the reaction entirely, rejects a certified index-1 saddle at a *lower* barrier that
-connects nothing — the discrimination that cost the all-DFT pipeline 6 GPU h — and DFT then
+connects nothing **[withdrawn 2026-12-28: this saddle does connect]** — the discrimination that cost the all-DFT pipeline 6 GPU h — and DFT then
 certifies the survivors. Leave-one-out experiments over the four-reaction family bound the claim
 honestly: 2/4 holdouts yield a DFT-certified, IRC-connected TS of the true reaction; 1/4 reproduces
 the DFT drive stage's outcome exactly, including its known index-2 limitation; 1/4 (chemistry
@@ -43,7 +63,9 @@ Three observations motivate this work.
 (B3LYP-D3(BJ)/def2-TZVP/RI), every published intermediate — accepted, as is common practice, on a
 converged force alone — failed its first analytic Hessian: `n_negative` = 1, 2, 2 and 3 rather
 than 0. The published mechanisms built on them ("stepwise via pentacoordinate silicate") had to be
-retracted in full; the certified saddles survived unchanged. On 26–33-atom systems with soft
+retracted in full **[withdrawn 2026-12-31 for rxn 7 and 2027-01-02 for rxn 6: they do go through such an
+intermediate]**; the
+certified saddles survived unchanged. On 26–33-atom systems with soft
 torsions, a force convergence criterion of 0.006–0.01 Ha/Å is satisfied far above the floor of a
 shallow valley: measured landings sat 0.8–1.1 eV above floors they reached in 100–231 further FIRE
 iterations. Any ML acceleration inherits this lesson: *a claim requires a Hessian, and a pipeline
@@ -165,7 +187,7 @@ ranking:
 
 | holdout | NN work | DFT | outcome | classical | speedup |
 |---|---|---|---|---|---|
-| rxn 6 (LOO fold) | 304 s | 5 SCF, 1 geometry | screen **rejects s0** — a certified `n_neg = 1` saddle at the *lower* +0.873 eV that connects nothing — and keeps s4: **+0.903 vs classical +0.892 eV** | 22.2 GPU-h | **≈47×** |
+| rxn 6 (LOO fold) | 304 s | 5 SCF, 1 geometry | screen **rejects s0** — a certified `n_neg = 1` saddle at the *lower* +0.873 eV that connects nothing **[withdrawn 2026-12-28: this saddle does connect]** — and keeps s4: **+0.903 vs classical +0.892 eV** | 22.2 GPU-h | **≈47×** |
 | rxn 7 (primary holdout) | 167 s | 24 SCF, 5 geometries | all five connect and certify; the classical champion wins on DFT: **+1.298 vs +1.291 eV** | 14.9 GPU-h | **≈7×** |
 
 Refined to the classical stage's own convergence tolerance, five of six certified landings reproduce
@@ -173,7 +195,7 @@ their classical counterpart's barrier to ≤ 0.011 eV and one reproduces it exac
 (rxn 7 s3) moves *further* away under tightening — a genuinely different, much softer saddle rather
 than an under-converged one, which is the tolerance test discriminating in both directions.
 
-The rxn 6 row is the stage's justification in one line: **barrier ranking picks the wrong saddle
+**[withdrawn 2026-12-28: this saddle does connect]** The rxn 6 row is the stage's justification in one line: **barrier ranking picks the wrong saddle
 there**, and the classical pipeline spent 6.0 GPU-h on two DFT connectivity verifications to find
 that out. The free NN screen reproduced the same discrimination on a fold that had never seen the
 reaction. The rxn 7 row is the floor of the method — the saving that remains when the screen rejects
@@ -214,7 +236,7 @@ ensemble stage from ≈7× into ≈60× (≈39× under a conservative rule that 
 whenever their gap lies inside the model's error band). End to end the reaction costs 0.46 GPU h
 against 21.3 all-DFT, ≈47×.
 
-**Where it does not.** On the elimination reaction the same swap *breaks the connectivity screen*.
+**Where it does not.** **[withdrawn 2026-12-28: this saddle does connect]** On the elimination reaction the same swap *breaks the connectivity screen*.
 The screen exists to reject a certified index-1 saddle that sits at a lower barrier than the true TS
 and connects nothing; the new surface passes it and would rank it first. The cause is not accuracy —
 its geometries and barriers there are also excellent — but resolvability: that saddle's reaction mode
@@ -224,7 +246,7 @@ correct screen verdict across both reactions had |λ₁| ≳ 0.05; the single wr
 suggests a resolvability guard — below the band, send connectivity to DFT — but that threshold is
 proposed here, not validated.
 
-**Why this is the paper's point rather than a footnote.** This failure is also the one place where
+**Why this is the paper's point rather than a footnote.** **[withdrawn 2026-12-28: this saddle does connect]** This failure is also the one place where
 the certification layer does *not* convert an error into a cheap rejection: a DFT Hessian certifies
 that saddle happily, because it is a real saddle; only a DFT IRC rejects it. Everywhere else, a
 better surface simply made the same protocol cheaper without changing what is claimed. The
